@@ -1,0 +1,8 @@
+# NalaFluent
+
+Jeu d'anglais pour la 4e et la 3e, avec Nala. Site statique (HTML, CSS, JavaScript), sans compte, hors connexion, installable sur l'écran d'accueil.
+
+- **Cahier des charges** : `CLAUDE.md` (Claude Code le lit à chaque session).
+- **Mise en ligne** : GitHub Pages, branche `main`, dossier racine (Settings → Pages).
+- **À chaque mise en ligne** : changer `VERSION` en haut de `sw.js`, sinon les téléphones gardent l'ancienne version.
+- **Photo de Nala** : la placer dans `reference/nala.jpg`. Ce dossier n'est jamais envoyé sur GitHub.

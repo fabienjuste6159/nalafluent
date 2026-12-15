@@ -1,0 +1,11 @@
+[
+  {"id": "yt", "text": "Regarde une vidéo YouTube en anglais sur un sujet que tu aimes, sous-titres en anglais", "duration": "10 min", "points": 20, "type": "day"},
+  {"id": "serie", "text": "Regarde un épisode de série en VO avec sous-titres anglais, pas français", "duration": "20-40 min", "points": 40, "type": "day"},
+  {"id": "song", "text": "Écoute une chanson en anglais en lisant les paroles", "duration": "5 min", "points": 10, "type": "day"},
+  {"id": "words", "text": "Note 5 mots nouveaux entendus dans une vidéo et cherche leur sens", "duration": "10 min", "points": 20, "type": "day"},
+  {"id": "read", "text": "Lis 2 pages d'un livre simplifié, d'une BD ou d'un manga en anglais", "duration": "15 min", "points": 30, "type": "day"},
+  {"id": "talk", "text": "Raconte ta journée à voix haute en anglais pendant 1 minute", "duration": "2 min", "points": 15, "type": "day"},
+  {"id": "write", "text": "Écris 3 phrases en anglais sur ton week-end", "duration": "5 min", "points": 15, "type": "day"},
+  {"id": "game", "text": "Joue à un jeu vidéo avec la langue réglée en anglais", "duration": "20 min", "points": 20, "type": "day"},
+  {"id": "phone", "text": "Passe ton téléphone en anglais pendant 7 jours", "duration": "7 jours", "points": 100, "type": "week"}
+]

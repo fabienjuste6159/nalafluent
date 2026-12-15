@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NalaFluent</title>
+  <meta name="description" content="Jeu d'anglais pour la 4e et la 3e, avec Nala.">
+  <meta name="theme-color" content="#5b3df5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NalaFluent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app">
+    <section class="screen" id="screen-home">
+      <h1 class="logo">Nala<span>Fluent</span></h1>
+      <!-- Avatar provisoire : remplacé à l'étape 2 par le vrai dessin de Nala -->
+      <div class="avatar-placeholder" aria-hidden="true">🐶</div>
+      <p class="bubble" id="bubble" aria-live="polite">Appuie sur « Commencer » pour entendre Nala.</p>
+      <button class="big-button" id="start">Commencer</button>
+      <p class="hint" id="install-hint" hidden></p>
+    </section>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

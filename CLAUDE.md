@@ -1,0 +1,420 @@
+# NalaFluent : cahier des charges (jeu d'anglais 4e-3e)
+
+Ce fichier est lu par Claude Code à chaque session. Il reprend le cahier des charges du projet.
+
+## Objectif et contraintes
+
+Construire NalaFluent, un jeu web gratuit qui aide un élève de 4e-3e à progresser en anglais avec 15 à 20 minutes de pratique par jour, guidé par un avatar dessiné qui lui parle en anglais.
+
+**Public :** collégiens de 13 à 15 ans, niveau visé A2 en fin de 3e (B1 pour les meilleurs). Utilisation surtout sur téléphone, iPhone compris.
+
+**Contraintes non négociables :**
+
+- **Gratuit à 100 %** : aucun abonnement, aucune API payante, aucun service tiers payant, ni pour le développement ni pour l'usage.
+- **Accessible directement** : on ouvre un lien et ça marche. Pas de compte, pas de connexion, pas d'App Store.
+- **Installable sur l'écran d'accueil** (PWA) pour s'ouvrir comme une vraie application, en plein écran.
+- **Fonctionne hors connexion** une fois chargée.
+- **Aucune donnée envoyée sur un serveur** : tout reste dans le téléphone de l'élève.
+- **Interface en français**, contenu d'apprentissage en anglais.
+
+**Hors périmètre :** application native iOS ou Android, comptes utilisateurs, conversation libre avec une IA, avatar réaliste ou vidéo.
+
+**Principe directeur : simple et interactif.** En cas de doute, on choisit toujours la solution la plus simple.
+
+- Une seule action principale par écran, un gros bouton.
+- L'élève est dans un exercice en 2 appuis maximum après l'ouverture.
+- Pas de texte long : 2 lignes maximum avant d'agir.
+- Chaque appui produit une réaction : l'avatar parle, bouge, des points s'affichent.
+- Peu d'écrans : Accueil, Séance, Défis, Progression, Réglages.
+
+## Stack technique et hébergement
+
+L'application est un site statique en HTML, CSS et JavaScript, sans framework et sans étape de compilation, hébergé gratuitement sur GitHub Pages.
+
+**Pourquoi ce choix :** rien à installer pour la faire tourner, rien à payer, facile à modifier plus tard avec Claude Code, et assez léger pour se charger vite sur un téléphone.
+
+| Élément | Choix | Remarque |
+|---|---|---|
+| Langages | HTML, CSS, JavaScript (modules ES) | Pas de React, pas de npm obligatoire |
+| Hébergement | GitHub Pages, dépôt public | Gratuit. Alternative : Cloudflare Pages (gratuit, accepte un dépôt privé) ou Netlify (gratuit, dépôt privé ou simple glisser-déposer) |
+| Installation | PWA : `manifest.json` + service worker | Icône sur l'écran d'accueil, plein écran, hors connexion |
+| Voix de l'avatar | Web Speech API, `speechSynthesis` | Gratuit, intégré au téléphone, voix `en-GB` ou `en-US` |
+| Écoute de l'élève | Web Speech API, `SpeechRecognition` | Optionnel, désactivé proprement si non supporté (iPhone surtout) |
+| Sauvegarde | `localStorage` | Toujours dans un `try/catch` |
+| Avatar | SVG inline animé en CSS | Aucune image externe |
+
+**Structure de dossiers attendue :**
+
+```
+/
+├── index.html
+├── manifest.json
+├── sw.js                  service worker (cache hors connexion)
+├── icons/                 icônes 192 et 512 px + apple-touch-icon 180 px
+├── css/style.css
+├── js/
+│   ├── app.js             navigation entre écrans
+│   ├── avatar.js          dessin, animations, voix
+│   ├── speech.js          synthèse et reconnaissance vocale
+│   ├── storage.js         sauvegarde, export / import
+│   ├── srs.js             répétition espacée (boîtes de Leitner)
+│   └── modules/
+│       ├── verbs.js       quiz verbes irréguliers
+│       ├── challenges.js  défis hors appli
+│       ├── vocab.js       cartes de vocabulaire
+│       └── grammar.js     exercices de grammaire
+└── data/
+    ├── verbs.json
+    ├── challenges.json
+    ├── vocab.json
+    └── grammar.json
+```
+
+**Points spécifiques à l'iPhone :**
+
+- Ajouter les balises `apple-mobile-web-app-capable`, `apple-mobile-web-app-status-bar-style` et `apple-touch-icon`, sinon l'installation sur l'écran d'accueil est moins propre.
+- Safari peut effacer les données d'un site non installé après quelques jours sans visite. L'app doit inviter l'élève à l'installer sur l'écran d'accueil et proposer un export de sa progression. L'app demande aussi au navigateur de conserver ses données (`navigator.storage.persist()`).
+- La voix ne peut démarrer qu'après un appui de l'utilisateur : le premier écran a donc un bouton « Commencer ».
+
+## Fonctionnalités
+
+La v1 contient deux modules : le quiz des verbes irréguliers avec l'avatar qui parle, et des défis d'anglais à faire en dehors de l'appli. Les autres modules viennent ensuite, un par un.
+
+### Version 1 : verbes irréguliers
+
+- **Écran d'accueil** : l'avatar salue l'élève, affiche sa série de jours consécutifs, ses points et un bouton « Séance du jour ».
+- **Séance du jour** : 10 questions, environ 5 minutes. Les verbes ratés reviennent en priorité. Au plus 3 verbes nouveaux par séance, pour ne pas décourager.
+- **Trois types de questions**, mélangés :
+    1. Saisie : « *prendre* → base, prétérit, participe passé ? » (3 champs)
+    2. QCM : « Prétérit de *to go* ? » avec 4 propositions dont des pièges réalistes (*goed*, *gone*, *wented*)
+    3. Écoute : l'avatar prononce une forme, l'élève choisit le verbe entendu
+- **Correction immédiate** : l'avatar réagit (content ou encourageant), prononce la bonne réponse et l'affiche.
+- **Tolérance de saisie** : ignorer majuscules et espaces en trop, accepter « to » devant la base (*to take*). Accepter les doubles formes reconnues (*learnt / learned*, *dreamt / dreamed*, *got / gotten*).
+- **Répétition espacée** par boîtes de Leitner (5 boîtes) : bonne réponse = boîte suivante, erreur = retour en boîte 1. Rythme de révision : boîte 1 à chaque séance, boîte 2 tous les 2 jours, boîte 3 tous les 4 jours, boîte 4 chaque semaine, boîte 5 toutes les 2 semaines.
+- **Mode « Liste »** : consulter tous les verbes, les écouter, filtrer par « à revoir ».
+- **Progression** : nombre de verbes maîtrisés (arrivés en boîte 5) sur le total, série de jours (un jour compte dès qu'une séance est terminée), points.
+- **Export / import de la progression** sous forme de code à copier-coller, pour ne rien perdre en changeant de téléphone.
+- **Réglages** : voix britannique ou américaine, vitesse de la voix, son activé ou non.
+
+### Version 1 : défis hors appli
+
+L'essentiel des progrès se fait en dehors de l'appli, en écoutant et en lisant de l'anglais. L'appli sert à donner l'idée, à rappeler et à récompenser.
+
+- **Défi du jour** : chaque jour, l'avatar propose un défi sur une carte, après la séance de verbes. Deux boutons : « Fait ! » (points + célébration de l'avatar) et « Autre défi ».
+- **Sur l'honneur** : aucune vérification, l'élève coche lui-même. Pas de pénalité si le défi n'est pas fait.
+- **Défi de la semaine** : un défi plus long en parallèle, par exemple « Passe ton téléphone en anglais pendant 7 jours ».
+- **Écran Idées** : une page de conseils courts, lisibles en 10 secondes chacun, avec les ressources ci-dessous.
+- Les défis sont stockés dans `data/challenges.json`, avec un texte, une durée et un nombre de points.
+
+**Exemples de défis à intégrer :**
+
+| Défi | Durée | Points |
+|---|---|---|
+| Regarde une vidéo YouTube en anglais sur un sujet que tu aimes, sous-titres en anglais | 10 min | 20 |
+| Regarde un épisode de série en VO avec sous-titres anglais, pas français | 20-40 min | 40 |
+| Écoute une chanson en anglais en lisant les paroles | 5 min | 10 |
+| Note 5 mots nouveaux entendus dans une vidéo et cherche leur sens | 10 min | 20 |
+| Lis 2 pages d'un livre simplifié, d'une BD ou d'un manga en anglais | 15 min | 30 |
+| Raconte ta journée à voix haute en anglais pendant 1 minute | 2 min | 15 |
+| Écris 3 phrases en anglais sur ton week-end | 5 min | 15 |
+| Joue à un jeu vidéo avec la langue réglée en anglais | 20 min | 20 |
+| Passe ton téléphone en anglais pendant 7 jours (défi de la semaine) | 7 jours | 100 |
+
+**Contenu de l'écran Idées :**
+
+- Mets les sous-titres **en anglais**, pas en français : c'est là que tu apprends.
+- Comment activer les sous-titres anglais sur YouTube et sur une plateforme de séries, en 3 étapes illustrées.
+- Chaînes YouTube pour progresser : BBC Learning English, Easy English. Ensuite, des youtubeurs anglophones sur tes passions (jeux vidéo, sport, cuisine…).
+- Livres simplifiés par niveau : Penguin Readers et Oxford Bookworms, niveaux 1 à 3.
+- Mieux vaut 10 minutes chaque jour qu'une heure le dimanche.
+- Les liens s'ouvrent dans le navigateur, hors de l'appli. Un parent vérifie la liste des chaînes avant la mise en ligne.
+
+### Versions suivantes
+
+| Version | Module | Contenu |
+|---|---|---|
+| v2 | Vocabulaire | Cartes par thème (maison, école, sport, corps, nourriture, métiers, voyages, émotions), en répétition espacée |
+| v3 | Grammaire | Exercices courts par chapitre du programme (voir section Contenu) |
+| v4 | Oral | L'avatar pose une question, l'élève répond au micro si le navigateur le permet, sinon il lit sa réponse à voix haute et s'auto-évalue |
+| v5 | Récompenses | Tenues et accessoires de l'avatar débloqués avec les points, badges |
+| v6 | Espace parent | Résumé de la semaine, protégé par un code simple, sans envoi de données |
+
+## Avatar
+
+L'avatar s'appelle Nala : c'est la chienne de la famille, dessinée en version cartoon en SVG par Claude Code, animé en CSS, qui parle avec la voix anglaise intégrée au téléphone. Il ne coûte rien et ne dépend d'aucun service extérieur.
+
+**Personnage : Nala.** Une chienne de type bully, trapue et musclée, au regard doux et attentif. Elle se présente à l'élève par « Hi, I'm Nala! ».
+
+| Trait | À reproduire |
+|---|---|
+| Robe | Fauve bringé, avec des nuances grises |
+| Taches blanches | Plastron blanc sur le poitrail, liseré blanc entre les yeux jusqu'au museau, bouts des pattes blancs |
+| Oreilles | Grandes, dressées et pointues, intérieur rose, pointes légèrement tombantes. C'est son trait le plus reconnaissable : à exagérer un peu |
+| Tête | Large, museau court et carré, petites rides sur le front |
+| Truffe | Gris bleuté |
+| Yeux | Bruns ambrés, ronds, expressifs |
+| Collier | Rose et fuchsia motif camouflage, boucle argentée. Il sert de couleur d'accent de l'appli |
+
+**Style :** cartoon simple et mignon, grosse tête, petit corps, contours nets. Il doit être reconnaissable par la famille sans être une copie de la photo. On peut l'animer facilement : les oreilles qui bougent quand elle est contente, la tête penchée quand elle écoute.
+
+**Photo de référence :** placer une photo de face dans `reference/nala.jpg`. Claude Code peut lire l'image pour s'en inspirer. Comme le dépôt est public, ajouter le dossier `reference/` au fichier `.gitignore` pour que la photo ne soit pas mise en ligne.
+
+**Règles de dessin :**
+
+- Formes simples et lisibles, couleurs franches, visible en grand sur l'accueil et en petit pendant le quiz.
+- Tête, yeux, sourcils et bouche sont des éléments SVG séparés, avec des `id`, pour pouvoir les animer.
+- Bouche dessinée en 3 formes au moins : fermée, mi-ouverte, ouverte.
+
+**États et animations :**
+
+| État | Quand | Animation |
+|---|---|---|
+| Repos | Par défaut | Respiration légère, clignement des yeux toutes les 3 à 6 s |
+| Parle | Pendant la voix | La bouche alterne ses formes tant que la voix parle |
+| Content | Bonne réponse | Sourire, petit saut |
+| Encourage | Mauvaise réponse | Sourcils inclinés, hochement de tête, jamais moqueur |
+| Fête | Séance terminée, palier atteint | Bras levés ou confettis |
+
+Toutes les animations se coupent si le téléphone est réglé en « réduire les animations » (`prefers-reduced-motion`).
+
+**Voix :**
+
+- Utiliser `speechSynthesis` avec une voix `en-GB` par défaut, `en-US` en option. Si aucune voix anglaise n'est trouvée, afficher le texte sans voix.
+- Animer la bouche entre les événements `start` et `end` de la voix. Ne pas compter sur l'événement `boundary`, peu fiable sur iPhone. La liste des voix se charge en différé : attendre l'événement `voiceschanged` avant de choisir la voix.
+- Tout ce que dit l'avatar s'affiche aussi dans une bulle de texte, pour les élèves qui ont le son coupé.
+- Phrases courtes et variées pour les réactions, tirées au hasard dans des listes : *Well done!*, *Great job!*, *Almost! Let's try again.*, *Don't worry, you'll get it next time.*
+
+## Contenu pédagogique
+
+Le contenu suit ce qu'on travaille en 4e-3e (cycle 4), pour viser le niveau A2 en fin de 3e. Il est stocké dans des fichiers JSON séparés du code, pour pouvoir l'enrichir sans toucher au reste.
+
+**Verbes irréguliers (v1) :** la liste de référence est en annexe. Chaque verbe porte un niveau : `1` pour les incontournables, `2` pour le reste du collège. La séance commence par le niveau 1.
+
+Format attendu dans `data/verbs.json` :
+
+```json
+{ "base": "go", "preterit": ["went"], "participle": ["gone"], "fr": "aller", "level": 1 }
+```
+
+**Grammaire (v3), un chapitre par module :**
+
+1. Présent simple et présent en *be + -ing*
+2. Prétérit simple et prétérit en *be + -ing*
+3. Present perfect, et le choix prétérit ou present perfect (*for*, *since*, *already*, *yet*, *ever*, *never*)
+4. Futur : *will* et *be going to*
+5. Modaux : *can*, *could*, *must*, *mustn't*, *should*, *have to*, *don't have to*
+6. Comparatifs et superlatifs
+7. Conditionnel avec *if* + prétérit, puis *would*
+8. Voix passive (3e)
+9. Formation des questions et mots interrogatifs
+10. Quantifieurs : *some*, *any*, *much*, *many*, *a lot of*, *a few*, *a little*
+
+Chaque chapitre contient un rappel de la règle en 3 lignes maximum, en français, puis 15 à 20 exercices courts (trou à compléter, choix multiple, remise en ordre de mots).
+
+**Vocabulaire (v2) :** 30 à 50 mots par thème, chacun avec traduction et phrase d'exemple courte en anglais. Thèmes : la maison, l'école, la famille, le sport, le corps et la santé, la nourriture, les vêtements, les métiers, les voyages et transports, la ville, la nature et l'environnement, les émotions et le caractère, les médias et la technologie.
+
+**Qualité :** tout le contenu généré par Claude Code doit être relu par un adulte avant mise en ligne. Une erreur dans une liste de verbes s'apprend aussi bien qu'une bonne réponse.
+
+## Données et vie privée
+
+L'application ne collecte aucune donnée : l'utilisateur est mineur, et il n'y a aucune raison de faire sortir quoi que ce soit de son téléphone.
+
+- Pas de compte, pas de nom, pas d'adresse e-mail, pas d'âge demandé. Un prénom ou pseudo facultatif, stocké uniquement sur l'appareil, pour que l'avatar salue l'élève.
+- Aucun outil de statistiques, aucun cookie publicitaire, aucune police ni script chargé depuis un service tiers qui pourrait suivre l'utilisateur. On utilise les polices système du téléphone : rien à télécharger ni à inclure.
+- La progression est stockée dans `localStorage`, sous une seule clé versionnée (par exemple `englishApp.v1`), pour pouvoir faire évoluer le format sans perdre les données existantes.
+- La reconnaissance vocale (v4) passe par le moteur du navigateur. Sur certains navigateurs, la voix est traitée par les serveurs d'Apple ou de Google : l'app doit l'indiquer en une phrase avant la première utilisation du micro, et le micro reste désactivé par défaut.
+- Une page « À propos » courte indique ces points en français simple.
+
+## Design et ergonomie
+
+L'app doit donner envie à un ado de 14 ans de l'ouvrir : un look de jeu mobile soigné, pas de fiche scolaire.
+
+- **Mobile d'abord** : conçu pour un écran de 375 px de large, utilisable d'une main, sans défilement horizontal. Doit aussi rester correct sur tablette et ordinateur.
+- **Zones tactiles** d'au moins 44 px, champs de saisie en 16 px minimum (sinon l'iPhone zoome tout seul).
+- **Clavier** : sur les champs de réponse, désactiver la correction automatique et la majuscule automatique (`autocomplete="off"`, `autocorrect="off"`, `autocapitalize="off"`, `spellcheck="false"`), sinon le téléphone « corrige » les réponses.
+- **Encoches et barre du bas de l'iPhone** : marges avec `env(safe-area-inset-*)`.
+- **Thème clair et thème sombre**, qui suivent le réglage du téléphone.
+- **Couleurs** : une couleur dominante vive, une couleur d'accent pour les bonnes réponses, une couleur douce (pas de rouge agressif) pour les erreurs.
+- **Retour immédiat** : chaque réponse déclenche une réaction visible en moins de 200 ms, plus une vibration courte si le téléphone le permet (Android seulement : l'iPhone ne vibre pas depuis une page web).
+- **Séances courtes** : une séance tient en 5 minutes, avec une barre de progression visible.
+- **Ton** : encourageant, jamais culpabilisant. Pas de message du type « Tu as perdu ta série » en rouge.
+
+## Plan de développement avec Claude Code
+
+Le projet se construit en 7 étapes, une par session de Claude Code, en testant sur le téléphone à la fin de chacune.
+
+**Avant de commencer :**
+
+- Créer un compte GitHub gratuit et un dépôt public vide (`nalafluent`)
+- Exporter ce document en Markdown et le placer à la racine du dépôt sous le nom `CLAUDE.md` : Claude Code le lit automatiquement à chaque session
+- Placer une photo de Nala de face dans le dossier reference/ du projet
+
+**Les étapes et les consignes à donner à Claude Code :**
+
+1. **Socle et mise en ligne**
+
+    ```
+    Lis CLAUDE.md. Crée la structure de dossiers décrite, un index.html avec un écran d'accueil provisoire, le manifest.json, le service worker et des icônes provisoires. Configure le déploiement sur GitHub Pages. Je dois pouvoir ouvrir le lien sur mon iPhone et l'ajouter à l'écran d'accueil.
+    ```
+
+2. **Avatar**
+
+    ```
+    Dessine Nala en SVG d'après la section Avatar de CLAUDE.md et la photo reference/nala.jpg. Propose 3 variantes de style sur une page de comparaison. Une fois que j'ai choisi, intègre-le avec tous ses états et animations dans js/avatar.js.
+    ```
+
+3. **Voix**
+
+    ```
+    Crée js/speech.js : synthèse vocale en-GB / en-US, animation de la bouche de l'avatar pendant qu'il parle, bulle de texte, et repli propre s'il n'y a pas de voix anglaise. Ajoute un bouton de test sur l'accueil.
+    ```
+
+4. **Données des verbes**
+
+    ```
+    Crée data/verbs.json à partir de l'annexe de CLAUDE.md, au format indiqué dans la section Contenu. N'ajoute aucun verbe qui n'est pas dans l'annexe. Liste-moi ensuite les verbes à double forme pour que je vérifie.
+    ```
+
+5. **Quiz et répétition espacée**
+
+    ```
+    Crée js/srs.js (boîtes de Leitner) et js/modules/verbs.js : séance du jour de 10 questions avec les 3 types de questions décrits, correction immédiate, réactions de l'avatar, et le mode Liste.
+    ```
+
+6. **Défis, p****rogression et réglages**
+
+    ```
+    Crée data/challenges.json et l'écran Défis (défi du jour, défi de la semaine, page Idées) d'après CLAUDE.md. Crée aussi js/storage.js et les écrans Progression et Réglages : série de jours, points, verbes maîtrisés, export / import par code à copier, choix de la voix et de sa vitesse, invitation à installer l'app sur l'écran d'accueil.
+    ```
+
+7. **Vérification finale**
+
+    ```
+    Relis tout le projet par rapport à CLAUDE.md, section Critères de validation. Corrige ce qui ne passe pas et donne-moi la liste de ce que je dois tester moi-même sur l'iPhone.
+    ```
+
+Pour chaque module suivant (vocabulaire, grammaire, oral…), même principe : une session par module, en demandant d'abord à Claude Code de générer le contenu JSON pour relecture, puis l'écran.
+
+## Critères de validation
+
+La v1 est terminée quand tous ces points passent sur un vrai iPhone (Safari et app installée) et sur un téléphone Android (Chrome).
+
+- Le lien s'ouvre sans compte ni connexion
+- L'app s'ajoute à l'écran d'accueil avec la bonne icône et s'ouvre en plein écran
+- En mode avion, l'app installée s'ouvre et le quiz fonctionne
+- L'avatar parle en anglais après le bouton « Commencer », sa bouche bouge pendant la voix et s'arrête après
+- Son coupé : le texte de l'avatar reste lisible dans la bulle
+- Une séance de 10 questions se termine en 5 minutes environ
+- Le clavier ne met pas de majuscule et ne corrige pas les réponses
+- *learnt* et *learned* sont acceptés tous les deux, *goed* est refusé
+- Un verbe raté revient dans la séance suivante
+- Après fermeture et réouverture, la progression est conservée
+- Un code exporté puis importé sur un autre appareil restaure la progression
+- Aucune requête réseau vers un autre domaine que celui de l'app (vérifiable dans les outils de développement de Chrome)
+- Pas de défilement horizontal à 375 px de large, lisible en thème clair et sombre
+- Animations coupées quand « réduire les animations » est activé
+
+- Un défi validé donne ses points, « Autre défi » en propose un différent
+- Les liens de l'écran Idées s'ouvrent hors de l'appli
+- Depuis l'ouverture, l'élève est dans un exercice en 2 appuis maximum
+
+## Annexe : verbes irréguliers
+
+La liste de référence compte 91 verbes : 52 de niveau 1 (incontournables) et 39 de niveau 2. Une barre oblique sépare deux formes acceptées toutes les deux.
+
+Pour la voix : *read* se prononce différemment au présent (« ride ») et au prétérit et participe (« red »). La synthèse vocale peut se tromper, donc l'exercice d'écoute doit exclure *read*.
+
+| Base | Prétérit | Participe passé | Traduction | Niveau |
+|---|---|---|---|---|
+| be | was / were | been | être | 1 |
+| beat | beat | beaten | battre | 2 |
+| become | became | become | devenir | 1 |
+| begin | began | begun | commencer | 1 |
+| bite | bit | bitten | mordre | 2 |
+| blow | blew | blown | souffler | 2 |
+| break | broke | broken | casser | 1 |
+| bring | brought | brought | apporter | 1 |
+| build | built | built | construire | 2 |
+| burn | burnt / burned | burnt / burned | brûler | 2 |
+| buy | bought | bought | acheter | 1 |
+| catch | caught | caught | attraper | 2 |
+| choose | chose | chosen | choisir | 1 |
+| come | came | come | venir | 1 |
+| cost | cost | cost | coûter | 2 |
+| cut | cut | cut | couper | 2 |
+| do | did | done | faire | 1 |
+| draw | drew | drawn | dessiner | 2 |
+| dream | dreamt / dreamed | dreamt / dreamed | rêver | 2 |
+| drink | drank | drunk | boire | 1 |
+| drive | drove | driven | conduire | 1 |
+| eat | ate | eaten | manger | 1 |
+| fall | fell | fallen | tomber | 1 |
+| feed | fed | fed | nourrir | 2 |
+| feel | felt | felt | ressentir, se sentir | 1 |
+| fight | fought | fought | se battre | 2 |
+| find | found | found | trouver | 1 |
+| fly | flew | flown | voler (dans les airs) | 1 |
+| forget | forgot | forgotten | oublier | 1 |
+| forgive | forgave | forgiven | pardonner | 2 |
+| freeze | froze | frozen | geler | 2 |
+| get | got | got / gotten | obtenir, devenir | 1 |
+| give | gave | given | donner | 1 |
+| go | went | gone | aller | 1 |
+| grow | grew | grown | grandir, pousser | 2 |
+| hang | hung | hung | accrocher | 2 |
+| have | had | had | avoir | 1 |
+| hear | heard | heard | entendre | 1 |
+| hide | hid | hidden | cacher | 2 |
+| hit | hit | hit | frapper | 2 |
+| hold | held | held | tenir | 2 |
+| hurt | hurt | hurt | blesser, faire mal | 2 |
+| keep | kept | kept | garder | 1 |
+| know | knew | known | savoir, connaître | 1 |
+| lead | led | led | mener | 2 |
+| learn | learnt / learned | learnt / learned | apprendre | 1 |
+| leave | left | left | partir, quitter | 1 |
+| lend | lent | lent | prêter | 2 |
+| let | let | let | laisser | 2 |
+| light | lit | lit | allumer | 2 |
+| lose | lost | lost | perdre | 1 |
+| make | made | made | fabriquer, faire | 1 |
+| mean | meant | meant | signifier, vouloir dire | 2 |
+| meet | met | met | rencontrer | 1 |
+| pay | paid | paid | payer | 1 |
+| put | put | put | mettre, poser | 1 |
+| read | read | read | lire | 1 |
+| ride | rode | ridden | faire du vélo, du cheval | 2 |
+| ring | rang | rung | sonner | 2 |
+| run | ran | run | courir | 1 |
+| say | said | said | dire | 1 |
+| see | saw | seen | voir | 1 |
+| sell | sold | sold | vendre | 1 |
+| send | sent | sent | envoyer | 1 |
+| shine | shone | shone | briller | 2 |
+| shoot | shot | shot | tirer | 2 |
+| show | showed | shown | montrer | 2 |
+| shut | shut | shut | fermer | 2 |
+| sing | sang | sung | chanter | 1 |
+| sink | sank | sunk | couler | 2 |
+| sit | sat | sat | s'asseoir | 1 |
+| sleep | slept | slept | dormir | 1 |
+| smell | smelt / smelled | smelt / smelled | sentir (une odeur) | 2 |
+| speak | spoke | spoken | parler | 1 |
+| spell | spelt / spelled | spelt / spelled | épeler | 2 |
+| spend | spent | spent | dépenser, passer (du temps) | 2 |
+| stand | stood | stood | être debout | 1 |
+| steal | stole | stolen | voler (dérober) | 2 |
+| stick | stuck | stuck | coller | 2 |
+| swim | swam | swum | nager | 1 |
+| take | took | taken | prendre | 1 |
+| teach | taught | taught | enseigner | 1 |
+| tear | tore | torn | déchirer | 2 |
+| tell | told | told | raconter, dire | 1 |
+| think | thought | thought | penser | 1 |
+| throw | threw | thrown | lancer, jeter | 2 |
+| understand | understood | understood | comprendre | 1 |
+| wake | woke | woken | se réveiller | 1 |
+| wear | wore | worn | porter (un vêtement) | 1 |
+| win | won | won | gagner | 1 |
+| write | wrote | written | écrire | 1 |
+
