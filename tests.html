@@ -19,6 +19,7 @@
     import { record, pickSession, addDays, updateStreak, currentStreak, INTERVALS } from './js/srs.js';
     import { checkForm, qcmOptions, listenable, listenQuestion, buildQuestions } from './js/modules/verbs.js';
     import { exportCode, importCode } from './js/storage.js';
+    import { weekStart, refresh, swap, complete, currentChallenge } from './js/modules/challenges.js';
 
     const results = [];
     const check = (name, ok) => results.push({ name, ok: !!ok });
@@ -100,6 +101,30 @@
     const back = importCode(exportCode(saved));
     check('Export puis import : progression identique', back && back.points === 120 && back.verbs.go.box === 3 && back.name === 'Élève');
     check('Import d\'un code invalide refusé', importCode('n\'importe quoi') === null);
+
+    // Défis
+    const list = await fetch('data/challenges.json').then((r) => r.json());
+    check('Défis : 8 défis du jour et au moins 2 défis de la semaine, avec texte, durée et points',
+      list.filter((c) => c.type === 'day').length === 8 && list.filter((c) => c.type === 'week').length >= 2
+      && list.every((c) => c.id && c.text && c.duration && c.points > 0) && new Set(list.map((c) => c.id)).size === list.length);
+    check('Semaine : du lundi au dimanche', weekStart('2026-12-17') === '2026-12-14' && weekStart('2026-12-20') === '2026-12-14' && weekStart('2026-12-21') === '2026-12-21');
+    const cs = refresh({}, list, '2026-12-17');
+    const day1 = cs.dailyId, week1 = cs.weeklyId;
+    check('Un défi du jour et un défi de la semaine sont tirés', currentChallenge(cs, list, 'day')?.type === 'day' && currentChallenge(cs, list, 'week')?.type === 'week');
+    refresh(cs, list, '2026-12-17');
+    check('Même jour : même défi', cs.dailyId === day1);
+    check('« Autre défi » en propose un différent', swap(cs, list, 'day') !== day1 && swap(cs, list, 'week') !== week1);
+    const st2 = { points: 0, challenges: cs };
+    const pts = complete(st2, list, 'day');
+    check('Défi validé : ses points sont ajoutés une seule fois', pts > 0 && st2.points === pts && complete(st2, list, 'day') === 0 && cs.done === 1);
+    const doneId = cs.dailyId;
+    check('Défi fait : « Autre défi » ne le change plus', swap(cs, list, 'day') === doneId);
+    const w = cs.weeklyId;
+    refresh(cs, list, '2026-12-18');
+    check('Lendemain : nouveau défi du jour, même défi de la semaine', cs.dailyDone === false && cs.dailyId !== doneId && cs.weeklyId === w);
+    refresh(cs, list, '2026-12-21');
+    check('Lundi : nouveau défi de la semaine', cs.weeklyId !== w && cs.weeklyDone === false);
+    check('Liste pas encore chargée : rien n\'est tiré', refresh({}, [], '2026-12-17').dailyId === undefined);
 
     const ko = results.filter((r) => !r.ok);
     document.getElementById('result').textContent = ko.length ? `${ko.length} test(s) à revoir sur ${results.length}` : `Tout est bon (${results.length} tests)`;

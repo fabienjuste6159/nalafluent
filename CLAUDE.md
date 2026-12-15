@@ -61,7 +61,9 @@ L'application est un site statique en HTML, CSS et JavaScript, sans framework et
 │   ├── srs.js             répétition espacée (boîtes de Leitner)
 │   └── modules/
 │       ├── verbs.js       quiz verbes irréguliers
-│       ├── challenges.js  défis hors appli
+│       ├── challenges.js  défis hors appli (défi du jour, de la semaine, Idées)
+│       ├── progress.js    écran Progression
+│       ├── settings.js    écran Réglages (voix, installation, code de sauvegarde, à propos)
 │       ├── vocab.js       cartes de vocabulaire
 │       └── grammar.js     exercices de grammaire
 └── data/
@@ -105,7 +107,8 @@ L'essentiel des progrès se fait en dehors de l'appli, en écoutant et en lisant
 - **Sur l'honneur** : aucune vérification, l'élève coche lui-même. Pas de pénalité si le défi n'est pas fait.
 - **Défi de la semaine** : un défi plus long en parallèle, par exemple « Passe ton téléphone en anglais pendant 7 jours ».
 - **Écran Idées** : une page de conseils courts, lisibles en 10 secondes chacun, avec les ressources ci-dessous.
-- Les défis sont stockés dans `data/challenges.json`, avec un texte, une durée et un nombre de points.
+- Les défis sont stockés dans `data/challenges.json`, avec un texte, une durée, un nombre de points et un type (`day` ou `week`). Nouveau défi du jour chaque jour, nouveau défi de la semaine chaque lundi. Un défi validé donne ses points une seule fois.
+- Navigation : une barre d'onglets en bas (Accueil, Défis, Progrès, Réglages), cachée pendant la séance. Un point rose sur « Défis » rappelle le défi du jour une fois la séance faite.
 
 **Exemples de défis à intégrer :**
 
@@ -120,6 +123,9 @@ L'essentiel des progrès se fait en dehors de l'appli, en écoutant et en lisant
 | Écris 3 phrases en anglais sur ton week-end | 5 min | 15 |
 | Joue à un jeu vidéo avec la langue réglée en anglais | 20 min | 20 |
 | Passe ton téléphone en anglais pendant 7 jours (défi de la semaine) | 7 jours | 100 |
+| Regarde un film en entier en anglais, avec les sous-titres en anglais (défi de la semaine, ajouté, à relire) | 1 à 2 h | 80 |
+| Écris 2 phrases en anglais chaque soir dans un carnet, pendant 7 jours (défi de la semaine, ajouté, à relire) | 7 jours | 80 |
+| Regarde 3 vidéos d'une chaîne pour apprendre l'anglais dans la semaine (défi de la semaine, ajouté, à relire) | 7 jours | 60 |
 
 **Contenu de l'écran Idées :**
 

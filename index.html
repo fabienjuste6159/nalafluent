@@ -23,18 +23,17 @@
       <p class="bubble" id="bubble" aria-live="polite"></p>
     </div>
 
+    <!-- Accueil -->
     <section class="screen screen-home" id="screen-home">
       <h1 class="logo">Nala<span>Fluent</span></h1>
       <div class="slot slot-big" id="home-slot"></div>
       <ul class="stats" id="stats"></ul>
       <button class="big-button" id="start">Commencer</button>
-      <nav class="links">
-        <button class="link-button" id="open-list">Liste des verbes</button>
-        <button class="link-button" id="test-voice">Tester la voix</button>
-      </nav>
+      <button class="link-button" id="open-list">Liste des verbes</button>
       <p class="hint" id="install-hint" hidden></p>
     </section>
 
+    <!-- Séance de verbes -->
     <section class="screen screen-session" id="screen-session" hidden>
       <header class="topbar">
         <button class="icon-button" id="quit" aria-label="Quitter la séance">✕</button>
@@ -45,16 +44,19 @@
       <div class="question" id="question"></div>
     </section>
 
+    <!-- Fin de séance, puis défi du jour -->
     <section class="screen screen-end" id="screen-end" hidden>
-      <div class="slot slot-big" id="end-slot"></div>
+      <div class="slot slot-small" id="end-slot"></div>
       <h2 class="end-title" id="end-title"></h2>
       <ul class="stats" id="end-stats"></ul>
+      <div class="cards" id="end-challenge"></div>
       <button class="big-button" id="end-home">Retour à l'accueil</button>
     </section>
 
+    <!-- Liste des verbes -->
     <section class="screen screen-list" id="screen-list" hidden>
       <header class="topbar">
-        <button class="icon-button" id="list-back" aria-label="Retour à l'accueil">←</button>
+        <button class="icon-button" data-back aria-label="Retour">←</button>
         <h2>Les verbes irréguliers</h2>
       </header>
       <div class="filters" id="list-filters">
@@ -64,7 +66,83 @@
       <p class="hint">Touche un verbe pour l'écouter.</p>
       <ul class="verb-list" id="verb-list"></ul>
     </section>
+
+    <!-- Défis -->
+    <section class="screen screen-defis" id="screen-defis" hidden>
+      <h2 class="screen-title">Défis</h2>
+      <div class="slot slot-small" id="defis-slot"></div>
+      <div class="cards" id="defis-cards"></div>
+      <button class="link-button" id="open-ideas">Idées pour progresser en anglais</button>
+    </section>
+
+    <!-- Idées -->
+    <section class="screen screen-idees" id="screen-idees" hidden>
+      <header class="topbar">
+        <button class="icon-button" data-back aria-label="Retour">←</button>
+        <h2>Idées pour progresser</h2>
+      </header>
+      <ul class="tips">
+        <li class="tip key">
+          <h3>Sous-titres en anglais, pas en français</h3>
+          <p>C'est en lisant l'anglais en même temps que tu l'entends que tu apprends le plus.</p>
+        </li>
+        <li class="tip">
+          <h3>Sur YouTube, en 3 étapes</h3>
+          <ol class="steps">
+            <li><span class="ui-chip">Touche la vidéo</span> pour afficher les boutons.</li>
+            <li><span class="ui-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Paramètres</span> puis <span class="ui-chip">Sous-titres</span></li>
+            <li><span class="ui-chip on">Anglais</span> (ou « Anglais, générés automatiquement »).</li>
+          </ol>
+        </li>
+        <li class="tip">
+          <h3>Sur une plateforme de séries, en 3 étapes</h3>
+          <ol class="steps">
+            <li><span class="ui-chip">Touche l'écran</span> pendant l'épisode.</li>
+            <li><span class="ui-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Audio et sous-titres</span></li>
+            <li>Audio : <span class="ui-chip on">Anglais (original)</span> Sous-titres : <span class="ui-chip on">Anglais</span></li>
+          </ol>
+        </li>
+        <li class="tip">
+          <h3>Des chaînes pour progresser</h3>
+          <p>
+            <a href="https://www.youtube.com/results?search_query=BBC+Learning+English" target="_blank" rel="noopener">BBC Learning English</a> et
+            <a href="https://www.youtube.com/results?search_query=Easy+English" target="_blank" rel="noopener">Easy English</a>.
+            Ensuite, des youtubeurs anglophones sur ce que tu aimes : jeux vidéo, sport, cuisine…
+          </p>
+        </li>
+        <li class="tip">
+          <h3>Des livres faciles</h3>
+          <p>Penguin Readers et Oxford Bookworms, niveaux 1 à 3. Demande-les au CDI ou à la médiathèque.</p>
+        </li>
+        <li class="tip key">
+          <h3>Un peu chaque jour</h3>
+          <p>Mieux vaut 10 minutes chaque jour qu'une heure le dimanche.</p>
+        </li>
+      </ul>
+      <p class="hint">Les liens s'ouvrent dans ton navigateur, en dehors de l'appli.</p>
+    </section>
+
+    <!-- Progression -->
+    <section class="screen screen-progres" id="screen-progres" hidden>
+      <h2 class="screen-title">Ta progression</h2>
+      <div class="progress-body" id="progress-body"></div>
+    </section>
+
+    <!-- Réglages -->
+    <section class="screen screen-reglages" id="screen-reglages" hidden>
+      <h2 class="screen-title">Réglages</h2>
+      <div class="settings-body" id="settings-body"></div>
+    </section>
   </main>
+
+  <!-- Barre d'onglets (cachée pendant la séance) -->
+  <nav class="tabbar" id="tabbar" aria-label="Menu">
+    <button data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H15v-6H9v6H3z"/></svg><span>Accueil</span></button>
+    <button data-go="defis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h12l-2 4 2 4H5"/></svg><span>Défis</span><i class="badge" id="defis-badge" hidden></i></button>
+    <button data-go="progres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-11"/></svg><span>Progrès</span></button>
+    <button data-go="reglages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Réglages</span></button>
+  </nav>
+
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

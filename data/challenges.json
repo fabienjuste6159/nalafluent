@@ -7,5 +7,8 @@
   {"id": "talk", "text": "Raconte ta journée à voix haute en anglais pendant 1 minute", "duration": "2 min", "points": 15, "type": "day"},
   {"id": "write", "text": "Écris 3 phrases en anglais sur ton week-end", "duration": "5 min", "points": 15, "type": "day"},
   {"id": "game", "text": "Joue à un jeu vidéo avec la langue réglée en anglais", "duration": "20 min", "points": 20, "type": "day"},
-  {"id": "phone", "text": "Passe ton téléphone en anglais pendant 7 jours", "duration": "7 jours", "points": 100, "type": "week"}
+  {"id": "phone", "text": "Passe ton téléphone en anglais pendant 7 jours", "duration": "7 jours", "points": 100, "type": "week"},
+  {"id": "film", "text": "Regarde un film en entier en anglais, avec les sous-titres en anglais", "duration": "1 à 2 h dans la semaine", "points": 80, "type": "week"},
+  {"id": "journal", "text": "Écris 2 phrases en anglais chaque soir dans un carnet, pendant 7 jours", "duration": "7 jours", "points": 80, "type": "week"},
+  {"id": "listen3", "text": "Regarde 3 vidéos d'une chaîne pour apprendre l'anglais (BBC Learning English, Easy English) dans la semaine", "duration": "7 jours", "points": 60, "type": "week"}
 ]

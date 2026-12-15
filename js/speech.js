@@ -11,6 +11,12 @@ export function hasEnglishVoice() {
   return voices.some((v) => v.lang.toLowerCase().replace('_', '-').startsWith('en'));
 }
 
+// Vrai si le téléphone a la voix demandée (en-GB ou en-US).
+export function hasVoice(lang) {
+  if (!voices.length) refresh();
+  return voices.some((v) => v.lang.toLowerCase().replace('_', '-') === lang.toLowerCase());
+}
+
 export function pickVoice(lang = 'en-GB') {
   const norm = (l) => l.replace('_', '-').toLowerCase();
   return voices.find((v) => norm(v.lang) === lang.toLowerCase())
