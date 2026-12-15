@@ -5,6 +5,12 @@ const synth = window.speechSynthesis;
 function refresh() { voices = synth ? synth.getVoices() : []; }
 if (synth) { refresh(); synth.addEventListener?.('voiceschanged', refresh); }
 
+// Vrai si le téléphone a au moins une voix anglaise.
+export function hasEnglishVoice() {
+  if (!voices.length) refresh();
+  return voices.some((v) => v.lang.toLowerCase().replace('_', '-').startsWith('en'));
+}
+
 export function pickVoice(lang = 'en-GB') {
   const norm = (l) => l.replace('_', '-').toLowerCase();
   return voices.find((v) => norm(v.lang) === lang.toLowerCase())
@@ -23,8 +29,12 @@ export function speak(text, { lang = 'en-GB', rate = 0.9, onStart, onEnd } = {})
   u.lang = voice ? voice.lang : lang;
   if (voice) u.voice = voice;
   u.rate = rate;
+  // Sécurité : sur iPhone, l'événement end n'arrive pas toujours. On arrête la bouche au plus tard après ce délai.
+  let done = false;
+  const finish = () => { if (done) return; done = true; clearTimeout(watchdog); onEnd?.(); };
+  const watchdog = setTimeout(finish, 2000 + (text.length * 90) / rate);
   u.onstart = () => onStart?.();
-  u.onend = u.onerror = () => onEnd?.();
+  u.onend = u.onerror = finish;
   synth.speak(u);
   return true;
 }
