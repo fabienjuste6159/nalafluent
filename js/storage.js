@@ -1,7 +1,7 @@
 // Sauvegarde locale : une seule clé versionnée, toujours dans un try/catch.
 const KEY = 'nalafluent.v1';
 
-const DEFAULTS = { version: 1, name: '', points: 0, streak: 0, lastDay: null, verbs: {}, challenges: {}, settings: { voice: 'en-GB', rate: 0.9, sound: true } };
+const DEFAULTS = { version: 1, started: false, name: '', points: 0, streak: 0, lastDay: null, verbs: {}, challenges: {}, settings: { voice: 'en-GB', rate: 0.9, sound: true } };
 
 export function load() {
   try {

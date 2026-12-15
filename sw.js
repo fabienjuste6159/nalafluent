@@ -1,9 +1,9 @@
 // Service worker : met l'app en cache pour qu'elle marche hors connexion.
 // À chaque mise en ligne, changer VERSION, sinon les téléphones gardent l'ancienne version.
-const VERSION = 'nalafluent-2026-12-15c';
+const VERSION = 'nalafluent-2026-12-15d';
 const FILES = [
   './', 'index.html', 'manifest.json', 'css/style.css',
-  'js/app.js', 'js/avatar.js', 'js/nala-svg.js', 'js/speech.js', 'js/storage.js',
+  'js/app.js', 'js/avatar.js', 'js/nala-svg.js', 'js/speech.js', 'js/storage.js', 'js/srs.js', 'js/modules/verbs.js',
   'data/verbs.json', 'data/challenges.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png', 'icons/apple-touch-icon.png'
 ];

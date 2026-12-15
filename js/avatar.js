@@ -13,7 +13,8 @@ document.head.append(css);
 
 const PHRASES = {
   happy: ['Well done!', 'Great job!', 'Perfect!', 'Brilliant!', 'Yes, that\'s right!'],
-  encourage: ["Almost! Let's try again.", "Don't worry, you'll get it next time.", 'Good try!', 'Keep going, you can do it!'],
+  // On passe au verbe suivant après une erreur : pas de « try again » ici.
+  encourage: ['Almost!', "Don't worry, you'll get it next time.", 'Good try!', 'Keep going, you can do it!'],
 };
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
@@ -44,11 +45,20 @@ export function createAvatar(box, bubble, getSettings = () => ({})) {
   function mouthStop() { clearInterval(mouthTimer); svg.dataset.mouth = 'closed'; }
 
   // Tout ce que dit Nala s'affiche dans la bulle, même son coupé.
-  function say(text) {
-    if (bubble) bubble.textContent = text;
+  // display : texte de la bulle s'il doit différer de ce qui est dit (exercice d'écoute).
+  // Chaque phrase a un numéro : seule la fin de la dernière phrase arrête la bouche
+  // (la phrase coupée par une nouvelle signale sa fin en retard, surtout sur iPhone).
+  let talkId = 0;
+  function say(text, display = text) {
+    if (bubble) bubble.textContent = display;
+    const id = ++talkId;
     const s = getSettings();
-    if (s.sound === false) return;
-    speak(text, { lang: s.voice, rate: s.rate, onStart: mouthStart, onEnd: mouthStop });
+    if (s.sound === false) { mouthStop(); return; }
+    speak(text, {
+      lang: s.voice, rate: s.rate,
+      onStart: () => { if (id === talkId) mouthStart(); },
+      onEnd: () => { if (id === talkId) mouthStop(); },
+    });
   }
 
   function celebrate() {
@@ -66,8 +76,9 @@ export function createAvatar(box, bubble, getSettings = () => ({})) {
 
   return {
     say,
-    happy(text) { setState('happy'); say(text || pick(PHRASES.happy)); },
-    encourage(text) { setState('encourage'); say(text || pick(PHRASES.encourage)); },
+    // after : texte ajouté après la phrase de réaction (par exemple la bonne réponse).
+    happy(after = '') { setState('happy'); say((pick(PHRASES.happy) + ' ' + after).trim()); },
+    encourage(after = '') { setState('encourage'); say((pick(PHRASES.encourage) + ' ' + after).trim()); },
     celebrate(text) { celebrate(); if (text) say(text); },
     listen(on = true) { setState(on ? 'listen' : null, 0); },
     svg,

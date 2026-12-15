@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NalaFluent : tests</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 20px auto; padding: 0 16px; line-height: 1.4; }
+    #result { font-size: 1.4rem; font-weight: 800; }
+    li.ko { color: #b5451b; font-weight: 700; }
+    li.ok { color: #1a7f4b; }
+  </style>
+</head>
+<body>
+  <h1>Tests de NalaFluent</h1>
+  <p id="result">Tests en cours…</p>
+  <ul id="list"></ul>
+  <script type="module">
+    import { record, pickSession, addDays, updateStreak, currentStreak, INTERVALS } from './js/srs.js';
+    import { checkForm, qcmOptions, listenable, listenQuestion, buildQuestions } from './js/modules/verbs.js';
+    import { exportCode, importCode } from './js/storage.js';
+
+    const results = [];
+    const check = (name, ok) => results.push({ name, ok: !!ok });
+    const verbs = await fetch('data/verbs.json').then((r) => r.json());
+    const V = (b) => verbs.find((v) => v.base === b);
+
+    // Données
+    check('91 verbes, dont 52 de niveau 1', verbs.length === 91 && verbs.filter((v) => v.level === 1).length === 52);
+    check('read est exclu de l\'écoute', !listenable(V('read')));
+
+    // Saisie
+    check('learnt accepté', checkForm('learnt', V('learn').preterit));
+    check('learned accepté', checkForm('learned', V('learn').preterit));
+    check('goed refusé', !checkForm('goed', V('go').preterit));
+    check('« to take » accepté pour la base', checkForm('to take', ['take'], { isBase: true }));
+    check('majuscules et espaces ignorés', checkForm('  TOOK ', V('take').preterit));
+    check('« was / were » accepté', checkForm('Was / were', V('be').preterit));
+    check('got et gotten acceptés', checkForm('got', V('get').participle) && checkForm('gotten', V('get').participle));
+    check('champ vide refusé', !checkForm('', V('go').preterit));
+    check('« went gone » refusé pour le prétérit', !checkForm('went gone', V('go').preterit));
+
+    // QCM : pour chaque verbe, 4 propositions différentes, une seule correcte
+    let qcmOk = true;
+    for (const v of verbs) for (const which of ['preterit', 'participle']) {
+      const o = qcmOptions(v, which, verbs);
+      if (o.length !== 4 || new Set(o).size !== 4 || o.filter((x) => v[which].includes(x)).length !== 1) { qcmOk = false; console.log(v.base, which, o); }
+    }
+    check('QCM : 4 propositions, une seule bonne, pour les 91 verbes', qcmOk);
+    const goOpts = qcmOptions(V('go'), 'preterit', verbs);
+    check('QCM de go : pièges goed, gone, wented', ['goed', 'gone', 'wented'].every((x) => goOpts.includes(x)));
+
+    // Écoute
+    let listenOk = true;
+    for (const v of verbs.filter(listenable)) {
+      const q = listenQuestion(v, verbs);
+      const ok = q.options.length === 4 && q.options.includes(v) && q.heard !== v.base
+        && q.options.filter((o) => [o.base, ...o.preterit, ...o.participle].includes(q.heard)).length === 1;
+      if (!ok) listenOk = false;
+    }
+    check('Écoute : 4 verbes, un seul correspond au mot entendu', listenOk);
+    const noListen = buildQuestions(verbs.map((verb) => ({ verb, kind: 'review' })), verbs, { canListen: false });
+    check('Sans voix : aucune question d\'écoute', noListen.every((q) => q.type !== 'listen'));
+    const fresh = buildQuestions(verbs.map((verb) => ({ verb, kind: 'new' })), verbs);
+    check('Verbe nouveau : jamais de saisie', fresh.every((q) => q.type !== 'type'));
+
+    // Boîtes de Leitner
+    const d = '2027-01-10';
+    const c1 = record(undefined, true, d);
+    check('Nouveau verbe juste : boîte 2, revient dans 2 jours', c1.box === 2 && c1.due === addDays(d, 2));
+    const c2 = record(c1, false, d);
+    check('Erreur : retour en boîte 1, à revoir dès la prochaine séance', c2.box === 1 && c2.due === d);
+    let c5 = { box: 5, due: d, seen: 4, wrong: 0 };
+    c5 = record(c5, true, d);
+    check('Boîte 5 juste : reste en boîte 5, revient dans 14 jours', c5.box === 5 && c5.due === addDays(d, 14));
+    check('Complément juste : ne monte pas de boîte', record({ box: 2, due: addDays(d, 1), seen: 1, wrong: 0 }, true, d, true).box === 2);
+    check('Rythme : 0, 2, 4, 7 et 14 jours', INTERVALS.slice(1).join() === '0,2,4,7,14');
+
+    // Choix des verbes de la séance
+    const s1 = pickSession(verbs, {}, d);
+    check('Première séance : 10 verbes nouveaux de niveau 1', s1.length === 10 && s1.every((x) => x.kind === 'new' && x.verb.level === 1));
+    const progress = {};
+    s1.forEach((x, i) => { progress[x.verb.base] = record(undefined, i !== 0, d); });
+    const missed = s1[0].verb.base;
+    const s2 = pickSession(verbs, progress, addDays(d, 1));
+    check('Un verbe raté revient dans la séance suivante', s2.some((x) => x.verb.base === missed));
+    check('Séance suivante : 10 questions, au plus 3 verbes nouveaux', s2.length === 10 && s2.filter((x) => x.kind === 'new').length <= 3);
+    check('Les verbes sont différents dans une séance', new Set(s2.map((x) => x.verb.base)).size === 10);
+
+    // Série de jours
+    const st = { streak: 0, lastDay: null };
+    updateStreak(st, d); updateStreak(st, d); updateStreak(st, addDays(d, 1));
+    check('Série : 2 jours de suite = 2, deux séances le même jour comptent une fois', st.streak === 2);
+    check('Série affichée à 0 après 2 jours sans séance, sans rien effacer', currentStreak(st, addDays(d, 4)) === 0 && st.streak === 2);
+    updateStreak(st, addDays(d, 4));
+    check('Série relancée à 1 après une pause', st.streak === 1);
+
+    // Export / import
+    const saved = { version: 1, points: 120, verbs: { go: { box: 3 } }, name: 'Élève' };
+    const back = importCode(exportCode(saved));
+    check('Export puis import : progression identique', back && back.points === 120 && back.verbs.go.box === 3 && back.name === 'Élève');
+    check('Import d\'un code invalide refusé', importCode('n\'importe quoi') === null);
+
+    const ko = results.filter((r) => !r.ok);
+    document.getElementById('result').textContent = ko.length ? `${ko.length} test(s) à revoir sur ${results.length}` : `Tout est bon (${results.length} tests)`;
+    document.getElementById('list').innerHTML = results.map((r) => `<li class="${r.ok ? 'ok' : 'ko'}">${r.ok ? 'OK' : 'À revoir'} : ${r.name}</li>`).join('');
+    window.TESTS_DONE = { total: results.length, ko: ko.map((r) => r.name) };
+  </script>
+</body>
+</html>

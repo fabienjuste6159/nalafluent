@@ -50,6 +50,7 @@ L'application est un site statique en HTML, CSS et JavaScript, sans framework et
 ├── index.html
 ├── manifest.json
 ├── sw.js                  service worker (cache hors connexion)
+├── tests.html             tests intégrés (ouvrir dans le navigateur)
 ├── icons/                 icônes 192 et 512 px + apple-touch-icon 180 px
 ├── css/style.css
 ├── js/
@@ -83,7 +84,7 @@ La v1 contient deux modules : le quiz des verbes irréguliers avec l'avatar qui 
 ### Version 1 : verbes irréguliers
 
 - **Écran d'accueil** : l'avatar salue l'élève, affiche sa série de jours consécutifs, ses points et un bouton « Séance du jour ».
-- **Séance du jour** : 10 questions, environ 5 minutes. Les verbes ratés reviennent en priorité. Au plus 3 verbes nouveaux par séance, pour ne pas décourager.
+- **Séance du jour** : 10 questions, environ 5 minutes. Les verbes ratés reviennent en priorité. Au plus 3 verbes nouveaux par séance, pour ne pas décourager. Exception : la toute première séance prend 10 verbes de niveau 1 pour démarrer. S'il manque des verbes à réviser, la séance se complète avec des verbes déjà vus (une bonne réponse ne les fait pas monter de boîte). Un verbe nouveau est d'abord posé en QCM ou à l'écoute, jamais en saisie.
 - **Trois types de questions**, mélangés :
     1. Saisie : « *prendre* → base, prétérit, participe passé ? » (3 champs)
     2. QCM : « Prétérit de *to go* ? » avec 4 propositions dont des pièges réalistes (*goed*, *gone*, *wented*)
@@ -91,7 +92,7 @@ La v1 contient deux modules : le quiz des verbes irréguliers avec l'avatar qui 
 - **Correction immédiate** : l'avatar réagit (content ou encourageant), prononce la bonne réponse et l'affiche.
 - **Tolérance de saisie** : ignorer majuscules et espaces en trop, accepter « to » devant la base (*to take*). Accepter les doubles formes reconnues (*learnt / learned*, *dreamt / dreamed*, *got / gotten*).
 - **Répétition espacée** par boîtes de Leitner (5 boîtes) : bonne réponse = boîte suivante, erreur = retour en boîte 1. Rythme de révision : boîte 1 à chaque séance, boîte 2 tous les 2 jours, boîte 3 tous les 4 jours, boîte 4 chaque semaine, boîte 5 toutes les 2 semaines.
-- **Mode « Liste »** : consulter tous les verbes, les écouter, filtrer par « à revoir ».
+- **Mode « Liste »** : consulter tous les verbes, les écouter, filtrer par « à revoir » (verbes ratés à la dernière question).
 - **Progression** : nombre de verbes maîtrisés (arrivés en boîte 5) sur le total, série de jours (un jour compte dès qu'une séance est terminée), points.
 - **Export / import de la progression** sous forme de code à copier-coller, pour ne rien perdre en changeant de téléphone.
 - **Réglages** : voix britannique ou américaine, vitesse de la voix, son activé ou non.
@@ -240,6 +241,11 @@ L'app doit donner envie à un ado de 14 ans de l'ouvrir : un look de jeu mobile 
 - **Retour immédiat** : chaque réponse déclenche une réaction visible en moins de 200 ms, plus une vibration courte si le téléphone le permet (Android seulement : l'iPhone ne vibre pas depuis une page web).
 - **Séances courtes** : une séance tient en 5 minutes, avec une barre de progression visible.
 - **Ton** : encourageant, jamais culpabilisant. Pas de message du type « Tu as perdu ta série » en rouge.
+
+## Vérifier et mettre en ligne
+
+- **Tests :** ouvrir `tests.html` dans un navigateur (en ligne : `https://fabienjuste6159.github.io/nalafluent/tests.html`). La page affiche « Tout est bon » ou la liste de ce qui est à revoir. On ne met jamais en ligne une version qui ne passe pas. Quand on ajoute une règle importante, on ajoute le test qui va avec.
+- **Mise en ligne :** GitHub Pages publie automatiquement la branche `main`. À chaque mise en ligne, changer `VERSION` en haut de `sw.js` (et ajouter tout nouveau fichier à sa liste `FILES`), sinon les téléphones gardent l'ancienne version.
 
 ## Plan de développement avec Claude Code
 
