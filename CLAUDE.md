@@ -281,7 +281,7 @@ Le projet se construit en 7 étapes, une par session de Claude Code, en testant 
     Crée js/srs.js (boîtes de Leitner) et js/modules/verbs.js : séance du jour de 10 questions avec les 3 types de questions décrits, correction immédiate, réactions de l'avatar, et le mode Liste.
     ```
 
-6. **Défis, p****rogression et réglages**
+6. **Défis, progression et réglages**
 
     ```
     Crée data/challenges.json et l'écran Défis (défi du jour, défi de la semaine, page Idées) d'après CLAUDE.md. Crée aussi js/storage.js et les écrans Progression et Réglages : série de jours, points, verbes maîtrisés, export / import par code à copier, choix de la voix et de sa vitesse, invitation à installer l'app sur l'écran d'accueil.

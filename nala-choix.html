@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NalaFluent : choisir le style de Nala</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { overflow-y: auto; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
+    h1 { color: var(--main); margin: 0 0 4px; font-size: 1.6rem; }
+    .lead { color: var(--muted); margin: 0 0 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card { background: var(--card); border-radius: 24px; padding: 16px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.08); text-align: center; }
+    .card h2 { margin: 4px 0 2px; font-size: 1.3rem; }
+    .card p { margin: 0 0 8px; color: var(--muted); font-size: 0.95rem; }
+    .big { width: 230px; margin: 0 auto; }
+    .small { display: flex; justify-content: center; gap: 14px; align-items: end; margin: 8px 0 12px; color: var(--muted); font-size: 0.8rem; }
+    .small div { width: 56px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .btns button { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--main); background: transparent; color: var(--main); font: inherit; font-weight: 700; }
+  </style>
+  <style id="nala-css"></style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Choisis le style de Nala</h1>
+    <p class="lead">Teste chaque Nala avec les boutons, puis dis à Claude laquelle garder (A, B ou C).</p>
+    <div class="grid" id="grid"></div>
+  </div>
+  <script type="module">
+    import { nalaSVG, NALA_CSS } from './js/nala-svg.js';
+    import { speak } from './js/speech.js';
+    document.getElementById('nala-css').textContent = NALA_CSS;
+
+    const VARIANTS = [
+      ['A', 'contour', 'Cartoon à contour', 'Traits épais, couleurs franches, très lisible en petit.'],
+      ['B', 'doux', 'Douce', 'Sans contour, dégradés, grands yeux.'],
+      ['C', 'bringe', 'Bringée', 'Contour fin, rayures de la robe visibles.'],
+    ];
+    const grid = document.getElementById('grid');
+    for (const [letter, style, name, desc] of VARIANTS) {
+      const card = document.createElement('section');
+      card.className = 'card';
+      card.innerHTML = `
+        <h2>${letter}. ${name}</h2><p>${desc}</p>
+        <div class="big">${nalaSVG(style, 'n' + letter)}</div>
+        <div class="small"><div>${nalaSVG(style, 's' + letter)}</div><span>taille quiz</span></div>
+        <div class="btns">
+          <button data-a="talk">Parler</button><button data-a="happy">Contente</button>
+          <button data-a="encourage">Encourage</button><button data-a="listen">Écoute</button>
+        </div>`;
+      grid.append(card);
+      const svg = card.querySelector('.big svg');
+      card.querySelector('.btns').addEventListener('click', (e) => {
+        const a = e.target.dataset.a; if (!a) return;
+        if (a === 'talk') return talk(svg);
+        svg.classList.remove('happy', 'encourage', 'listen'); void svg.getBoundingClientRect();
+        svg.classList.add(a);
+        if (a === 'happy') speak('Well done!');
+        if (a === 'encourage') speak("Almost! Let's try again.");
+        setTimeout(() => svg.classList.remove(a), 1600);
+      });
+    }
+
+    // Bouche qui parle : alterne fermée / mi-ouverte / ouverte entre start et end de la voix.
+    function talk(svg) {
+      let timer = null;
+      const shapes = ['half', 'open', 'half', 'closed'];
+      const start = () => { let i = 0; clearInterval(timer); timer = setInterval(() => svg.dataset.mouth = shapes[i++ % 4], 130); };
+      const stop = () => { clearInterval(timer); svg.dataset.mouth = 'closed'; };
+      const spoke = speak("Hi, I'm Nala! Let's learn English together!", { onStart: start, onEnd: stop });
+      if (!spoke) { start(); setTimeout(stop, 2200); }
+    }
+
+    // Clignement des yeux toutes les 3 à 6 s
+    for (const svg of document.querySelectorAll('svg.nala')) {
+      const blink = () => { svg.classList.remove('blink'); void svg.getBoundingClientRect(); svg.classList.add('blink'); setTimeout(blink, 3000 + Math.random() * 3000); };
+      setTimeout(blink, 1000 + Math.random() * 3000);
+    }
+  </script>
+</body>
+</html>
