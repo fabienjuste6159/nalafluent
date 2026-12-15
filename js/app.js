@@ -1,25 +1,17 @@
 // NalaFluent : point d'entrée et navigation entre écrans (écran d'accueil provisoire, étape 1).
-import { speak } from './speech.js';
+import { createAvatar } from './avatar.js';
 import { load, askPersist } from './storage.js';
 
 const state = load();
 const bubble = document.getElementById('bubble');
-const avatar = document.querySelector('.avatar-placeholder');
 
-function say(text) {
-  bubble.textContent = text; // le texte s'affiche toujours, même son coupé
-  if (!state.settings.sound) return;
-  speak(text, {
-    lang: state.settings.voice, rate: state.settings.rate,
-    onStart: () => avatar.classList.add('talking'),
-    onEnd: () => avatar.classList.remove('talking'),
-  });
-}
+const nala = createAvatar(document.getElementById('avatar'), bubble, () => state.settings);
 
 // La voix ne peut démarrer qu'après un appui (règle de l'iPhone).
 document.getElementById('start').addEventListener('click', () => {
   askPersist();
-  say("Hi, I'm Nala! Let's learn English together!");
+  nala.celebrate();
+  nala.say("Hi, I'm Nala! Let's learn English together!");
 });
 
 // Invitation à installer l'app (sinon Safari peut effacer la progression).

@@ -1,4 +1,4 @@
-// Dessin de Nala en SVG. Trois variantes de style partagent la même construction.
+// Dessin de Nala en SVG (style A, cartoon à contour).
 // Chaque partie animable a un id : tête, oreilles, yeux, paupières, sourcils, bouche (3 formes).
 // p = préfixe des id (utile quand plusieurs Nala sont sur la même page).
 
@@ -8,13 +8,9 @@ const C = {
   ink: '#2b1d14', pink: '#ff4fa3', pink2: '#d81b72', pink3: '#ffb3d6', silver: '#c9ced6',
 };
 
+// Style retenu : A, cartoon à contour épais (les styles B et C ont été écartés).
 const STYLES = {
-  // A : cartoon à contour épais, couleurs franches
   contour: { stroke: C.ink, sw: 4, eyeR: 10, stripes: false, grad: false },
-  // B : doux, sans contour, dégradés, grands yeux
-  doux: { stroke: 'none', sw: 0, eyeR: 13, stripes: false, grad: true },
-  // C : graphique, contour fin et bringé visible
-  bringe: { stroke: C.ink, sw: 2.5, eyeR: 10, stripes: true, grad: false },
 };
 
 export function nalaSVG(style = 'contour', p = 'nala') {

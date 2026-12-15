@@ -30,14 +30,7 @@ body {
 .screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; }
 .logo { margin: 0; font-size: 2.4rem; font-weight: 900; color: var(--main); letter-spacing: -0.5px; }
 .logo span { color: var(--accent); }
-.avatar-placeholder {
-  width: 180px; height: 180px; border-radius: 50%;
-  display: grid; place-items: center; font-size: 96px;
-  background: var(--card); box-shadow: 0 10px 30px rgb(91 61 245 / 0.25);
-  border: 6px solid var(--accent);
-}
-.avatar-placeholder.talking { animation: bob 0.35s ease-in-out infinite alternate; }
-@keyframes bob { to { transform: translateY(-6px) rotate(-2deg); } }
+.avatar { width: min(230px, 60vw); }
 .bubble {
   margin: 0; max-width: 320px; padding: 14px 18px; border-radius: var(--radius);
   background: var(--card); box-shadow: 0 4px 14px rgb(0 0 0 / 0.08); font-size: 1.1rem; line-height: 1.4;

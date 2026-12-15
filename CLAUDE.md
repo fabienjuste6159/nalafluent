@@ -157,6 +157,8 @@ L'avatar s'appelle Nala : c'est la chienne de la famille, dessinée en version c
 
 **Style :** cartoon simple et mignon, grosse tête, petit corps, contours nets. Il doit être reconnaissable par la famille sans être une copie de la photo. On peut l'animer facilement : les oreilles qui bougent quand elle est contente, la tête penchée quand elle écoute.
 
+**Style retenu (décembre 2026) :** le style A, cartoon à contour épais. Le dessin est dans `js/nala-svg.js`, les états et la voix dans `js/avatar.js`.
+
 **Photo de référence :** placer une photo de face dans `reference/nala.jpg`. Claude Code peut lire l'image pour s'en inspirer. Comme le dépôt est public, ajouter le dossier `reference/` au fichier `.gitignore` pour que la photo ne soit pas mise en ligne.
 
 **Règles de dessin :**
