@@ -53,15 +53,16 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 - [ ] Après une séance, le bouton retour ramène à l'accueil, puis quitte l'appli au deuxième appui.
 - [ ] La voix, le mode avion et la sauvegarde, comme sur l'iPhone.
 
-## À relire par un adulte avant de faire tester l'élève
+## Contenu relu par Claude (décembre 2026)
 
-- [ ] Les 3 défis de la semaine ajoutés (film, carnet, 3 vidéos) dans `data/challenges.json`.
-- [ ] Les liens YouTube de l'écran Idées : ce sont des recherches de chaînes (BBC Learning English, Easy English), pas des chaînes précises.
-- [ ] Les verbes à double forme dans `data/verbs.json`.
+- Les 3 défis de la semaine ajoutés (film, carnet, 3 vidéos) : clairs, faisables, points cohérents avec les autres.
+- Les liens de l'écran Idées : ce sont des recherches YouTube (BBC Learning English, Easy English), pas des chaînes précises, donc rien qui puisse disparaître ou changer de propriétaire.
+- Les 91 verbes de `data/verbs.json` : identiques à l'annexe de `CLAUDE.md`, doubles formes comprises.
+- Le vocabulaire (`data/vocab.json`, 13 thèmes, 555 mots) : orthographe anglaise et française, traductions, niveau, exemples courts et justes, anglais britannique, pas deux mots avec la même traduction.
 
 ## Déjà vérifié automatiquement (décembre 2026)
 
-- 48 tests dans `tests.html` : tolérance de saisie, QCM sur les 91 verbes, boîtes de Leitner, série, export / import, défis, caresse de Nala, choix de la voix.
+- 54 tests dans `tests.html` : tolérance de saisie, QCM sur les 91 verbes, boîtes de Leitner, série, export / import, défis, caresse de Nala, choix de la voix, vocabulaire.
 - Tous les écrans à 375 px et 320 px, en thème clair et sombre : pas de défilement horizontal, zones tactiles d'au moins 44 px, champs en 16 px, contraste du texte suffisant.
 - Aucune requête vers un autre domaine que celui de l'appli.
 - Tous les fichiers de l'appli sont dans le cache hors connexion. Hors connexion, une séance complète se fait.

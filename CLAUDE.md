@@ -69,7 +69,7 @@ L'application est un site statique en HTML, CSS et JavaScript, sans framework et
 └── data/
     ├── verbs.json
     ├── challenges.json
-    ├── vocab.json         (v2 : thèmes 1 à 3 écrits, à relire)
+    ├── vocab.json         (v2 : 13 thèmes, 555 mots, relus)
     └── grammar.json       (v3)
 ```
 
@@ -123,9 +123,9 @@ L'essentiel des progrès se fait en dehors de l'appli, en écoutant et en lisant
 | Écris 3 phrases en anglais sur ton week-end | 5 min | 15 |
 | Joue à un jeu vidéo avec la langue réglée en anglais | 20 min | 20 |
 | Passe ton téléphone en anglais pendant 7 jours (défi de la semaine) | 7 jours | 100 |
-| Regarde un film en entier en anglais, avec les sous-titres en anglais (défi de la semaine, ajouté, à relire) | 1 à 2 h | 80 |
-| Écris 2 phrases en anglais chaque soir dans un carnet, pendant 7 jours (défi de la semaine, ajouté, à relire) | 7 jours | 80 |
-| Regarde 3 vidéos d'une chaîne pour apprendre l'anglais dans la semaine (défi de la semaine, ajouté, à relire) | 7 jours | 60 |
+| Regarde un film en entier en anglais, avec les sous-titres en anglais (défi de la semaine, ajouté) | 1 à 2 h | 80 |
+| Écris 2 phrases en anglais chaque soir dans un carnet, pendant 7 jours (défi de la semaine, ajouté) | 7 jours | 80 |
+| Regarde 3 vidéos d'une chaîne pour apprendre l'anglais dans la semaine (défi de la semaine, ajouté) | 7 jours | 60 |
 
 **Contenu de l'écran Idées :**
 
@@ -231,7 +231,7 @@ Chaque chapitre contient un rappel de la règle en 3 lignes maximum, en françai
 
 `alt` (facultatif) : autres réponses acceptées quand l'élève écrit, par exemple la forme américaine. `note` (facultatif) : une remarque courte en français, par exemple un faux ami. Anglais britannique comme au collège. L'exemple contient le mot et fait 12 mots au plus (vérifié dans `tests.html`). Thèmes : la maison, l'école, la famille, le sport, le corps et la santé, la nourriture, les vêtements, les métiers, les voyages et transports, la ville, la nature et l'environnement, les émotions et le caractère, les médias et la technologie.
 
-**Qualité :** tout le contenu généré par Claude Code doit être relu par un adulte avant mise en ligne. Une erreur dans une liste de verbes s'apprend aussi bien qu'une bonne réponse.
+**Qualité :** une erreur dans une liste de mots s'apprend aussi bien qu'une bonne réponse. Depuis décembre 2026, à la demande du propriétaire, c'est Claude Code qui relit le contenu qu'il génère avant mise en ligne : orthographe (correcteur anglais et français), sens et niveau de chaque mot, exemples, doublons, plus les tests de `tests.html`. Il signale les doutes au propriétaire au lieu de trancher seul.
 
 ## Données et vie privée
 

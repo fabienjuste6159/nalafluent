@@ -154,7 +154,7 @@
     // Vocabulaire (v2) : contenu à relire, vérifié avant d'être utilisé par l'appli
     const vocab = await fetch('data/vocab.json').then((r) => r.json());
     const words = vocab.themes.flatMap((t) => t.words.map((w) => ({ ...w, theme: t.id })));
-    check('Vocabulaire : chaque thème a entre 30 et 50 mots', vocab.themes.length >= 3 && vocab.themes.every((t) => t.id && t.name && t.words.length >= 30 && t.words.length <= 50));
+    check('Vocabulaire : 13 thèmes de 30 à 50 mots', vocab.themes.length === 13 && vocab.themes.every((t) => t.id && t.name && t.words.length >= 30 && t.words.length <= 50));
     const keys = words.map((w) => w.en.toLowerCase());
     check('Vocabulaire : aucun mot anglais en double', new Set(keys).size === keys.length);
     const okWord = (w) => [w.en, w.fr, w.example].every((x) => typeof x === 'string' && x === x.trim() && x && !x.includes('  '))
@@ -162,12 +162,18 @@
     const badWords = words.filter((w) => !okWord(w)).map((w) => w.en);
     check('Vocabulaire : chaque mot a sa traduction, son exemple et son niveau' + (badWords.length ? ' (' + badWords.join(', ') + ')' : ''), !badWords.length);
     // L'exemple contient le mot (sans « to » ni « to be ») et reste une phrase courte.
-    const head = (w) => w.en.toLowerCase().replace(/^to (be )?/, '').split(' ')[0];
+    const head = (w) => w.en.toLowerCase().replace(/^(to (be )?|an? )/, '').split(' ')[0];
     const badEx = words.filter((w) => !new RegExp('\\b' + head(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(w.example)
       || !/^[A-Z"']/.test(w.example) || !/[.!?]$/.test(w.example) || w.example.split(' ').length > 12).map((w) => w.en);
     check('Vocabulaire : chaque exemple contient le mot et fait 12 mots au plus' + (badEx.length ? ' (' + badEx.join(', ') + ')' : ''), !badEx.length);
-    const dupFr = vocab.themes.filter((t) => new Set(t.words.map((w) => w.fr)).size !== t.words.length).map((t) => t.id);
-    check('Vocabulaire : pas deux mots avec la même traduction dans un thème' + (dupFr.length ? ' (' + dupFr.join(', ') + ')' : ''), !dupFr.length);
+    // Pour les QCM : une traduction (ou une réponse acceptée) ne doit jamais appartenir à deux mots.
+    // Les précisions entre parenthèses comptent : « le bureau (le meuble) » ≠ « le bureau (le lieu de travail) ».
+    const frParts = (fr) => fr.split(/,(?![^(]*\))/).map((x) => x.trim().toLowerCase()).filter(Boolean);
+    const seenFr = new Map(); const dupFr = [];
+    for (const w of words) for (const f of frParts(w.fr)) { if (seenFr.has(f) && seenFr.get(f) !== w.en) dupFr.push(f); seenFr.set(f, w.en); }
+    check('Vocabulaire : pas deux mots avec la même traduction' + (dupFr.length ? ' (' + dupFr.join(', ') + ')' : ''), !dupFr.length);
+    const altClash = words.filter((w) => (w.alt || []).some((a) => keys.includes(a.toLowerCase()))).map((w) => w.en);
+    check('Vocabulaire : une réponse acceptée n\'est jamais un autre mot de la liste' + (altClash.length ? ' (' + altClash.join(', ') + ')' : ''), !altClash.length);
 
     const ko = results.filter((r) => !r.ok);
     document.getElementById('result').textContent = ko.length ? `${ko.length} test(s) à revoir sur ${results.length}` : `Tout est bon (${results.length} tests)`;
