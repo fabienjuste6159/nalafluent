@@ -17,7 +17,7 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 **Voix et Nala**
 
 - [ ] Après « Commencer », Nala dit « Hi, I'm Nala! » en anglais. Sa bouche bouge pendant la voix et s'arrête après.
-- [ ] Si Nala ne parle pas : vérifier le volume et le bouton silencieux sur le côté de l'iPhone.
+- [ ] Si Nala ne parle pas : Réglages de l'appli → « Écouter la voix ». Le message qui s'affiche dessous dit si le téléphone a lancé la voix (alors c'est le volume ou le mode silencieux) ou si la voix n'a pas pu démarrer (alors c'est l'appli : noter le message).
 - [ ] Réglages : voix britannique puis américaine, vitesse lente puis rapide, « Écouter la voix ».
 - [ ] Son coupé dans Réglages : Nala ne parle plus, mais son texte reste dans la bulle.
 - [ ] Toucher Nala sur l'accueil : elle bouge les oreilles, des cœurs apparaissent, elle dit une petite phrase. Pendant une question : des cœurs seulement, la consigne reste dans la bulle.
@@ -61,7 +61,7 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 
 ## Déjà vérifié automatiquement (décembre 2026)
 
-- 43 tests dans `tests.html` : tolérance de saisie, QCM sur les 91 verbes, boîtes de Leitner, série, export / import, défis, caresse de Nala.
+- 48 tests dans `tests.html` : tolérance de saisie, QCM sur les 91 verbes, boîtes de Leitner, série, export / import, défis, caresse de Nala, choix de la voix.
 - Tous les écrans à 375 px et 320 px, en thème clair et sombre : pas de défilement horizontal, zones tactiles d'au moins 44 px, champs en 16 px, contraste du texte suffisant.
 - Aucune requête vers un autre domaine que celui de l'appli.
 - Tous les fichiers de l'appli sont dans le cache hors connexion. Hors connexion, une séance complète se fait.

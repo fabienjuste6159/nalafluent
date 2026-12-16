@@ -21,6 +21,7 @@
     import { exportCode, importCode } from './js/storage.js';
     import { weekStart, refresh, swap, complete, currentChallenge } from './js/modules/challenges.js';
     import { petPhrase, PET_PHRASES, PET_ENOUGH } from './js/avatar.js';
+    import { chooseVoice } from './js/speech.js';
 
     const results = [];
     const check = (name, ok) => results.push({ name, ok: !!ok });
@@ -104,6 +105,15 @@
     check('Import d\'un code invalide refusé', importCode('n\'importe quoi') === null);
     const old = importCode(exportCode({ version: 1, points: 5, settings: { voice: 'en-US' } }));
     check('Ancien code sans tous les réglages : réglages complétés', old && old.settings.voice === 'en-US' && old.settings.rate === 0.9 && old.settings.sound === true && old.verbs && old.petted === false);
+
+    // Choix de la voix
+    const vx = (name, lang, local = true) => ({ name, lang, localService: local });
+    const apple = [vx('Bad News', 'en-US'), vx('Bells', 'en-US'), vx('Albert', 'en-US'), vx('Eddy (English (US))', 'en-US'), vx('Samantha', 'en-US'), vx('Thomas', 'fr-FR'), vx('Daniel', 'en-GB')];
+    check('Voix : Samantha pour l\'américain, jamais une voix fantaisie', chooseVoice(apple, 'en-US')?.name === 'Samantha');
+    check('Voix : Daniel pour le britannique', chooseVoice(apple, 'en-GB')?.name === 'Daniel');
+    check('Voix : que des voix fantaisie ou françaises, pas de voix', chooseVoice([vx('Bells', 'en-US'), vx('Zarvox', 'en-US'), vx('Thomas', 'fr-FR')], 'en-GB') === null);
+    check('Voix : une voix de l\'appareil passe avant une voix en ligne', chooseVoice([vx('Google UK English Female', 'en-GB', false), vx('Microsoft Libby', 'en-GB')], 'en-GB')?.name === 'Microsoft Libby');
+    check('Voix : autre accent anglais s\'il manque celui demandé', chooseVoice([vx('Karen', 'en_AU')], 'en-GB')?.name === 'Karen');
 
     // Caresse de Nala
     let last = '', repeat = false, unknown = false;

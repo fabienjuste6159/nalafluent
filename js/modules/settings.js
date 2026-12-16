@@ -1,5 +1,5 @@
 // Écran Réglages : prénom, voix, vitesse, son, installation, changement de téléphone, à propos.
-import { speak, hasVoice } from '../speech.js';
+import { speak, hasVoice, voiceInfo, lastSpeech } from '../speech.js';
 import { exportCode, importCode } from '../storage.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -34,6 +34,12 @@ export function createSettings(ctx) {
   function render() {
     const s = ctx.state.settings;
     const missing = !hasVoice(s.voice) && hasVoice(s.voice === 'en-GB' ? 'en-US' : 'en-GB');
+    // Diagnostic : quelle voix Nala utilise sur ce téléphone.
+    const info = voiceInfo(s.voice);
+    const voiceLine = !info.supported ? 'Ce navigateur ne sait pas faire parler Nala : elle écrit dans sa bulle.'
+      : info.name ? `Voix utilisée sur ce téléphone : ${info.name}.`
+      : info.total ? 'Aucune voix anglaise sur ce téléphone : Nala écrit dans sa bulle sans parler.'
+      : '';
     root.innerHTML = `
       <section class="panel">
         <h3>Ton prénom</h3>
@@ -52,6 +58,7 @@ export function createSettings(ctx) {
           <button class="switch" data-act="sound" role="switch" aria-checked="${s.sound !== false}"><i></i><span class="sr">Son</span></button>
         </div>
         <button class="link-button" data-act="test">Écouter la voix</button>
+        <p class="hint" id="voice-status">${esc(voiceLine)}</p>
       </section>
 
       <section class="panel">
@@ -102,7 +109,20 @@ export function createSettings(ctx) {
     }
     const act = btn.dataset.act;
     if (act === 'sound') { s.sound = s.sound === false; ctx.save(); render(); }
-    if (act === 'test') speak('Hello! Can you hear me? This is my English voice.', { lang: s.voice, rate: s.rate });
+    if (act === 'test') {
+      speak('Hello! Can you hear me? This is my English voice.', { lang: s.voice, rate: s.rate });
+      const status = () => document.getElementById('voice-status');
+      status().textContent = 'Écoute bien…';
+      // Démarrée mais rien entendu : c'est le volume ou le mode silencieux du téléphone.
+      setTimeout(() => {
+        if (!status()) return;
+        status().textContent = lastSpeech.error
+          ? `La voix n'a pas pu démarrer (erreur « ${lastSpeech.error} »).`
+          : lastSpeech.started
+            ? 'Le téléphone a lancé la voix. Tu n\'entends rien ? Monte le volume et enlève le mode silencieux.'
+            : 'La voix n\'a pas démarré. Ferme complètement l\'appli, rouvre-la et réessaie.';
+      }, 2500);
+    }
     if (act === 'install' && installPrompt) {
       installPrompt.prompt();
       try { await installPrompt.userChoice; } catch { /* ignoré */ }
