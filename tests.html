@@ -151,6 +151,24 @@
     check('Lundi : nouveau défi de la semaine', cs.weeklyId !== w && cs.weeklyDone === false);
     check('Liste pas encore chargée : rien n\'est tiré', refresh({}, [], '2026-12-17').dailyId === undefined);
 
+    // Vocabulaire (v2) : contenu à relire, vérifié avant d'être utilisé par l'appli
+    const vocab = await fetch('data/vocab.json').then((r) => r.json());
+    const words = vocab.themes.flatMap((t) => t.words.map((w) => ({ ...w, theme: t.id })));
+    check('Vocabulaire : chaque thème a entre 30 et 50 mots', vocab.themes.length >= 3 && vocab.themes.every((t) => t.id && t.name && t.words.length >= 30 && t.words.length <= 50));
+    const keys = words.map((w) => w.en.toLowerCase());
+    check('Vocabulaire : aucun mot anglais en double', new Set(keys).size === keys.length);
+    const okWord = (w) => [w.en, w.fr, w.example].every((x) => typeof x === 'string' && x === x.trim() && x && !x.includes('  '))
+      && (w.level === 1 || w.level === 2) && (!w.alt || (Array.isArray(w.alt) && w.alt.every((a) => typeof a === 'string' && a))) && (!w.note || typeof w.note === 'string');
+    const badWords = words.filter((w) => !okWord(w)).map((w) => w.en);
+    check('Vocabulaire : chaque mot a sa traduction, son exemple et son niveau' + (badWords.length ? ' (' + badWords.join(', ') + ')' : ''), !badWords.length);
+    // L'exemple contient le mot (sans « to » ni « to be ») et reste une phrase courte.
+    const head = (w) => w.en.toLowerCase().replace(/^to (be )?/, '').split(' ')[0];
+    const badEx = words.filter((w) => !new RegExp('\\b' + head(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(w.example)
+      || !/^[A-Z"']/.test(w.example) || !/[.!?]$/.test(w.example) || w.example.split(' ').length > 12).map((w) => w.en);
+    check('Vocabulaire : chaque exemple contient le mot et fait 12 mots au plus' + (badEx.length ? ' (' + badEx.join(', ') + ')' : ''), !badEx.length);
+    const dupFr = vocab.themes.filter((t) => new Set(t.words.map((w) => w.fr)).size !== t.words.length).map((t) => t.id);
+    check('Vocabulaire : pas deux mots avec la même traduction dans un thème' + (dupFr.length ? ' (' + dupFr.join(', ') + ')' : ''), !dupFr.length);
+
     const ko = results.filter((r) => !r.ok);
     document.getElementById('result').textContent = ko.length ? `${ko.length} test(s) à revoir sur ${results.length}` : `Tout est bon (${results.length} tests)`;
     document.getElementById('list').innerHTML = results.map((r) => `<li class="${r.ok ? 'ok' : 'ko'}">${r.ok ? 'OK' : 'À revoir'} : ${r.name}</li>`).join('');

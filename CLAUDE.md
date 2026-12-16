@@ -69,7 +69,7 @@ L'application est un site statique en HTML, CSS et JavaScript, sans framework et
 └── data/
     ├── verbs.json
     ├── challenges.json
-    ├── vocab.json         (v2)
+    ├── vocab.json         (v2 : thèmes 1 à 3 écrits, à relire)
     └── grammar.json       (v3)
 ```
 
@@ -221,7 +221,15 @@ Format attendu dans `data/verbs.json` :
 
 Chaque chapitre contient un rappel de la règle en 3 lignes maximum, en français, puis 15 à 20 exercices courts (trou à compléter, choix multiple, remise en ordre de mots).
 
-**Vocabulaire (v2) :** 30 à 50 mots par thème, chacun avec traduction et phrase d'exemple courte en anglais. Thèmes : la maison, l'école, la famille, le sport, le corps et la santé, la nourriture, les vêtements, les métiers, les voyages et transports, la ville, la nature et l'environnement, les émotions et le caractère, les médias et la technologie.
+**Vocabulaire (v2) :** 30 à 50 mots par thème, chacun avec traduction et phrase d'exemple courte en anglais. Format dans `data/vocab.json`, un thème par bloc :
+
+```json
+{ "themes": [ { "id": "maison", "name": "La maison", "words": [
+  { "en": "flat", "fr": "l'appartement", "example": "We live in a flat in the city centre.", "level": 1, "alt": ["apartment"] }
+] } ] }
+```
+
+`alt` (facultatif) : autres réponses acceptées quand l'élève écrit, par exemple la forme américaine. `note` (facultatif) : une remarque courte en français, par exemple un faux ami. Anglais britannique comme au collège. L'exemple contient le mot et fait 12 mots au plus (vérifié dans `tests.html`). Thèmes : la maison, l'école, la famille, le sport, le corps et la santé, la nourriture, les vêtements, les métiers, les voyages et transports, la ville, la nature et l'environnement, les émotions et le caractère, les médias et la technologie.
 
 **Qualité :** tout le contenu généré par Claude Code doit être relu par un adulte avant mise en ligne. Une erreur dans une liste de verbes s'apprend aussi bien qu'une bonne réponse.
 
