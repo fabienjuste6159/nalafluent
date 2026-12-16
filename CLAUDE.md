@@ -59,6 +59,7 @@ L'application est un site statique en HTML, CSS et JavaScript, sans framework et
 │   ├── speech.js          synthèse et reconnaissance vocale
 │   ├── storage.js         sauvegarde, export / import
 │   ├── srs.js             répétition espacée (boîtes de Leitner)
+│   ├── levels.js          niveaux du jeu (1 à 10), défi du niveau
 │   └── modules/
 │       ├── verbs.js       questions sur les verbes irréguliers
 │       ├── vocab.js       exercices de vocabulaire (v2)
@@ -71,6 +72,7 @@ L'application est un site statique en HTML, CSS et JavaScript, sans framework et
     ├── verbs.json
     ├── challenges.json
     ├── vocab.json         (v2 : 13 thèmes, 555 mots, relus)
+    ├── levels.json        les 10 niveaux : verbes, thèmes, chapitre de grammaire
     └── grammar.json       (v3)
 ```
 
@@ -155,13 +157,45 @@ L'essentiel des progrès se fait en dehors de l'appli, en écoutant et en lisant
 - **Correction** : Nala dit le mot puis la phrase d'exemple. La remarque du mot (`note`, faux amis) s'affiche dessous.
 - **Progression** : mots maîtrisés sur 555 et thème en cours. Sur l'accueil, « maîtrisés » compte les verbes et les mots. Les mots sont sauvegardés dans `vocab` (même format de fiche que `verbs`).
 
+### Niveaux (décembre 2026)
+
+**Objectif du propriétaire :** arriver à parler et à s'exercer comme dans une appli de langues par niveaux : des exercices courts, des phrases à construire, à écouter et à dire. S'il manque un thème ou une partie pour y arriver, on l'ajoute. On reprend le principe de ce type d'appli, pas son nom ni son look : NalaFluent garde Nala et son propre style.
+
+10 niveaux, de A1 à B1, dans `data/levels.json`. Chaque niveau réunit un chapitre de grammaire, deux thèmes de vocabulaire et des verbes irréguliers (les 52 essentiels sur les niveaux 1 à 5, les 39 autres sur les niveaux 6 à 10).
+
+| Niveau | Grammaire | Thèmes (* : à écrire) |
+|---|---|---|
+| 1 · A1 | Le présent | La maison, la famille |
+| 2 · A1 | Les questions | L'école, la journée type* |
+| 3 · A1 | Les quantités (*some, any, much, many*) | La nourriture, les courses et l'argent* |
+| 4 · A2 | Le passé (prétérit) | Les vêtements, la météo et les saisons* |
+| 5 · A2 | Le futur | Les voyages, les pays et nationalités* |
+| 6 · A2 | Comparer | Le sport, les animaux* |
+| 7 · A2 | Pouvoir et devoir (modaux) | Le corps et la santé, la ville |
+| 8 · A2+ | Le present perfect | Les médias, les loisirs* |
+| 9 · A2+ | Si… et *would* | Les émotions, les métiers |
+| 10 · B1 | Le passif | La nature, les fêtes et traditions* |
+
+- **Séance du jour** : les nouveautés viennent du niveau en cours (`rankFor` dans `js/levels.js`) : d'abord l'essentiel du niveau, puis l'essentiel des niveaux d'avant pas encore vu (niveau sauté, contenu ajouté depuis), puis les mots « pour aller plus loin ». Jamais de nouveauté d'un niveau pas encore atteint. Les révisions portent sur tout ce qui a été vu.
+- **L'essentiel d'un niveau** : ses verbes et les mots de niveau 1 de ses thèmes (plus tard : sa grammaire et ses phrases).
+- **Défi du niveau** : 15 questions sur l'essentiel du niveau (5 verbes, 10 mots), 12 bonnes réponses pour passer au niveau suivant, +100 points. Nala le propose en bouton principal quand tout l'essentiel du niveau a été vu et que 80 % est su (bonne réponse à la dernière question). Il reste possible avant, par le lien « Déjà facile ? Tente le défi du niveau » : un bon élève saute les niveaux qu'il connaît déjà, sans test de départ. Raté : aucune pénalité, on retente quand on veut.
+- **Accueil** : la carte du niveau (numéro, A1 / A2 / B1, nom, barre de ce qui est su, série, points, maîtrisés), puis le bouton principal, toujours visible sans faire défiler, même sur un petit iPhone.
+- **Progrès** : le parcours des 10 niveaux (réussi, en cours avec son pourcentage, à venir).
+- **Sauvegarde** : `level` (1 à 10) et `finished` (vrai après le défi du niveau 10).
+
+**Étapes suivantes, dans l'ordre :**
+
+1. **Grammaire et phrases** (`data/grammar.json`) : pour chaque niveau, un rappel de 3 lignes et 30 exercices (trou à compléter, choix entre 4 réponses, phrase à remettre dans l'ordre en touchant les mots), plus des phrases à traduire et à écouter puis écrire.
+2. **Parler** : répéter une phrase de Nala, répondre à une question. Au micro si le téléphone le permet (`SpeechRecognition` : bien sur Android avec Chrome, moins sûr sur iPhone, surtout dans l'appli installée ; internet nécessaire ; la voix passe par Google ou Apple, donc micro coupé par défaut et une phrase d'explication avant la première utilisation). Sinon, l'élève dit la phrase à voix haute, écoute Nala et se note lui-même.
+3. **Les 7 nouveaux thèmes** marqués d'une étoile, déjà placés dans `levels.json` (identifiants : quotidien, courses, meteo, pays, animaux, loisirs, fetes).
+
 ### Versions suivantes
 
 | Version | Module | Contenu |
 |---|---|---|
 | v2 | Vocabulaire | Fait (décembre 2026) : 13 thèmes en exercices, mélangés aux verbes dans la séance du jour, en répétition espacée |
-| v3 | Grammaire | Exercices courts par chapitre du programme (voir section Contenu) |
-| v4 | Oral | L'avatar pose une question, l'élève répond au micro si le navigateur le permet, sinon il lit sa réponse à voix haute et s'auto-évalue |
+| v3 | Grammaire et phrases | Un chapitre par niveau (voir Niveaux et section Contenu), phrases à construire, traduire, écouter |
+| v4 | Oral | Dans les niveaux : l'avatar dit une phrase ou pose une question, l'élève répond au micro si le navigateur le permet, sinon il lit sa réponse à voix haute et s'auto-évalue |
 | v5 | Récompenses | Tenues et accessoires de l'avatar débloqués avec les points, badges |
 | v6 | Espace parent | Résumé de la semaine, protégé par un code simple, sans envoi de données |
 
@@ -225,7 +259,7 @@ Format attendu dans `data/verbs.json` :
 { "base": "go", "preterit": ["went"], "participle": ["gone"], "fr": "aller", "level": 1 }
 ```
 
-**Grammaire (v3), un chapitre par module :**
+**Grammaire (v3), un chapitre par niveau, dans l'ordre des niveaux (présent, questions, quantifieurs, prétérit, futur, comparatifs, modaux, present perfect, conditionnel, passif) :**
 
 1. Présent simple et présent en *be + -ing*
 2. Prétérit simple et prétérit en *be + -ing*
@@ -238,7 +272,7 @@ Format attendu dans `data/verbs.json` :
 9. Formation des questions et mots interrogatifs
 10. Quantifieurs : *some*, *any*, *much*, *many*, *a lot of*, *a few*, *a little*
 
-Chaque chapitre contient un rappel de la règle en 3 lignes maximum, en français, puis 15 à 20 exercices courts (trou à compléter, choix multiple, remise en ordre de mots).
+Chaque chapitre contient un rappel de la règle en 3 lignes maximum, en français, puis 30 exercices courts (trou à compléter, choix multiple, remise en ordre de mots), pour que le jeu ne tourne pas en rond.
 
 **Vocabulaire (v2) :** 30 à 50 mots par thème, chacun avec traduction et phrase d'exemple courte en anglais. Format dans `data/vocab.json`, un thème par bloc :
 
@@ -367,6 +401,13 @@ La v1 est terminée quand tous ces points passent sur un vrai iPhone (Safari et 
 - Un mot nouveau est d'abord posé en « Que veut dire… ? », jamais en saisie
 - *The kitchen* est accepté pour *kitchen*, *short* est refusé pour « le short »
 - Un mot raté revient dans la séance suivante
+
+**Niveaux :**
+
+- La séance du jour ne propose jamais de nouveauté d'un niveau pas encore atteint
+- Le défi du niveau donne le niveau suivant avec 12 bonnes réponses sur 15, sans pénalité en cas d'échec
+- Un bon élève peut sauter un niveau en réussissant son défi tout de suite
+- Le bouton principal de l'accueil reste visible sans faire défiler, même sur un petit iPhone
 
 ## Annexe : verbes irréguliers
 

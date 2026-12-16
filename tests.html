@@ -20,9 +20,10 @@
     import { checkForm, qcmOptions, listenable, listenQuestion, buildQuestions } from './js/modules/verbs.js';
     import { flattenVocab, checkWord, wordOptions, wordKind, wordListenable, wordQuestion } from './js/modules/vocab.js';
     import { buildDaily } from './js/modules/session.js';
+    import { assignLevels, rankFor, levelContent, levelStatus, pickBoss, bossPass, levelUp } from './js/levels.js';
     import { exportCode, importCode } from './js/storage.js';
     import { weekStart, refresh, swap, complete, currentChallenge } from './js/modules/challenges.js';
-    import { petPhrase, PET_PHRASES, PET_ENOUGH } from './js/avatar.js';
+    import { petPhrase, PET_PHRASES, PET_ENOUGH, frenchSpaces } from './js/avatar.js';
     import { chooseVoice } from './js/speech.js';
 
     const results = [];
@@ -219,13 +220,49 @@
     check('Séance suivante : 10 questions différentes, au plus 3 verbes et 3 mots nouveaux',
       p2.length === 10 && new Set(p2.map((x) => x.item)).size === 10
       && p2.filter((x) => x.mod === 'verb' && x.kind === 'new').length <= 3 && p2.filter((x) => x.mod === 'word' && x.kind === 'new').length <= 3);
-    const allHome = { verbs: {}, vocab: Object.fromEntries(W.filter((w) => w.theme === 0 && w.level === 1).map((w) => [w.en, { box: 3, due: addDays(d, 5), seen: 2, wrong: 0 }])) };
-    const p3 = pickDaily(verbs, W, allHome, d);
-    check('Mots essentiels de la maison tous vus : les nouveaux mots viennent de l\'école', p3.filter((x) => x.mod === 'word' && x.kind === 'new').every((x) => x.item.theme === 1));
     const p4 = pickDaily(verbs, [], { verbs: {}, vocab: {} }, d);
     check('Sans vocabulaire chargé : 10 verbes, comme avant', p4.length === 10 && p4.every((x) => x.mod === 'verb'));
     const qs = buildDaily(p2, verbs, W);
     check('Chaque fiche de la séance devient une question', qs.length === 10 && qs.every((q) => q.type && q.item));
+
+    // Niveaux : chaque verbe et chaque thème dans un seul niveau, de 1 à 10
+    const levels = (await fetch('data/levels.json').then((r) => r.json())).levels;
+    const lvVerbs = levels.flatMap((l) => l.verbs), lvThemes = levels.flatMap((l) => l.themes);
+    check('Niveaux : 10 niveaux, de A1 à B1, chacun avec un nom et un chapitre de grammaire',
+      levels.length === 10 && levels.every((l, i) => l.n === i + 1 && l.name && l.grammar && ['A1', 'A2', 'A2+', 'B1'].includes(l.cefr)));
+    check('Niveaux : les 91 verbes, chacun dans un seul niveau', lvVerbs.length === 91 && new Set(lvVerbs).size === 91 && verbs.every((v) => lvVerbs.includes(v.base)));
+    check('Niveaux : les verbes essentiels d\'abord (niveaux 1 à 5)', verbs.every((v) => (v.level === 1) === (levels.findIndex((l) => l.verbs.includes(v.base)) < 5)));
+    check('Niveaux : chaque thème de vocabulaire dans un seul niveau', vocab.themes.every((t) => lvThemes.filter((x) => x === t.id).length === 1) && new Set(lvThemes).size === lvThemes.length);
+    const VL = verbs.map((v) => ({ ...v })), WL = flattenVocab(vocab);
+    assignLevels(levels, VL, WL);
+    const GL = (en) => WL.find((w) => w.en === en).gl;
+    check('Niveaux : kitchen au niveau 1 (maison), pencil case au niveau 2 (école)', GL('kitchen') === 1 && GL('pencil case') === 2);
+    const q1 = pickDaily(VL, WL, { verbs: {}, vocab: {} }, d, { rank: rankFor(1) });
+    check('Niveau 1, première séance : 6 verbes et 4 mots, tous du niveau 1', q1.length === 10 && q1.filter((x) => x.mod === 'verb').length === 6 && q1.every((x) => x.item.gl === 1 && x.kind === 'new'));
+    let lockedOk = true;
+    for (let i = 0; i < 20; i++) if (pickDaily(VL, WL, { verbs: {}, vocab: {} }, d, { rank: rankFor(2) }).some((x) => x.item.gl > 2)) lockedOk = false;
+    check('Niveau 2 : jamais de nouveauté d\'un niveau pas encore atteint', lockedOk);
+    const st1 = { verbs: {}, vocab: {}, level: 1 };
+    const s0 = levelStatus(st1, 1, VL, WL);
+    check('Niveau 1 : l\'essentiel = 11 verbes et les mots de niveau 1 de la maison et de la famille',
+      s0.total === 11 + WL.filter((w) => w.gl === 1 && w.level === 1).length && !s0.ready);
+    const content1 = levelContent(1, VL, WL);
+    content1.forEach((x, i) => { const store = x.mod === 'verb' ? st1.verbs : st1.vocab; store[x.mod === 'verb' ? x.item.base : x.item.en] = { box: i % 10 === 0 ? 1 : 2, due: d, seen: 1, wrong: 0 }; });
+    check('Niveau 1 tout vu et su à 80 % : défi du niveau proposé', levelStatus(st1, 1, VL, WL).ready);
+    // Niveau 1 réussi, rien à réviser aujourd'hui : les nouveautés viennent du niveau 2.
+    const later = (m) => Object.fromEntries(Object.keys(m).map((k) => [k, { box: 2, due: addDays(d, 30), seen: 1, wrong: 0 }]));
+    const q2 = pickDaily(VL, WL, { verbs: later(st1.verbs), vocab: later(st1.vocab), level: 2 }, d, { rank: rankFor(2) });
+    const new2 = q2.filter((x) => x.kind === 'new');
+    check('Niveau 2 : 3 verbes et 3 mots nouveaux, tous du niveau 2', new2.length === 6 && new2.every((x) => x.item.gl === 2) && new2.filter((x) => x.mod === 'word').length === 3);
+    const boss = pickBoss(1, VL, WL);
+    check('Défi du niveau : 15 questions différentes, 5 verbes et 10 mots, tous du niveau', boss.length === 15 && new Set(boss.map((x) => x.item)).size === 15
+      && boss.filter((x) => x.mod === 'verb').length === 5 && boss.every((x) => x.item.gl === 1 && x.kind === 'review'));
+    check('Défi du niveau : 12 bonnes réponses sur 15 pour passer', bossPass(15) === 12);
+    const up = { level: 9 }; levelUp(up, 10); const up2 = { level: 10 }; levelUp(up2, 10);
+    check('Défi réussi : niveau suivant, et parcours terminé après le niveau 10', up.level === 10 && !up.finished && up2.level === 10 && up2.finished);
+    check('Ancien code de sauvegarde : niveau 1', importCode(exportCode({ version: 1, points: 3 })).level === 1);
+
+    check('Bulle : « to have » ? ne se coupe pas avant la ponctuation', frenchSpaces('Participe passé de « to have » ?') === 'Participe passé de «\u00a0to have\u00a0»\u00a0?' && frenchSpaces('Well done! Great job.') === 'Well done! Great job.');
 
     // Que du jeu : aucun écran de liste à consulter
     const page = await fetch('index.html').then((r) => r.text());

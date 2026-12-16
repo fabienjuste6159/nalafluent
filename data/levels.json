@@ -1,0 +1,12 @@
+{ "levels": [
+  {"n": 1, "name": "Le présent", "cefr": "A1", "grammar": "present", "themes": ["maison", "famille"], "verbs": ["be", "have", "do", "go", "get", "make", "sleep", "wake", "eat", "drink", "sit"]},
+  {"n": 2, "name": "Les questions", "cefr": "A1", "grammar": "questions", "themes": ["ecole", "quotidien"], "verbs": ["know", "think", "understand", "learn", "teach", "read", "write", "speak", "say", "tell", "forget"]},
+  {"n": 3, "name": "Les quantités", "cefr": "A1", "grammar": "quantifiers", "themes": ["nourriture", "courses"], "verbs": ["buy", "pay", "sell", "give", "take", "bring", "keep", "find", "lose", "put"]},
+  {"n": 4, "name": "Le passé", "cefr": "A2", "grammar": "past", "themes": ["vetements", "meteo"], "verbs": ["come", "see", "hear", "feel", "wear", "choose", "begin", "become", "fall", "break"]},
+  {"n": 5, "name": "Le futur", "cefr": "A2", "grammar": "future", "themes": ["voyages", "pays"], "verbs": ["leave", "meet", "fly", "drive", "run", "swim", "sing", "stand", "win", "send"]},
+  {"n": 6, "name": "Comparer", "cefr": "A2", "grammar": "comparison", "themes": ["sport", "animaux"], "verbs": ["catch", "throw", "hit", "beat", "ride", "shoot", "feed", "bite"]},
+  {"n": 7, "name": "Pouvoir et devoir", "cefr": "A2", "grammar": "modals", "themes": ["corps", "ville"], "verbs": ["hurt", "cut", "hold", "let", "mean", "spell", "show", "cost"]},
+  {"n": 8, "name": "Le present perfect", "cefr": "A2+", "grammar": "present-perfect", "themes": ["medias", "loisirs"], "verbs": ["draw", "dream", "ring", "spend", "lend", "hide", "hang", "stick"]},
+  {"n": 9, "name": "Si… et would", "cefr": "A2+", "grammar": "conditional", "themes": ["emotions", "metiers"], "verbs": ["build", "lead", "fight", "forgive", "steal", "tear", "shut", "smell"]},
+  {"n": 10, "name": "Le passif", "cefr": "B1", "grammar": "passive", "themes": ["nature", "fetes"], "verbs": ["grow", "blow", "burn", "freeze", "shine", "sink", "light"]}
+] }

@@ -33,9 +33,15 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 - [ ] Le lendemain : un verbe ou un mot raté la veille revient dans la séance.
 - [ ] Onglet Progrès : les mots maîtrisés et le thème en cours s'affichent.
 
+**Niveaux** (à essayer sur ton téléphone, pas sur celui de l'élève, car le défi change son niveau)
+
+- [ ] Après « Commencer », l'accueil montre « Niveau 1 · Le présent » et le bouton « Séance du jour » sans faire défiler.
+- [ ] « Déjà facile ? Tente le défi du niveau » : 15 questions. Avec 12 bonnes réponses ou plus, « Niveau 2 débloqué ! » et Nala fait la fête. Avec moins, « Presque ! » et on reste au niveau 1.
+- [ ] Onglet Progrès : le parcours montre le niveau 1 réussi et le niveau 2 en cours.
+
 **Sauvegarde et hors connexion**
 
-- [ ] Fermer complètement l'appli puis la rouvrir : points, série, verbes et mots sont conservés.
+- [ ] Fermer complètement l'appli puis la rouvrir : points, série, niveau, verbes et mots sont conservés.
 - [ ] En mode avion, l'appli installée s'ouvre et une séance se fait jusqu'au bout.
 - [ ] Réglages → « Copier mon code », puis coller le code dans Notes. Sur un autre téléphone, coller le code et « Restaurer » : les mêmes points reviennent.
 
@@ -65,8 +71,10 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 
 ## Déjà vérifié automatiquement (décembre 2026)
 
-- 74 tests dans `tests.html` : tolérance de saisie (verbes et mots), QCM sur les 91 verbes et les 555 mots, boîtes de Leitner, séance mélangée verbes et mots, série, export / import, défis, caresse de Nala, choix de la voix, contenu du vocabulaire.
+- 88 tests dans `tests.html` : tolérance de saisie (verbes et mots), QCM sur les 91 verbes et les 555 mots, boîtes de Leitner, séance mélangée verbes et mots, niveaux et défi du niveau, série, export / import, défis, caresse de Nala, choix de la voix, contenu du vocabulaire.
 - 7 séances jouées de bout en bout dans le navigateur, avec les 4 types de questions sur les mots, à 375 et 320 px, en thème clair et sombre.
+- Niveaux joués dans le navigateur : séance au niveau 1, défi réussi (niveau 2), défi raté, défi proposé quand le niveau est su, parcours dans Progrès.
+- Accueil : bouton principal visible sans défiler de 320 × 568 (iPhone SE) à 414 × 896.
 - Tous les écrans à 375 px et 320 px, en thème clair et sombre : pas de défilement horizontal, zones tactiles d'au moins 44 px, champs en 16 px, contraste du texte suffisant.
 - Aucune requête vers un autre domaine que celui de l'appli.
 - Tous les fichiers de l'appli sont dans le cache hors connexion. Hors connexion, une séance complète se fait.

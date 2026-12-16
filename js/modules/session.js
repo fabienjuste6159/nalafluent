@@ -1,6 +1,8 @@
-// Séance du jour : 10 questions qui mélangent verbes irréguliers et vocabulaire.
-// Le choix des fiches est dans srs.js (pickDaily), les questions dans verbs.js et vocab.js.
+// Séance du jour : 10 questions qui mélangent verbes irréguliers et vocabulaire du niveau de l'élève.
+// Défi du niveau : 15 questions sur l'essentiel du niveau, pour passer au suivant.
+// Le choix des fiches est dans srs.js (pickDaily) et levels.js (pickBoss), les questions dans verbs.js et vocab.js.
 import { pickDaily, record, verbKey, wordKey } from '../srs.js';
+import { rankFor, pickBoss, bossPass } from '../levels.js';
 import { verbQuestion, renderVerb, verbAnswer, esc } from './verbs.js';
 import { wordQuestion, renderWord, wordAnswer } from './vocab.js';
 
@@ -11,16 +13,21 @@ export function buildDaily(items, verbs, words, opts = {}) {
   return items.map((x) => (x.mod === 'verb' ? verbQuestion(x, verbs, opts) : wordQuestion(x, words, opts)));
 }
 
-// ctx : { verbs, words (getters), state, save, nala, today(), canListen(), onFinish(result) }
+// ctx : { verbs, words (getters), state, save, nala, today(), canListen(), onFinish({ good, total, boss }) }
 export function createSession(ctx) {
   const card = document.getElementById('question');
   const bar = document.getElementById('progress-bar');
   const counter = document.getElementById('progress-text');
   let session = null;
 
-  function start() {
-    const items = pickDaily(ctx.verbs, ctx.words, ctx.state, ctx.today());
-    session = { questions: buildDaily(items, ctx.verbs, ctx.words, { canListen: ctx.canListen() }), i: 0, good: 0 };
+  // boss : défi du niveau en cours.
+  function start({ boss = false } = {}) {
+    const level = ctx.state.level || 1;
+    const items = boss ? pickBoss(level, ctx.verbs, ctx.words)
+      : pickDaily(ctx.verbs, ctx.words, ctx.state, ctx.today(), { rank: rankFor(level) });
+    session = { questions: buildDaily(items, ctx.verbs, ctx.words, { canListen: ctx.canListen() }), i: 0, good: 0, boss };
+    const n = session.questions.length;
+    document.getElementById('boss-tag').textContent = boss ? `Défi du niveau ${level} · ${bossPass(n)} sur ${n} pour passer` : '';
     show();
   }
 
@@ -73,7 +80,7 @@ export function createSession(ctx) {
   }
 
   function finish() {
-    const result = { good: session.good, total: session.questions.length };
+    const result = { good: session.good, total: session.questions.length, boss: session.boss };
     session = null;
     ctx.onFinish(result);
   }

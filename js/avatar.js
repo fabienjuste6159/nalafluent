@@ -23,6 +23,9 @@ const PHRASES = {
   // On passe au verbe suivant après une erreur : pas de « try again » ici.
   encourage: ['Almost!', "Don't worry, you'll get it next time.", 'Good try!', 'Keep going, you can do it!'],
 };
+// Typographie française dans la bulle : espace insécable dans « … » et avant ? ! : ;
+// (la ponctuation ne se retrouve jamais seule en début de ligne).
+export const frenchSpaces = (t) => String(t).replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/ ([?!:;])/g, '\u00a0$1');
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
 // Caresse : quand on touche Nala, elle réagit avec une petite phrase (jamais deux fois la même de suite).
@@ -71,7 +74,7 @@ export function createAvatar(box, bubble, getSettings = () => ({}), options = {}
   // (la phrase coupée par une nouvelle signale sa fin en retard, surtout sur iPhone).
   let talkId = 0;
   function say(text, display = text) {
-    if (bubble) bubble.textContent = display;
+    if (bubble) bubble.textContent = frenchSpaces(display);
     const id = ++talkId;
     const s = getSettings();
     if (s.sound === false) { mouthStop(); return; }

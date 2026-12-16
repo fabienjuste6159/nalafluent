@@ -28,8 +28,15 @@
       <h1 class="logo">Nala<span>Fluent</span></h1>
       <div class="slot slot-big" id="home-slot"></div>
       <p class="hint pet-hint" id="pet-hint" hidden>Touche Nala pour la caresser.</p>
-      <ul class="stats" id="stats"></ul>
+      <div class="level-card" id="level-card" hidden>
+        <p class="lv-top"><b id="lv-num"></b> <span class="lv-cefr" id="lv-cefr"></span></p>
+        <p class="lv-name" id="lv-name"></p>
+        <div class="meter"><i id="lv-bar"></i></div>
+        <p class="lv-count" id="lv-count"></p>
+        <ul class="stats mini" id="stats"></ul>
+      </div>
       <button class="big-button" id="start">Commencer</button>
+      <button class="link-button" id="alt-action" hidden></button>
       <p class="hint" id="install-hint" hidden></p>
     </section>
 
@@ -40,6 +47,7 @@
         <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
         <span class="progress-text" id="progress-text"></span>
       </header>
+      <p class="boss-tag" id="boss-tag"></p>
       <div class="slot slot-small" id="session-slot"></div>
       <div class="question" id="question"></div>
     </section>
@@ -48,6 +56,7 @@
     <section class="screen screen-end" id="screen-end" hidden>
       <div class="slot slot-small" id="end-slot"></div>
       <h2 class="end-title" id="end-title"></h2>
+      <p class="hint" id="end-note" hidden></p>
       <ul class="stats" id="end-stats"></ul>
       <div class="cards" id="end-challenge"></div>
       <button class="big-button" id="end-home">Retour à l'accueil</button>

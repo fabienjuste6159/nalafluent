@@ -5,6 +5,7 @@ import { hasEnglishVoice } from './speech.js';
 import { todayStr, updateStreak, currentStreak, masteredCount } from './srs.js';
 import { flattenVocab } from './modules/vocab.js';
 import { createSession, POINTS_PER_ANSWER } from './modules/session.js';
+import { assignLevels, levelStatus, levelUp, bossPass } from './levels.js';
 import { createChallenges } from './modules/challenges.js';
 import { createProgress } from './modules/progress.js';
 import { createSettings } from './modules/settings.js';
@@ -21,8 +22,10 @@ const nala = createAvatar($('avatar'), $('bubble'), () => state.settings, {
   onPet: () => { if (!state.petted) { state.petted = true; persist(); $('pet-hint').hidden = true; } },
 });
 const FINISH_BONUS = 20;
+const LEVEL_BONUS = 100; // défi du niveau réussi
 let verbs = [];
 let words = []; // vocabulaire à plat (flattenVocab)
+let levels = []; // data/levels.json
 let challengeList = [];
 
 // ---------- Écrans ----------
@@ -66,19 +69,47 @@ window.addEventListener('popstate', () => {
 
 // ---------- Accueil ----------
 function plural(n, word) { return `${n} ${word}${n > 1 ? 's' : ''}`; }
+// Niveau de l'élève et où il en est : prêt pour le défi quand l'essentiel du niveau est su.
+function levelNow() {
+  const lv = levels.find((l) => l.n === (state.level || 1));
+  if (!lv) return null;
+  const st = levelStatus(state, lv.n, verbs, words);
+  return { lv, st, ready: st.ready && !state.finished };
+}
+function renderLevel(now) {
+  $('level-card').hidden = !state.started || !now;
+  if (!now) return;
+  const { lv, st, ready } = now;
+  $('lv-num').textContent = state.finished ? 'Parcours terminé !' : `Niveau ${lv.n}`;
+  $('lv-cefr').textContent = lv.cefr;
+  $('lv-name').textContent = lv.name;
+  $('lv-bar').style.width = `${st.total ? (st.known / st.total) * 100 : 0}%`;
+  $('lv-count').textContent = state.finished ? 'Tu continues à réviser tout ce que tu as appris.'
+    : ready ? 'Prêt pour le défi du niveau !' : `${st.known} sur ${st.total} appris`;
+}
 function renderHome() {
   const streak = currentStreak(state, today());
   const doneToday = state.lastDay === today();
+  const now = levelNow();
+  const ready = !!now?.ready;
+  renderLevel(now);
   $('stats').innerHTML = `
     <li><b>${streak ? plural(streak, 'jour') : '0'}</b><span>série</span></li>
     <li><b>${state.points}</b><span>points</span></li>
     <li><b>${masteredCount(state.verbs) + masteredCount(state.vocab || {})}</b><span>maîtrisés</span></li>`;
-  $('start').textContent = !state.started ? 'Commencer' : doneToday ? 'Encore une séance' : 'Séance du jour';
+  $('start').textContent = !state.started ? 'Commencer' : ready ? `Défi du niveau ${now.lv.n}` : doneToday ? 'Encore une séance' : 'Séance du jour';
+  $('start').dataset.mode = ready ? 'boss' : 'daily';
+  // Action secondaire : la séance normale quand le défi est proposé, sinon tenter le défi pour sauter le niveau.
+  const alt = $('alt-action');
+  alt.hidden = !state.started || !now || state.finished;
+  alt.textContent = ready ? 'Plutôt une séance normale' : 'Déjà facile ? Tente le défi du niveau';
+  alt.dataset.mode = ready ? 'daily' : 'boss';
   $('pet-hint').hidden = !state.started || !!state.petted;
   const name = state.name ? `, ${state.name}` : '';
   $('bubble').textContent = !state.started
     ? 'Appuie sur « Commencer » pour rencontrer Nala.'
-    : doneToday ? `Great work today${name}! See you tomorrow.` : `Hi${name}! Ready for today's session?`;
+    : ready ? `You're ready for the level ${now.lv.n} challenge${name}!`
+      : doneToday ? `Great work today${name}! See you tomorrow.` : `Hi${name}! Ready for today's session?`;
 }
 
 // ---------- Modules ----------
@@ -87,19 +118,33 @@ const sessionModule = createSession({
   get words() { return words; },
   state, save: persist, nala, today,
   canListen: () => state.settings.sound !== false && hasEnglishVoice(),
-  onFinish: ({ good, total }) => {
-    state.points += FINISH_BONUS;
+  onFinish: ({ good, total, boss }) => {
+    let bonus = FINISH_BONUS;
+    let title = good === total ? 'Parfait, sans faute !' : good >= total / 2 ? 'Séance terminée, bravo !' : 'Séance terminée !';
+    let cheer = good === total ? 'Perfect! You are amazing!' : 'Great session!';
+    let note = '';
+    if (boss) {
+      const from = state.level || 1;
+      const passed = good >= bossPass(total);
+      if (passed) { levelUp(state, levels.length || from); bonus += LEVEL_BONUS; }
+      title = !passed ? 'Presque !' : state.finished ? 'Parcours terminé, bravo !' : `Niveau ${state.level} débloqué !`;
+      note = !passed ? `Il faut ${bossPass(total)} bonnes réponses sur ${total}. Entraîne-toi avec les séances du jour, puis retente le défi quand tu veux.` : '';
+      cheer = !passed ? 'Almost! Keep practising, you will get it.'
+        : state.finished ? 'You finished all the levels! I am so proud of you!' : `Level up! Welcome to level ${state.level}!`;
+    }
+    state.points += bonus;
     updateStreak(state, today());
     persist();
-    $('end-title').textContent = good === total ? 'Parfait, sans faute !' : good >= total / 2 ? 'Séance terminée, bravo !' : 'Séance terminée !';
+    $('end-title').textContent = title;
+    $('end-note').textContent = note;
+    $('end-note').hidden = !note;
     $('end-stats').innerHTML = `
       <li><b>${good}/${total}</b><span>bonnes réponses</span></li>
-      <li><b>+${good * POINTS_PER_ANSWER + FINISH_BONUS}</b><span>points</span></li>
-      <li><b>${plural(state.streak, 'jour')}</b><span>série</span></li>`;
+      <li><b>+${good * POINTS_PER_ANSWER + bonus}</b><span>points</span></li>
+      ${boss ? `<li><b>${state.level || 1}</b><span>niveau</span></li>` : `<li><b>${plural(state.streak, 'jour')}</b><span>série</span></li>`}`;
     show('end');
     // Après la séance : le défi du jour, s'il n'est pas encore fait.
     const withChallenge = challenges.renderEnd();
-    const cheer = good === total ? 'Perfect! You are amazing!' : 'Great session!';
     nala.celebrate(withChallenge ? `${cheer} Here is your challenge for today.` : `${cheer} See you tomorrow!`);
   },
 });
@@ -110,7 +155,7 @@ const challenges = createChallenges({
   onChange: () => { $('defis-badge').hidden = !(state.lastDay === today() && challenges.dailyPending()); },
 });
 
-const progress = createProgress({ state, get verbs() { return verbs; }, get words() { return words; }, today });
+const progress = createProgress({ state, get verbs() { return verbs; }, get words() { return words; }, get levels() { return levels; }, today });
 
 const settings = createSettings({
   state, save: persist,
@@ -136,17 +181,21 @@ $('start').addEventListener('click', () => {
   if (!state.started) {
     state.started = true;
     persist();
+    renderHome();
     nala.celebrate();
     nala.say("Hi, I'm Nala! Let's learn English together!");
-    $('start').textContent = 'Séance du jour';
-    $('pet-hint').hidden = !!state.petted;
     return;
   }
+  play($('start').dataset.mode);
+});
+$('alt-action').addEventListener('click', () => play($('alt-action').dataset.mode));
+
+// Séance du jour, ou défi du niveau (boss).
+function play(mode) {
   if (!verbs.length) return;
   show('session');
-  nala.say("Let's go!", "C'est parti !");
-  sessionModule.start();
-});
+  sessionModule.start({ boss: mode === 'boss' });
+}
 
 $('quit').addEventListener('click', () => show('home'));
 $('end-home').addEventListener('click', () => show('home'));
@@ -169,9 +218,13 @@ if (!standalone) {
   $('install-hint').hidden = false;
 }
 
-// Sans vocabulaire (fichier illisible), la séance se fait avec les verbes seuls.
-Promise.all([loadJSON('data/verbs.json'), loadJSON('data/challenges.json'), loadJSON('data/vocab.json').catch(() => null)])
-  .then(([v, c, voc]) => { verbs = v; challengeList = c; words = flattenVocab(voc); if (current === 'home') renderHome(); })
+// Sans vocabulaire ou sans niveaux (fichier illisible), la séance se fait avec ce qui reste.
+Promise.all([loadJSON('data/verbs.json'), loadJSON('data/challenges.json'), loadJSON('data/vocab.json').catch(() => null), loadJSON('data/levels.json').catch(() => null)])
+  .then(([v, c, voc, lv]) => {
+    verbs = v; challengeList = c; words = flattenVocab(voc); levels = lv?.levels || [];
+    assignLevels(levels, verbs, words);
+    if (current === 'home') renderHome();
+  })
   .catch(() => { $('bubble').textContent = 'Le contenu n\'a pas pu être chargé. Vérifie ta connexion puis rouvre l\'appli.'; });
 
 show('home');

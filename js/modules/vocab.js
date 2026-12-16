@@ -5,9 +5,9 @@ import { esc, FIELD_ATTRS, onOption } from './verbs.js';
 
 // ---------- Logique, sans écran (testée dans tests.html) ----------
 
-// Mots de data/vocab.json à plat, avec le numéro (theme) et le nom (themeName) de leur thème.
+// Mots de data/vocab.json à plat, avec le numéro (theme), l'identifiant (themeId) et le nom (themeName) de leur thème.
 export function flattenVocab(vocab) {
-  return (vocab?.themes || []).flatMap((t, i) => t.words.map((w) => ({ ...w, theme: i, themeName: t.name })));
+  return (vocab?.themes || []).flatMap((t, i) => t.words.map((w) => ({ ...w, theme: i, themeId: t.id, themeName: t.name })));
 }
 
 // Nature du mot, pour que les pièges lui ressemblent : un verbe parmi des verbes, un nom parmi des noms.

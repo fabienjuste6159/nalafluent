@@ -47,12 +47,15 @@ function dueItems(list, progress, key, today) {
       || card(a).box - card(b).box
       || (card(a).due < card(b).due ? -1 : 1));
 }
-// Fiches jamais vues, dans l'ordre où on les découvre : le niveau 1 d'abord,
-// thème par thème (champ theme, pour le vocabulaire), dans un ordre au hasard à l'intérieur d'un thème.
-function freshItems(list, progress, key, rand) {
+// Fiches jamais vues, dans l'ordre où on les découvre, donné par rank(x) : plus petit = plus tôt,
+// Infinity = pas encore ouverte (niveau pas atteint). Au hasard à l'intérieur d'un même rang.
+// Par défaut : le niveau 1 d'abord, thème par thème (champ theme, pour le vocabulaire).
+const defaultRank = (x) => (x.level === 1 ? 0 : 1000) + (x.theme || 0);
+function freshItems(list, progress, key, rand, rank = defaultRank) {
   const groups = new Map();
   for (const x of list.filter((y) => !progress[key(y)])) {
-    const g = (x.level === 1 ? 0 : 1000) + (x.theme || 0);
+    const g = rank(x);
+    if (g === Infinity) continue;
     if (!groups.has(g)) groups.set(g, []);
     groups.get(g).push(x);
   }
@@ -85,13 +88,15 @@ export function pickSession(list, progress, today, { n = 10, maxNew = 3, key = (
 // Les verbes prennent au plus 6 places, les mots le reste (au moins 4).
 // Au plus 3 verbes nouveaux et 3 mots nouveaux. La première fois, que des nouveaux de niveau 1.
 // Place restante : les verbes à réviser en attente, puis des compléments, puis des nouveaux mots.
+// rank(mod, item) : ordre des nouveautés, par niveau du jeu (rankFor dans levels.js).
 // Chaque fiche : { mod: 'verb' | 'word', item, kind: 'review' | 'new' | 'extra' }.
 export const verbKey = (v) => v.base;
 export const wordKey = (w) => w.en;
-export function pickDaily(verbs, words, state, today, { n = 10, verbSlots = 6, maxNewVerbs = 3, maxNewWords = 3, rand = Math.random } = {}) {
+export function pickDaily(verbs, words, state, today, { n = 10, verbSlots = 6, maxNewVerbs = 3, maxNewWords = 3, rank = (mod, x) => defaultRank(x), rand = Math.random } = {}) {
   const pv = state.verbs || {}, pw = state.vocab || {};
   const dueV = dueItems(verbs, pv, verbKey, today), dueW = dueItems(words, pw, wordKey, today);
-  const freshV = freshItems(verbs, pv, verbKey, rand), freshW = freshItems(words, pw, wordKey, rand);
+  const freshV = freshItems(verbs, pv, verbKey, rand, (x) => rank('verb', x));
+  const freshW = freshItems(words, pw, wordKey, rand, (x) => rank('word', x));
   const firstV = !verbs.some((v) => pv[verbKey(v)]), firstW = !words.some((w) => pw[wordKey(w)]);
   const picked = [];
   const add = (mod, kind, items) => { for (const item of items) picked.push({ mod, kind, item }); };
