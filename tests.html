@@ -16,8 +16,10 @@
   <p id="result">Tests en cours…</p>
   <ul id="list"></ul>
   <script type="module">
-    import { record, pickSession, addDays, updateStreak, currentStreak, INTERVALS } from './js/srs.js';
+    import { record, pickSession, pickDaily, addDays, updateStreak, currentStreak, INTERVALS } from './js/srs.js';
     import { checkForm, qcmOptions, listenable, listenQuestion, buildQuestions } from './js/modules/verbs.js';
+    import { flattenVocab, checkWord, wordOptions, wordKind, wordListenable, wordQuestion } from './js/modules/vocab.js';
+    import { buildDaily } from './js/modules/session.js';
     import { exportCode, importCode } from './js/storage.js';
     import { weekStart, refresh, swap, complete, currentChallenge } from './js/modules/challenges.js';
     import { petPhrase, PET_PHRASES, PET_ENOUGH } from './js/avatar.js';
@@ -62,9 +64,9 @@
       if (!ok) listenOk = false;
     }
     check('Écoute : 4 verbes, un seul correspond au mot entendu', listenOk);
-    const noListen = buildQuestions(verbs.map((verb) => ({ verb, kind: 'review' })), verbs, { canListen: false });
+    const noListen = buildQuestions(verbs.map((item) => ({ item, kind: 'review' })), verbs, { canListen: false });
     check('Sans voix : aucune question d\'écoute', noListen.every((q) => q.type !== 'listen'));
-    const fresh = buildQuestions(verbs.map((verb) => ({ verb, kind: 'new' })), verbs);
+    const fresh = buildQuestions(verbs.map((item) => ({ item, kind: 'new' })), verbs);
     check('Verbe nouveau : jamais de saisie', fresh.every((q) => q.type !== 'type'));
 
     // Boîtes de Leitner
@@ -81,14 +83,14 @@
 
     // Choix des verbes de la séance
     const s1 = pickSession(verbs, {}, d);
-    check('Première séance : 10 verbes nouveaux de niveau 1', s1.length === 10 && s1.every((x) => x.kind === 'new' && x.verb.level === 1));
+    check('Première séance : 10 verbes nouveaux de niveau 1', s1.length === 10 && s1.every((x) => x.kind === 'new' && x.item.level === 1));
     const progress = {};
-    s1.forEach((x, i) => { progress[x.verb.base] = record(undefined, i !== 0, d); });
-    const missed = s1[0].verb.base;
+    s1.forEach((x, i) => { progress[x.item.base] = record(undefined, i !== 0, d); });
+    const missed = s1[0].item.base;
     const s2 = pickSession(verbs, progress, addDays(d, 1));
-    check('Un verbe raté revient dans la séance suivante', s2.some((x) => x.verb.base === missed));
+    check('Un verbe raté revient dans la séance suivante', s2.some((x) => x.item.base === missed));
     check('Séance suivante : 10 questions, au plus 3 verbes nouveaux', s2.length === 10 && s2.filter((x) => x.kind === 'new').length <= 3);
-    check('Les verbes sont différents dans une séance', new Set(s2.map((x) => x.verb.base)).size === 10);
+    check('Les verbes sont différents dans une séance', new Set(s2.map((x) => x.item.base)).size === 10);
 
     // Série de jours
     const st = { streak: 0, lastDay: null };
@@ -104,7 +106,7 @@
     check('Export puis import : progression identique', back && back.points === 120 && back.verbs.go.box === 3 && back.name === 'Élève');
     check('Import d\'un code invalide refusé', importCode('n\'importe quoi') === null);
     const old = importCode(exportCode({ version: 1, points: 5, settings: { voice: 'en-US' } }));
-    check('Ancien code sans tous les réglages : réglages complétés', old && old.settings.voice === 'en-US' && old.settings.rate === 0.9 && old.settings.sound === true && old.verbs && old.petted === false);
+    check('Ancien code sans tous les réglages : réglages complétés', old && old.settings.voice === 'en-US' && old.settings.rate === 0.9 && old.settings.sound === true && old.verbs && old.petted === false && old.vocab && !Object.keys(old.vocab).length);
 
     // Choix de la voix
     const vx = (name, lang, local = true) => ({ name, lang, localService: local });
@@ -151,7 +153,7 @@
     check('Lundi : nouveau défi de la semaine', cs.weeklyId !== w && cs.weeklyDone === false);
     check('Liste pas encore chargée : rien n\'est tiré', refresh({}, [], '2026-12-17').dailyId === undefined);
 
-    // Vocabulaire (v2) : contenu à relire, vérifié avant d'être utilisé par l'appli
+    // Vocabulaire (v2) : contenu
     const vocab = await fetch('data/vocab.json').then((r) => r.json());
     const words = vocab.themes.flatMap((t) => t.words.map((w) => ({ ...w, theme: t.id })));
     check('Vocabulaire : 13 thèmes de 30 à 50 mots', vocab.themes.length === 13 && vocab.themes.every((t) => t.id && t.name && t.words.length >= 30 && t.words.length <= 50));
@@ -174,6 +176,56 @@
     check('Vocabulaire : pas deux mots avec la même traduction' + (dupFr.length ? ' (' + dupFr.join(', ') + ')' : ''), !dupFr.length);
     const altClash = words.filter((w) => (w.alt || []).some((a) => keys.includes(a.toLowerCase()))).map((w) => w.en);
     check('Vocabulaire : une réponse acceptée n\'est jamais un autre mot de la liste' + (altClash.length ? ' (' + altClash.join(', ') + ')' : ''), !altClash.length);
+
+    // Vocabulaire : exercices (que des questions, pas de liste)
+    const W = flattenVocab(vocab);
+    const Wd = (en) => W.find((w) => w.en === en);
+    check('Mots à plat : 555 mots, chacun avec son thème', W.length === words.length && W.every((w) => Number.isInteger(w.theme) && w.themeName));
+    check('Saisie : « The Kitchen » accepté pour kitchen', checkWord(' The Kitchen ', Wd('kitchen')));
+    check('Saisie : forme américaine acceptée (apartment)', checkWord('apartment', Wd('flat')));
+    check('Saisie : « cook » et « to cook » acceptés', checkWord('cook', Wd('to cook')) && checkWord('to cook', Wd('to cook')));
+    check('Saisie : tiret, apostrophe, espaces ignorés (half brother, chemists, t-shirt)',
+      checkWord('half brother', Wd('half-brother')) && checkWord('chemists', Wd("chemist's")) && checkWord('t-shirt', Wd('T-shirt')));
+    check('Saisie : « short » refusé pour « le short », « glass » pour « les lunettes »', !checkWord('short', Wd('shorts')) && !checkWord('glass', Wd('glasses')));
+    check('Saisie : faute de frappe et champ vide refusés', !checkWord('kitchn', Wd('kitchen')) && !checkWord('  ', Wd('kitchen')) && !checkWord('the', Wd('kitchen')));
+    let optOk = true, kindOk = true;
+    for (const w of W) for (const dir of ['fr', 'en']) {
+      const o = wordOptions(w, W, dir);
+      const right = dir === 'fr' ? o.filter((x) => x === w.fr) : o.filter((x) => checkWord(x, w));
+      if (o.length !== 4 || new Set(o).size !== 4 || right.length !== 1) { optOk = false; console.log(w.en, dir, o); }
+      const kinds = o.map((x) => wordKind(W.find((y) => y[dir] === x)));
+      if (kinds.some((k) => k !== wordKind(w))) { kindOk = false; console.log('nature', w.en, dir, o); }
+    }
+    check('QCM de mots : 4 propositions, une seule bonne, pour les 555 mots dans les 2 sens', optOk);
+    check('QCM de mots : les pièges ont la même nature (verbe, nom…), pour ne pas trahir la réponse', kindOk);
+    check('Écoute : pas de mot qui sonne comme un autre (board / bored), pas de sigle (CV)',
+      !wordListenable(Wd('board')) && !wordListenable(Wd('bored')) && !wordListenable(Wd('CV')) && wordListenable(Wd('kitchen')));
+    const newQ = W.map((item) => wordQuestion({ item, kind: 'new', mod: 'word' }, W));
+    check('Mot nouveau : toujours « Que veut dire… ? », on le voit et on l\'entend', newQ.every((q) => q.type === 'meaning'));
+    const revQ = W.map((item) => wordQuestion({ item, kind: 'review', mod: 'word' }, W, { canListen: false }));
+    check('Mot déjà vu : saisie, QCM dans les 2 sens, jamais d\'écoute sans voix',
+      revQ.every((q) => q.type !== 'listen') && ['type', 'english', 'meaning'].every((t) => revQ.some((q) => q.type === t)));
+
+    // Séance du jour : verbes et mots mélangés
+    const p1 = pickDaily(verbs, W, { verbs: {}, vocab: {} }, d);
+    const v1 = p1.filter((x) => x.mod === 'verb'), w1 = p1.filter((x) => x.mod === 'word');
+    check('Première séance : 6 verbes et 4 mots nouveaux, de niveau 1', p1.length === 10 && v1.length === 6 && w1.length === 4 && p1.every((x) => x.kind === 'new' && x.item.level === 1));
+    check('Les mots arrivent thème par thème : d\'abord la maison', w1.every((x) => x.item.theme === 0));
+    const st3 = { verbs: {}, vocab: {} };
+    p1.forEach((x, i) => { const store = x.mod === 'verb' ? st3.verbs : st3.vocab; store[x.mod === 'verb' ? x.item.base : x.item.en] = record(undefined, i > 1, d); });
+    const missedItems = p1.slice(0, 2).map((x) => x.item);
+    const p2 = pickDaily(verbs, W, st3, addDays(d, 1));
+    check('Séance suivante : les ratés reviennent (verbe ou mot)', missedItems.every((it) => p2.some((x) => x.item === it)));
+    check('Séance suivante : 10 questions différentes, au plus 3 verbes et 3 mots nouveaux',
+      p2.length === 10 && new Set(p2.map((x) => x.item)).size === 10
+      && p2.filter((x) => x.mod === 'verb' && x.kind === 'new').length <= 3 && p2.filter((x) => x.mod === 'word' && x.kind === 'new').length <= 3);
+    const allHome = { verbs: {}, vocab: Object.fromEntries(W.filter((w) => w.theme === 0 && w.level === 1).map((w) => [w.en, { box: 3, due: addDays(d, 5), seen: 2, wrong: 0 }])) };
+    const p3 = pickDaily(verbs, W, allHome, d);
+    check('Mots essentiels de la maison tous vus : les nouveaux mots viennent de l\'école', p3.filter((x) => x.mod === 'word' && x.kind === 'new').every((x) => x.item.theme === 1));
+    const p4 = pickDaily(verbs, [], { verbs: {}, vocab: {} }, d);
+    check('Sans vocabulaire chargé : 10 verbes, comme avant', p4.length === 10 && p4.every((x) => x.mod === 'verb'));
+    const qs = buildDaily(p2, verbs, W);
+    check('Chaque fiche de la séance devient une question', qs.length === 10 && qs.every((q) => q.type && q.item));
 
     const ko = results.filter((r) => !r.ok);
     document.getElementById('result').textContent = ko.length ? `${ko.length} test(s) à revoir sur ${results.length}` : `Tout est bon (${results.length} tests)`;

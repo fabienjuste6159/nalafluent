@@ -60,11 +60,12 @@ L'application est un site statique en HTML, CSS et JavaScript, sans framework et
 │   ├── storage.js         sauvegarde, export / import
 │   ├── srs.js             répétition espacée (boîtes de Leitner)
 │   └── modules/
-│       ├── verbs.js       quiz verbes irréguliers
+│       ├── verbs.js       questions sur les verbes irréguliers, mode Liste
+│       ├── vocab.js       exercices de vocabulaire (v2)
+│       ├── session.js     séance du jour : verbes et mots mélangés
 │       ├── challenges.js  défis hors appli (défi du jour, de la semaine, Idées)
 │       ├── progress.js    écran Progression
 │       ├── settings.js    écran Réglages (voix, installation, code de sauvegarde, à propos)
-│       ├── vocab.js       cartes de vocabulaire (v2, pas encore créé)
 │       └── grammar.js     exercices de grammaire (v3, pas encore créé)
 └── data/
     ├── verbs.json
@@ -86,7 +87,7 @@ La v1 contient deux modules : le quiz des verbes irréguliers avec l'avatar qui 
 ### Version 1 : verbes irréguliers
 
 - **Écran d'accueil** : l'avatar salue l'élève, affiche sa série de jours consécutifs, ses points et un bouton « Séance du jour ».
-- **Séance du jour** : 10 questions, environ 5 minutes. Les verbes ratés reviennent en priorité. Au plus 3 verbes nouveaux par séance, pour ne pas décourager. Exception : la toute première séance prend 10 verbes de niveau 1 pour démarrer. S'il manque des verbes à réviser, la séance se complète avec des verbes déjà vus (une bonne réponse ne les fait pas monter de boîte). Un verbe nouveau est d'abord posé en QCM ou à l'écoute, jamais en saisie.
+- **Séance du jour** : 10 questions, environ 5 minutes. Depuis la v2, elle mélange verbes et mots (voir Version 2). Les verbes ratés reviennent en priorité. Au plus 3 verbes nouveaux par séance, pour ne pas décourager. Exception : la toute première séance ne prend que des nouveaux de niveau 1 pour démarrer (6 verbes et 4 mots depuis la v2). S'il manque des verbes à réviser, la séance se complète avec des verbes déjà vus (une bonne réponse ne les fait pas monter de boîte). Un verbe nouveau est d'abord posé en QCM ou à l'écoute, jamais en saisie.
 - **Trois types de questions**, mélangés :
     1. Saisie : « *prendre* → base, prétérit, participe passé ? » (3 champs)
     2. QCM : « Prétérit de *to go* ? » avec 4 propositions dont des pièges réalistes (*goed*, *gone*, *wented*)
@@ -136,11 +137,29 @@ L'essentiel des progrès se fait en dehors de l'appli, en écoutant et en lisant
 - Mieux vaut 10 minutes chaque jour qu'une heure le dimanche.
 - Les liens s'ouvrent dans le navigateur, hors de l'appli. Un parent vérifie la liste des chaînes avant la mise en ligne.
 
+### Version 2 : vocabulaire (décembre 2026)
+
+**Que des exercices** (choix du propriétaire) : pas de liste de mots ni de cartes à lire. L'élève découvre chaque mot par une question, et la correction lui montre le mot, sa traduction et la phrase d'exemple.
+
+- **Dans la séance du jour**, toujours un seul bouton : 10 questions mélangées. Les verbes prennent au plus 6 places, les mots le reste (au moins 4). Au plus 3 verbes nouveaux et 3 mots nouveaux par séance. La place restante va aux verbes à réviser en attente, puis à des compléments déjà vus (un mot et un verbe à tour de rôle), puis à des mots nouveaux. Le choix est dans `pickDaily` (`js/srs.js`).
+- **Thème par thème** : les mots nouveaux arrivent dans l'ordre des thèmes de `data/vocab.json`, d'abord les mots de niveau 1 de chaque thème, puis ceux de niveau 2. Le thème s'affiche en petit au-dessus de la question.
+- **Quatre types de questions** :
+    1. « Que veut dire *kitchen* ? » : le mot anglais est écrit et dit par Nala, 4 traductions au choix
+    2. « Comment dit-on *la cuisine* en anglais ? » : 4 mots anglais au choix
+    3. Écoute : Nala dit le mot sans l'écrire, l'élève choisit sa traduction
+    4. Saisie : « Écris *la cuisine* en anglais »
+- **Un mot nouveau** est toujours posé en « Que veut dire… ? » : on le voit et on l'entend avant de devoir l'écrire.
+- **Pièges** : des mots du même thème et de même nature (un verbe parmi des verbes, un nom parmi des noms), jamais une autre bonne réponse.
+- **Tolérance de saisie** : ignorer majuscules, espaces en trop, tirets, points et apostrophes, accepter l'article ou « to » au début (*the kitchen*, *to cook*) et les formes de `alt`. Pas de tolérance singulier / pluriel : *short* pour « le short » est justement l'erreur à corriger.
+- **Écoute** : pas de sigle (*CV*, *PE*) ni de mot qui se prononce comme un autre mot de la liste (*board* / *bored* : liste `HOMOPHONES` dans `js/modules/vocab.js`, à compléter quand on ajoute des mots).
+- **Correction** : Nala dit le mot puis la phrase d'exemple. La remarque du mot (`note`, faux amis) s'affiche dessous.
+- **Progression** : mots maîtrisés sur 555 et thème en cours. Sur l'accueil, « maîtrisés » compte les verbes et les mots. Les mots sont sauvegardés dans `vocab` (même format de fiche que `verbs`).
+
 ### Versions suivantes
 
 | Version | Module | Contenu |
 |---|---|---|
-| v2 | Vocabulaire | Cartes par thème (maison, école, sport, corps, nourriture, métiers, voyages, émotions), en répétition espacée |
+| v2 | Vocabulaire | Fait (décembre 2026) : 13 thèmes en exercices, mélangés aux verbes dans la séance du jour, en répétition espacée |
 | v3 | Grammaire | Exercices courts par chapitre du programme (voir section Contenu) |
 | v4 | Oral | L'avatar pose une question, l'élève répond au micro si le navigateur le permet, sinon il lit sa réponse à voix haute et s'auto-évalue |
 | v5 | Récompenses | Tenues et accessoires de l'avatar débloqués avec les points, badges |
@@ -341,6 +360,13 @@ La v1 est terminée quand tous ces points passent sur un vrai iPhone (Safari et 
 - Un défi validé donne ses points, « Autre défi » en propose un différent
 - Les liens de l'écran Idées s'ouvrent hors de l'appli
 - Depuis l'ouverture, l'élève est dans un exercice en 2 appuis maximum
+
+**v2 (vocabulaire) :**
+
+- La séance du jour mélange verbes et mots, sans liste de mots à lire
+- Un mot nouveau est d'abord posé en « Que veut dire… ? », jamais en saisie
+- *The kitchen* est accepté pour *kitchen*, *short* est refusé pour « le short »
+- Un mot raté revient dans la séance suivante
 
 ## Annexe : verbes irréguliers
 

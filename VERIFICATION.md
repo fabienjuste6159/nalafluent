@@ -24,15 +24,18 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 
 **Séance**
 
-- [ ] Une séance de 10 questions prend environ 5 minutes.
+- [ ] Une séance de 10 questions prend environ 5 minutes. Elle mélange verbes et mots (le thème du mot, par exemple « La maison », est écrit en petit au-dessus).
 - [ ] Questions à écrire : le clavier ne met pas de majuscule et ne corrige pas (essayer « learnt » et « goed »). L'écran ne zoome pas quand on touche un champ.
 - [ ] *learnt* et *learned* sont acceptés tous les deux, *goed* est refusé.
 - [ ] Question d'écoute : la bulle affiche « Écoute bien… » sans dévoiler le mot, et « Réécouter » fonctionne.
-- [ ] Le lendemain : un verbe raté la veille revient dans la séance.
+- [ ] Mot à écrire : « The kitchen » ou « kitchen » sont acceptés, le clavier ne corrige pas.
+- [ ] Après un mot, Nala dit le mot puis sa phrase d'exemple.
+- [ ] Le lendemain : un verbe ou un mot raté la veille revient dans la séance.
+- [ ] Onglet Progrès : les mots maîtrisés et le thème en cours s'affichent.
 
 **Sauvegarde et hors connexion**
 
-- [ ] Fermer complètement l'appli puis la rouvrir : points, série et verbes sont conservés.
+- [ ] Fermer complètement l'appli puis la rouvrir : points, série, verbes et mots sont conservés.
 - [ ] En mode avion, l'appli installée s'ouvre et une séance se fait jusqu'au bout.
 - [ ] Réglages → « Copier mon code », puis coller le code dans Notes. Sur un autre téléphone, coller le code et « Restaurer » : les mêmes points reviennent.
 
@@ -62,7 +65,8 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 
 ## Déjà vérifié automatiquement (décembre 2026)
 
-- 54 tests dans `tests.html` : tolérance de saisie, QCM sur les 91 verbes, boîtes de Leitner, série, export / import, défis, caresse de Nala, choix de la voix, vocabulaire.
+- 73 tests dans `tests.html` : tolérance de saisie (verbes et mots), QCM sur les 91 verbes et les 555 mots, boîtes de Leitner, séance mélangée verbes et mots, série, export / import, défis, caresse de Nala, choix de la voix, contenu du vocabulaire.
+- 7 séances jouées de bout en bout dans le navigateur, avec les 4 types de questions sur les mots, à 375 et 320 px, en thème clair et sombre.
 - Tous les écrans à 375 px et 320 px, en thème clair et sombre : pas de défilement horizontal, zones tactiles d'au moins 44 px, champs en 16 px, contraste du texte suffisant.
 - Aucune requête vers un autre domaine que celui de l'appli.
 - Tous les fichiers de l'appli sont dans le cache hors connexion. Hors connexion, une séance complète se fait.

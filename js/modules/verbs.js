@@ -1,5 +1,6 @@
-// Quiz des verbes irréguliers : séance du jour (saisie, QCM, écoute) et mode Liste.
-import { pickSession, record, shuffle, MASTERED_BOX } from '../srs.js';
+// Verbes irréguliers : questions (saisie, QCM, écoute) et mode Liste.
+// La séance du jour, qui mélange verbes et mots, est dans session.js.
+import { shuffle, MASTERED_BOX } from '../srs.js';
 import { speak } from '../speech.js';
 
 // ---------- Logique, sans écran (testée dans tests.html) ----------
@@ -54,14 +55,16 @@ export function listenQuestion(verb, allVerbs, rand = Math.random) {
 
 // Types de questions : écoute 25 % (si la voix est disponible), puis saisie ou QCM.
 // Un verbe nouveau n'a pas de saisie : on le découvre d'abord par QCM ou à l'écoute.
+// items : [{ item: verbe, kind }]
 export function buildQuestions(items, allVerbs, { canListen = true, rand = Math.random } = {}) {
-  return items.map((item) => {
-    const r = rand();
-    if (canListen && r < 0.25 && listenable(item.verb)) return { ...item, type: 'listen', ...listenQuestion(item.verb, allVerbs, rand) };
-    if (item.kind !== 'new' && r < 0.65) return { ...item, type: 'type' };
-    const which = rand() < 0.5 ? 'preterit' : 'participle';
-    return { ...item, type: 'qcm', which, options: qcmOptions(item.verb, which, allVerbs, rand) };
-  });
+  return items.map((x) => verbQuestion(x, allVerbs, { canListen, rand }));
+}
+export function verbQuestion(x, allVerbs, { canListen = true, rand = Math.random } = {}) {
+  const r = rand();
+  if (canListen && r < 0.25 && listenable(x.item)) return { ...x, type: 'listen', ...listenQuestion(x.item, allVerbs, rand) };
+  if (x.kind !== 'new' && r < 0.65) return { ...x, type: 'type' };
+  const which = rand() < 0.5 ? 'preterit' : 'participle';
+  return { ...x, type: 'qcm', which, options: qcmOptions(x.item, which, allVerbs, rand) };
 }
 
 export const formsText = (v) => `${v.base} · ${v.preterit.join(' / ')} · ${v.participle.join(' / ')}`;
@@ -69,148 +72,94 @@ export const formsSpeech = (v) => `${v.base}, ${v.preterit.join(' or ')}, ${v.pa
 
 // ---------- Écrans ----------
 
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const POINTS_PER_ANSWER = 10;
-const FIELD_ATTRS = 'autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"';
+export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const FIELD_ATTRS = 'autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"';
 const LABEL = { preterit: 'Prétérit', participle: 'Participe passé' };
 
-// ctx : { verbs, state, save, nala, today(), canListen(), onExit(), onFinish(result) }
-export function createVerbs(ctx) {
-  const card = document.getElementById('question');
-  const bar = document.getElementById('progress-bar');
-  const counter = document.getElementById('progress-text');
-  let session = null;
+// Correction d'un verbe : ce qui s'affiche et ce que Nala dit.
+export function verbAnswer(v) {
+  return { main: formsText(v), fr: v.fr, speech: formsSpeech(v) };
+}
 
-  function start() {
-    const items = pickSession(ctx.verbs, ctx.state.verbs, ctx.today());
-    session = { questions: buildQuestions(items, ctx.verbs, { canListen: ctx.canListen() }), i: 0, good: 0 };
-    show();
-  }
+// Affiche une question sur un verbe dans card, puis appelle done(bonne réponse ?, remarque).
+export function renderVerb(card, q, nala, done) {
+  if (q.type === 'type') showType(card, q, nala, done);
+  else if (q.type === 'qcm') showQcm(card, q, nala, done);
+  else showListen(card, q, nala, done);
+}
 
-  function show() {
-    const q = session.questions[session.i];
-    const n = session.questions.length;
-    bar.style.width = `${(session.i / n) * 100}%`;
-    counter.textContent = `${session.i + 1}/${n}`;
-    ctx.nala.listen(false);
-    if (q.type === 'type') showType(q);
-    else if (q.type === 'qcm') showQcm(q);
-    else showListen(q);
-  }
+// Saisie : les 3 formes à partir du verbe en français.
+function showType(card, q, nala, done) {
+  const v = q.item;
+  card.innerHTML = `
+    <p class="q-label">Les 3 formes de</p>
+    <p class="q-word">${esc(v.fr)}</p>
+    <form class="type-form" novalidate>
+      ${['base', 'preterit', 'participle'].map((k, i) => `
+        <label><span>${k === 'base' ? 'Base' : LABEL[k]}</span>
+          <input name="${k}" type="text" inputmode="text" ${FIELD_ATTRS} enterkeyhint="${i < 2 ? 'next' : 'done'}"></label>`).join('')}
+      <button class="big-button" type="submit">Valider</button>
+    </form>`;
+  nala.say('Write the three forms!', `Écris les 3 formes de « ${v.fr} ».`);
+  const form = card.querySelector('form');
+  const inputs = [...form.querySelectorAll('input')];
+  inputs.forEach((input, i) => input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && i < 2) { e.preventDefault(); inputs[i + 1].focus(); }
+  }));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const ok = {
+      base: checkForm(form.base.value, [v.base], { isBase: true }),
+      preterit: checkForm(form.preterit.value, v.preterit),
+      participle: checkForm(form.participle.value, v.participle),
+    };
+    inputs.forEach((input) => { input.classList.add(ok[input.name] ? 'good' : 'bad'); input.readOnly = true; input.blur(); });
+    form.querySelector('button').remove();
+    done(ok.base && ok.preterit && ok.participle);
+  });
+}
 
-  // Saisie : les 3 formes à partir du verbe en français.
-  function showType(q) {
-    const v = q.verb;
-    card.innerHTML = `
-      <p class="q-label">Les 3 formes de</p>
-      <p class="q-word">${esc(v.fr)}</p>
-      <form class="type-form" novalidate>
-        ${['base', 'preterit', 'participle'].map((k, i) => `
-          <label><span>${k === 'base' ? 'Base' : LABEL[k]}</span>
-            <input name="${k}" type="text" inputmode="text" ${FIELD_ATTRS} enterkeyhint="${i < 2 ? 'next' : 'done'}"></label>`).join('')}
-        <button class="big-button" type="submit">Valider</button>
-      </form>`;
-    ctx.nala.say('Write the three forms!', `Écris les 3 formes de « ${v.fr} ».`);
-    const form = card.querySelector('form');
-    const inputs = [...form.querySelectorAll('input')];
-    inputs.forEach((input, i) => input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && i < 2) { e.preventDefault(); inputs[i + 1].focus(); }
-    }));
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const ok = {
-        base: checkForm(form.base.value, [v.base], { isBase: true }),
-        preterit: checkForm(form.preterit.value, v.preterit),
-        participle: checkForm(form.participle.value, v.participle),
-      };
-      inputs.forEach((input) => { input.classList.add(ok[input.name] ? 'good' : 'bad'); input.readOnly = true; input.blur(); });
-      form.querySelector('button').remove();
-      answer(q, ok.base && ok.preterit && ok.participle);
+// QCM : prétérit ou participe passé, 4 propositions dont des pièges.
+function showQcm(card, q, nala, done) {
+  const v = q.item;
+  card.innerHTML = `
+    <p class="q-label">${LABEL[q.which]} de</p>
+    <p class="q-word">to ${esc(v.base)} <small>(${esc(v.fr)})</small></p>
+    <div class="options">${q.options.map((o) => `<button class="option" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+  nala.say(`${q.which === 'preterit' ? 'Past tense' : 'Past participle'} of to ${v.base}?`, `${LABEL[q.which]} de « to ${v.base} » ?`);
+  onOption(card, (o) => v[q.which].includes(o), done);
+}
+
+// Écoute : Nala dit une forme, l'élève choisit le verbe entendu.
+function showListen(card, q, nala, done) {
+  card.innerHTML = `
+    <p class="q-label">Quel verbe entends-tu ?</p>
+    <button class="link-button replay" type="button">Réécouter</button>
+    <div class="options">${q.options.map((v) => `<button class="option" data-o="${esc(v.base)}">${esc(v.base)}<small>${esc(v.fr)}</small></button>`).join('')}</div>`;
+  const play = () => { nala.listen(false); nala.say(q.heard, 'Écoute bien…'); };
+  play();
+  card.querySelector('.replay').addEventListener('click', play);
+  onOption(card, (o) => o === q.item.base, (ok) => { card.querySelector('.replay')?.remove(); done(ok, `Tu as entendu « ${q.heard} ».`); });
+}
+
+// Propositions à toucher : la bonne s'allume en vert, la mauvaise choisie en orange.
+export function onOption(card, isRight, done) {
+  card.querySelector('.options').addEventListener('click', (e) => {
+    const btn = e.target.closest('.option');
+    if (!btn || card.querySelector('.option[disabled]')) return;
+    const ok = isRight(btn.dataset.o);
+    card.querySelectorAll('.option').forEach((b) => {
+      b.disabled = true;
+      if (isRight(b.dataset.o)) b.classList.add('good');
     });
-  }
+    if (!ok) btn.classList.add('bad');
+    done(ok);
+  });
+}
 
-  // QCM : prétérit ou participe passé, 4 propositions dont des pièges.
-  function showQcm(q) {
-    const v = q.verb;
-    card.innerHTML = `
-      <p class="q-label">${LABEL[q.which]} de</p>
-      <p class="q-word">to ${esc(v.base)} <small>(${esc(v.fr)})</small></p>
-      <div class="options">${q.options.map((o) => `<button class="option" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
-    ctx.nala.say(`${q.which === 'preterit' ? 'Past tense' : 'Past participle'} of to ${v.base}?`, `${LABEL[q.which]} de « to ${v.base} » ?`);
-    card.querySelector('.options').addEventListener('click', (e) => {
-      const btn = e.target.closest('.option');
-      if (!btn || card.querySelector('.option[disabled]')) return;
-      const ok = v[q.which].includes(btn.dataset.o);
-      card.querySelectorAll('.option').forEach((b) => {
-        b.disabled = true;
-        if (v[q.which].includes(b.dataset.o)) b.classList.add('good');
-      });
-      if (!ok) btn.classList.add('bad');
-      answer(q, ok);
-    });
-  }
-
-  // Écoute : Nala dit une forme, l'élève choisit le verbe entendu.
-  function showListen(q) {
-    card.innerHTML = `
-      <p class="q-label">Quel verbe entends-tu ?</p>
-      <button class="link-button replay" type="button">Réécouter</button>
-      <div class="options">${q.options.map((v) => `<button class="option" data-b="${esc(v.base)}">${esc(v.base)}<small>${esc(v.fr)}</small></button>`).join('')}</div>`;
-    const play = () => { ctx.nala.listen(false); ctx.nala.say(q.heard, 'Écoute bien…'); };
-    play();
-    card.querySelector('.replay').addEventListener('click', play);
-    card.querySelector('.options').addEventListener('click', (e) => {
-      const btn = e.target.closest('.option');
-      if (!btn || card.querySelector('.option[disabled]')) return;
-      const ok = btn.dataset.b === q.verb.base;
-      card.querySelectorAll('.option').forEach((b) => {
-        b.disabled = true;
-        if (b.dataset.b === q.verb.base) b.classList.add('good');
-      });
-      if (!ok) btn.classList.add('bad');
-      card.querySelector('.replay').remove();
-      answer(q, ok, `Tu as entendu « ${q.heard} ».`);
-    });
-  }
-
-  // Correction immédiate : réaction de Nala, bonne réponse dite et affichée, sauvegarde.
-  function answer(q, ok, note = '') {
-    const v = q.verb;
-    const s = ctx.state;
-    s.verbs[v.base] = record(s.verbs[v.base], ok, ctx.today(), q.kind === 'extra');
-    if (ok) { session.good += 1; s.points += POINTS_PER_ANSWER; }
-    ctx.save();
-    try { navigator.vibrate?.(ok ? 20 : [30, 40, 30]); } catch { /* pas de vibration */ }
-    if (ok) ctx.nala.happy(formsSpeech(v)); else ctx.nala.encourage(formsSpeech(v));
-
-    const last = session.i === session.questions.length - 1;
-    const box = document.createElement('div');
-    box.className = `feedback ${ok ? 'good' : 'bad'}`;
-    box.innerHTML = `
-      <p class="fb-title">${ok ? `Bravo ! +${POINTS_PER_ANSWER} points` : 'Presque ! Retiens bien :'}</p>
-      ${note ? `<p class="fb-note">${esc(note)}</p>` : ''}
-      <p class="fb-forms">${esc(formsText(v))}</p>
-      <p class="fb-fr">${esc(v.fr)}</p>
-      <button class="big-button next" type="button">${last ? 'Terminer' : 'Suivant'}</button>`;
-    card.append(box);
-    bar.style.width = `${((session.i + 1) / session.questions.length) * 100}%`;
-    const next = box.querySelector('.next');
-    next.addEventListener('click', () => {
-      if (last) return finish();
-      session.i += 1;
-      show();
-      card.scrollIntoView({ block: 'start', behavior: 'smooth' });
-    });
-    next.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  }
-
-  function finish() {
-    const result = { good: session.good, total: session.questions.length };
-    session = null;
-    ctx.onFinish(result);
-  }
-
-  // ---------- Mode Liste ----------
+// ---------- Mode Liste ----------
+// ctx : { verbs (getter), state }
+export function createVerbList(ctx) {
   const list = document.getElementById('verb-list');
   let filter = 'all';
 
@@ -246,5 +195,5 @@ export function createVerbs(ctx) {
     renderList();
   });
 
-  return { start, renderList, active: () => !!session };
+  return { renderList };
 }

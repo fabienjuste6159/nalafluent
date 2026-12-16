@@ -102,14 +102,16 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.07); display: flex; flex-direction: column; align-items: center; gap: 10px;
 }
 .q-label { margin: 0; color: var(--muted); font-weight: 600; }
-.q-word { margin: 0; font-size: 1.9rem; font-weight: 900; color: var(--main-ink); line-height: 1.1; }
+.q-word { margin: 0; font-size: 1.9rem; font-weight: 900; color: var(--main-ink); line-height: 1.1; text-align: center; overflow-wrap: break-word; max-width: 100%; }
+.q-theme { margin: 0; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); }
+.q-theme:empty { display: none; }
 .q-word small { display: block; font-size: 1rem; font-weight: 600; color: var(--muted); margin-top: 4px; }
 .options { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
 .option {
   min-height: 60px; padding: 10px; border: 2px solid var(--line); border-radius: 16px; background: var(--bg);
   color: var(--text); font: inherit; font-size: 1.15rem; font-weight: 800; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  transition: transform 0.08s, background 0.15s;
+  transition: transform 0.08s, background 0.15s; text-align: center; overflow-wrap: break-word; min-width: 0;
 }
 .option small { font-size: 0.8rem; font-weight: 500; color: var(--muted); }
 .option:active:not([disabled]) { transform: scale(0.97); }
@@ -125,7 +127,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
 .type-form input.good { border-color: var(--good); background: var(--good-bg); }
 .type-form input.bad { border-color: var(--soft-bad); background: var(--soft-bad-bg); }
 .type-form .big-button { margin-top: 6px; }
-.feedback { width: 100%; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 6px; }
+.feedback { width: 100%; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 6px; text-align: center; }
 .feedback.good { background: var(--good-bg); }
 .feedback.bad { background: var(--soft-bad-bg); }
 .feedback p { margin: 0; }
@@ -134,6 +136,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
 .feedback.bad .fb-title { color: var(--bad-ink); }
 .fb-forms { font-size: 1.3rem; font-weight: 900; }
 .fb-fr, .fb-note { color: var(--muted); }
+.fb-example { font-style: italic; margin-top: 4px !important; }
+.feedback .fb-tip { margin-top: 6px; padding: 8px 12px; border-radius: 12px; background: var(--card); font-size: 0.95rem; }
 .feedback .big-button { margin-top: 10px; }
 
 /* Fin de séance */

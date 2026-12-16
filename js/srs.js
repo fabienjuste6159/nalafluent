@@ -1,6 +1,6 @@
 // Répétition espacée : 5 boîtes de Leitner.
 // Bonne réponse = boîte suivante, erreur = retour en boîte 1.
-// Un verbe vu pour la première fois part de la boîte 1.
+// Un verbe ou un mot vu pour la première fois part de la boîte 1.
 
 // Jours avant la prochaine révision, selon la boîte (index 1 à 5).
 export const INTERVALS = [0, 0, 2, 4, 7, 14];
@@ -27,8 +27,8 @@ export function shuffle(list, rand = Math.random) {
   return a;
 }
 
-// Fiche d'un verbe après une réponse.
-// extra = question de complément sur un verbe pas encore à réviser : une bonne réponse ne le fait pas monter.
+// Fiche d'un verbe ou d'un mot après une réponse.
+// extra = question de complément sur une fiche pas encore à réviser : une bonne réponse ne le fait pas monter.
 export function record(card, correct, today, extra = false) {
   const c = card ? { ...card } : { box: 1, due: today, seen: 0, wrong: 0 };
   c.seen += 1;
@@ -39,35 +39,82 @@ export function record(card, correct, today, extra = false) {
   return c;
 }
 
-// Choisit les verbes de la séance.
-// 1. Les verbes à réviser, les ratés d'abord, puis les boîtes les plus basses.
-// 2. Au plus 3 verbes nouveaux, niveau 1 d'abord. Première séance : 10 verbes nouveaux pour démarrer.
-// 3. S'il reste de la place : des verbes déjà vus mais pas encore à réviser (complément).
-export function pickSession(verbs, progress, today, { n = 10, maxNew = 3, rand = Math.random } = {}) {
-  const card = (v) => progress[v.base];
-  const seen = verbs.filter(card);
-  const due = seen
-    .filter((v) => card(v).due <= today)
+// Fiches à réviser aujourd'hui : les ratées d'abord, puis les boîtes les plus basses.
+function dueItems(list, progress, key, today) {
+  const card = (x) => progress[key(x)];
+  return list.filter((x) => card(x) && card(x).due <= today)
     .sort((a, b) => (card(b).lastWrong ? 1 : 0) - (card(a).lastWrong ? 1 : 0)
       || card(a).box - card(b).box
       || (card(a).due < card(b).due ? -1 : 1));
-  const picked = due.slice(0, n).map((verb) => ({ verb, kind: 'review' }));
-
-  const unseen = verbs.filter((v) => !card(v));
-  const fresh = [...shuffle(unseen.filter((v) => v.level === 1), rand), ...shuffle(unseen.filter((v) => v.level !== 1), rand)];
-  const newLimit = seen.length === 0 ? n : maxNew;
-  const room = Math.min(n - picked.length, newLimit);
-  picked.push(...fresh.slice(0, room).map((verb) => ({ verb, kind: 'new' })));
-
-  if (picked.length < n) {
-    const extra = seen
-      .filter((v) => !picked.some((p) => p.verb === v))
-      .sort((a, b) => card(a).box - card(b).box || (card(a).due < card(b).due ? -1 : 1));
-    picked.push(...extra.slice(0, n - picked.length).map((verb) => ({ verb, kind: 'extra' })));
+}
+// Fiches jamais vues, dans l'ordre où on les découvre : le niveau 1 d'abord,
+// thème par thème (champ theme, pour le vocabulaire), dans un ordre au hasard à l'intérieur d'un thème.
+function freshItems(list, progress, key, rand) {
+  const groups = new Map();
+  for (const x of list.filter((y) => !progress[key(y)])) {
+    const g = (x.level === 1 ? 0 : 1000) + (x.theme || 0);
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(x);
   }
-  // Tout début (moins de 10 verbes déjà vus) : on complète avec des verbes nouveaux.
-  if (picked.length < n) picked.push(...fresh.slice(room, room + n - picked.length).map((verb) => ({ verb, kind: 'new' })));
+  return [...groups.keys()].sort((a, b) => a - b).flatMap((g) => shuffle(groups.get(g), rand));
+}
+// Compléments : déjà vues mais pas encore à réviser, les plus fragiles d'abord.
+function extraItems(list, progress, key, today) {
+  const card = (x) => progress[key(x)];
+  return list.filter((x) => card(x) && card(x).due > today)
+    .sort((a, b) => card(a).box - card(b).box || (card(a).due < card(b).due ? -1 : 1));
+}
 
+// Choisit les fiches d'une séance (verbes seuls).
+// 1. Les fiches à réviser, les ratées d'abord, puis les boîtes les plus basses.
+// 2. Au plus 3 nouvelles, niveau 1 d'abord. Première séance : que des nouvelles, pour démarrer.
+// 3. S'il reste de la place : des fiches déjà vues mais pas encore à réviser (complément).
+export function pickSession(list, progress, today, { n = 10, maxNew = 3, key = (x) => x.base, rand = Math.random } = {}) {
+  const picked = dueItems(list, progress, key, today).slice(0, n).map((item) => ({ item, kind: 'review' }));
+  const fresh = freshItems(list, progress, key, rand);
+  const first = !list.some((x) => progress[key(x)]);
+  const room = Math.min(n - picked.length, first ? n : maxNew);
+  picked.push(...fresh.slice(0, room).map((item) => ({ item, kind: 'new' })));
+  picked.push(...extraItems(list, progress, key, today).slice(0, n - picked.length).map((item) => ({ item, kind: 'extra' })));
+  // Tout début (moins de n fiches déjà vues) : on complète avec des nouvelles.
+  picked.push(...fresh.slice(room, room + n - picked.length).map((item) => ({ item, kind: 'new' })));
+  return shuffle(picked, rand);
+}
+
+// Séance du jour : verbes et mots mélangés, 10 questions.
+// Les verbes prennent au plus 6 places, les mots le reste (au moins 4).
+// Au plus 3 verbes nouveaux et 3 mots nouveaux. La première fois, que des nouveaux de niveau 1.
+// Place restante : les verbes à réviser en attente, puis des compléments, puis des nouveaux mots.
+// Chaque fiche : { mod: 'verb' | 'word', item, kind: 'review' | 'new' | 'extra' }.
+export const verbKey = (v) => v.base;
+export const wordKey = (w) => w.en;
+export function pickDaily(verbs, words, state, today, { n = 10, verbSlots = 6, maxNewVerbs = 3, maxNewWords = 3, rand = Math.random } = {}) {
+  const pv = state.verbs || {}, pw = state.vocab || {};
+  const dueV = dueItems(verbs, pv, verbKey, today), dueW = dueItems(words, pw, wordKey, today);
+  const freshV = freshItems(verbs, pv, verbKey, rand), freshW = freshItems(words, pw, wordKey, rand);
+  const firstV = !verbs.some((v) => pv[verbKey(v)]), firstW = !words.some((w) => pw[wordKey(w)]);
+  const picked = [];
+  const add = (mod, kind, items) => { for (const item of items) picked.push({ mod, kind, item }); };
+  const taken = (item) => picked.some((p) => p.item === item);
+
+  const vRev = dueV.slice(0, verbSlots);
+  const vNew = freshV.slice(0, Math.min(verbSlots - vRev.length, firstV ? verbSlots : maxNewVerbs));
+  add('verb', 'review', vRev); add('verb', 'new', vNew);
+  const wSlots = n - picked.length;
+  const wRev = dueW.slice(0, wSlots);
+  const wNew = freshW.slice(0, Math.min(wSlots - wRev.length, firstW ? wSlots : maxNewWords));
+  add('word', 'review', wRev); add('word', 'new', wNew);
+
+  const room = () => Math.max(0, n - picked.length);
+  add('verb', 'review', dueV.slice(vRev.length, vRev.length + room()));
+  // Compléments : les plus fragiles d'abord, un mot et un verbe à tour de rôle.
+  const extras = [
+    ...extraItems(verbs, pv, verbKey, today).map((item, i) => ({ mod: 'verb', item, i, box: pv[verbKey(item)].box })),
+    ...extraItems(words, pw, wordKey, today).map((item, i) => ({ mod: 'word', item, i, box: pw[wordKey(item)].box })),
+  ].sort((a, b) => a.box - b.box || a.i - b.i || (a.mod === 'word' ? -1 : 1));
+  for (const x of extras.slice(0, room())) picked.push({ mod: x.mod, kind: 'extra', item: x.item });
+  add('word', 'new', freshW.filter((w) => !taken(w)).slice(0, room()));
+  add('verb', 'new', freshV.filter((v) => !taken(v)).slice(0, room()));
   return shuffle(picked, rand);
 }
 

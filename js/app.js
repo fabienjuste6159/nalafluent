@@ -3,7 +3,9 @@ import { createAvatar } from './avatar.js';
 import { load, save, askPersist } from './storage.js';
 import { hasEnglishVoice } from './speech.js';
 import { todayStr, updateStreak, currentStreak, masteredCount } from './srs.js';
-import { createVerbs } from './modules/verbs.js';
+import { createVerbList } from './modules/verbs.js';
+import { flattenVocab } from './modules/vocab.js';
+import { createSession, POINTS_PER_ANSWER } from './modules/session.js';
 import { createChallenges } from './modules/challenges.js';
 import { createProgress } from './modules/progress.js';
 import { createSettings } from './modules/settings.js';
@@ -21,6 +23,7 @@ const nala = createAvatar($('avatar'), $('bubble'), () => state.settings, {
 });
 const FINISH_BONUS = 20;
 let verbs = [];
+let words = []; // vocabulaire à plat (flattenVocab)
 let challengeList = [];
 
 // ---------- Écrans ----------
@@ -70,7 +73,7 @@ function renderHome() {
   $('stats').innerHTML = `
     <li><b>${streak ? plural(streak, 'jour') : '0'}</b><span>série</span></li>
     <li><b>${state.points}</b><span>points</span></li>
-    <li><b>${masteredCount(state.verbs)}/${verbs.length || 91}</b><span>maîtrisés</span></li>`;
+    <li><b>${masteredCount(state.verbs) + masteredCount(state.vocab || {})}</b><span>maîtrisés</span></li>`;
   $('start').textContent = !state.started ? 'Commencer' : doneToday ? 'Encore une séance' : 'Séance du jour';
   $('pet-hint').hidden = !state.started || !!state.petted;
   const name = state.name ? `, ${state.name}` : '';
@@ -80,8 +83,11 @@ function renderHome() {
 }
 
 // ---------- Modules ----------
-const verbsModule = createVerbs({
+const verbList = createVerbList({ get verbs() { return verbs; }, state });
+
+const sessionModule = createSession({
   get verbs() { return verbs; },
+  get words() { return words; },
   state, save: persist, nala, today,
   canListen: () => state.settings.sound !== false && hasEnglishVoice(),
   onFinish: ({ good, total }) => {
@@ -91,7 +97,7 @@ const verbsModule = createVerbs({
     $('end-title').textContent = good === total ? 'Parfait, sans faute !' : good >= total / 2 ? 'Séance terminée, bravo !' : 'Séance terminée !';
     $('end-stats').innerHTML = `
       <li><b>${good}/${total}</b><span>bonnes réponses</span></li>
-      <li><b>+${good * 10 + FINISH_BONUS}</b><span>points</span></li>
+      <li><b>+${good * POINTS_PER_ANSWER + FINISH_BONUS}</b><span>points</span></li>
       <li><b>${plural(state.streak, 'jour')}</b><span>série</span></li>`;
     show('end');
     // Après la séance : le défi du jour, s'il n'est pas encore fait.
@@ -107,7 +113,7 @@ const challenges = createChallenges({
   onChange: () => { $('defis-badge').hidden = !(state.lastDay === today() && challenges.dailyPending()); },
 });
 
-const progress = createProgress({ state, get verbs() { return verbs; }, today });
+const progress = createProgress({ state, get verbs() { return verbs; }, get words() { return words; }, today });
 
 const settings = createSettings({
   state, save: persist,
@@ -121,7 +127,7 @@ const settings = createSettings({
 
 const RENDER = {
   home: renderHome,
-  list: () => verbsModule.renderList(),
+  list: () => verbList.renderList(),
   defis: () => challenges.renderDefis(),
   progres: () => progress.render(),
   reglages: () => settings.render(),
@@ -135,7 +141,7 @@ $('start').addEventListener('click', () => {
     state.started = true;
     persist();
     nala.celebrate();
-    nala.say("Hi, I'm Nala! Let's learn irregular verbs together!");
+    nala.say("Hi, I'm Nala! Let's learn English together!");
     $('start').textContent = 'Séance du jour';
     $('pet-hint').hidden = !!state.petted;
     return;
@@ -143,7 +149,7 @@ $('start').addEventListener('click', () => {
   if (!verbs.length) return;
   show('session');
   nala.say("Let's go!", "C'est parti !");
-  verbsModule.start();
+  sessionModule.start();
 });
 
 $('quit').addEventListener('click', () => show('home'));
@@ -169,8 +175,9 @@ if (!standalone) {
   $('install-hint').hidden = false;
 }
 
-Promise.all([loadJSON('data/verbs.json'), loadJSON('data/challenges.json')])
-  .then(([v, c]) => { verbs = v; challengeList = c; if (current === 'home') renderHome(); })
+// Sans vocabulaire (fichier illisible), la séance se fait avec les verbes seuls.
+Promise.all([loadJSON('data/verbs.json'), loadJSON('data/challenges.json'), loadJSON('data/vocab.json').catch(() => null)])
+  .then(([v, c, voc]) => { verbs = v; challengeList = c; words = flattenVocab(voc); if (current === 'home') renderHome(); })
   .catch(() => { $('bubble').textContent = 'Le contenu n\'a pas pu être chargé. Vérifie ta connexion puis rouvre l\'appli.'; });
 
 show('home');
