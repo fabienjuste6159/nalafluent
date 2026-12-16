@@ -3,7 +3,6 @@ import { createAvatar } from './avatar.js';
 import { load, save, askPersist } from './storage.js';
 import { hasEnglishVoice } from './speech.js';
 import { todayStr, updateStreak, currentStreak, masteredCount } from './srs.js';
-import { createVerbList } from './modules/verbs.js';
 import { flattenVocab } from './modules/vocab.js';
 import { createSession, POINTS_PER_ANSWER } from './modules/session.js';
 import { createChallenges } from './modules/challenges.js';
@@ -27,10 +26,10 @@ let words = []; // vocabulaire à plat (flattenVocab)
 let challengeList = [];
 
 // ---------- Écrans ----------
-const SCREENS = ['home', 'session', 'end', 'list', 'defis', 'idees', 'progres', 'reglages'];
+const SCREENS = ['home', 'session', 'end', 'defis', 'idees', 'progres', 'reglages'];
 const SLOTS = { home: 'home-slot', session: 'session-slot', end: 'end-slot', defis: 'defis-slot' };
 // Onglet allumé pour chaque écran (pas de barre d'onglets pendant la séance et à la fin).
-const TAB_OF = { home: 'home', list: 'progres', defis: 'defis', idees: 'defis', progres: 'progres', reglages: 'reglages' };
+const TAB_OF = { home: 'home', defis: 'defis', idees: 'defis', progres: 'progres', reglages: 'reglages' };
 let current = 'home';
 
 // Historique : l'accueil est la racine, chaque écran ouvert ensuite ajoute un niveau
@@ -83,8 +82,6 @@ function renderHome() {
 }
 
 // ---------- Modules ----------
-const verbList = createVerbList({ get verbs() { return verbs; }, state });
-
 const sessionModule = createSession({
   get verbs() { return verbs; },
   get words() { return words; },
@@ -127,7 +124,6 @@ const settings = createSettings({
 
 const RENDER = {
   home: renderHome,
-  list: () => verbList.renderList(),
   defis: () => challenges.renderDefis(),
   progres: () => progress.render(),
   reglages: () => settings.render(),
@@ -154,11 +150,9 @@ $('start').addEventListener('click', () => {
 
 $('quit').addEventListener('click', () => show('home'));
 $('end-home').addEventListener('click', () => show('home'));
-$('open-list').addEventListener('click', () => show('list'));
 $('open-ideas').addEventListener('click', () => show('idees'));
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-back]')) { depth() ? history.back() : show('home'); }
-  if (e.target.closest('#progress-list')) show('list');
 });
 $('tabbar').addEventListener('click', (e) => {
   const btn = e.target.closest('[data-go]');

@@ -227,6 +227,10 @@
     const qs = buildDaily(p2, verbs, W);
     check('Chaque fiche de la séance devient une question', qs.length === 10 && qs.every((q) => q.type && q.item));
 
+    // Que du jeu : aucun écran de liste à consulter
+    const page = await fetch('index.html').then((r) => r.text());
+    check('Que du jeu : pas d\'écran « Liste » (ni verbes ni mots)', !/screen-list|open-list|Liste des/.test(page));
+
     const ko = results.filter((r) => !r.ok);
     document.getElementById('result').textContent = ko.length ? `${ko.length} test(s) à revoir sur ${results.length}` : `Tout est bon (${results.length} tests)`;
     document.getElementById('list').innerHTML = results.map((r) => `<li class="${r.ok ? 'ok' : 'ko'}">${r.ok ? 'OK' : 'À revoir'} : ${r.name}</li>`).join('');

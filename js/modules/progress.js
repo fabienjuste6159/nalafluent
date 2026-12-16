@@ -46,8 +46,7 @@ export function createProgress(ctx) {
             <span class="b-bar"><i style="width:${(n / total) * 100}%"></i></span>
             <b class="b-count">${n}</b></li>`).join('')}
       </ul>
-      <p class="hint">Bonne réponse : le verbe monte d'une boîte. Erreur : il revient en boîte 1. En boîte 5, il est maîtrisé.</p>
-      <button class="big-button" id="progress-list">Voir la liste des verbes</button>`;
+      <p class="hint">Bonne réponse : le verbe monte d'une boîte. Erreur : il revient en boîte 1. En boîte 5, il est maîtrisé.</p>`;
   }
 
   return { render };

@@ -65,7 +65,7 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 
 ## Déjà vérifié automatiquement (décembre 2026)
 
-- 73 tests dans `tests.html` : tolérance de saisie (verbes et mots), QCM sur les 91 verbes et les 555 mots, boîtes de Leitner, séance mélangée verbes et mots, série, export / import, défis, caresse de Nala, choix de la voix, contenu du vocabulaire.
+- 74 tests dans `tests.html` : tolérance de saisie (verbes et mots), QCM sur les 91 verbes et les 555 mots, boîtes de Leitner, séance mélangée verbes et mots, série, export / import, défis, caresse de Nala, choix de la voix, contenu du vocabulaire.
 - 7 séances jouées de bout en bout dans le navigateur, avec les 4 types de questions sur les mots, à 375 et 320 px, en thème clair et sombre.
 - Tous les écrans à 375 px et 320 px, en thème clair et sombre : pas de défilement horizontal, zones tactiles d'au moins 44 px, champs en 16 px, contraste du texte suffisant.
 - Aucune requête vers un autre domaine que celui de l'appli.

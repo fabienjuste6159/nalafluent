@@ -1,7 +1,6 @@
-// Verbes irréguliers : questions (saisie, QCM, écoute) et mode Liste.
+// Verbes irréguliers : questions (saisie, QCM, écoute).
 // La séance du jour, qui mélange verbes et mots, est dans session.js.
-import { shuffle, MASTERED_BOX } from '../srs.js';
-import { speak } from '../speech.js';
+import { shuffle } from '../srs.js';
 
 // ---------- Logique, sans écran (testée dans tests.html) ----------
 
@@ -155,45 +154,4 @@ export function onOption(card, isRight, done) {
     if (!ok) btn.classList.add('bad');
     done(ok);
   });
-}
-
-// ---------- Mode Liste ----------
-// ctx : { verbs (getter), state }
-export function createVerbList(ctx) {
-  const list = document.getElementById('verb-list');
-  let filter = 'all';
-
-  const toReview = (c) => c && (c.lastWrong || c.box <= 1);
-  function renderList() {
-    const progress = ctx.state.verbs;
-    const rows = ctx.verbs.filter((v) => filter === 'all' || toReview(progress[v.base]));
-    list.innerHTML = rows.length
-      ? rows.map((v) => {
-        const box = progress[v.base]?.box || 0;
-        const dots = Array.from({ length: MASTERED_BOX }, (_, i) => `<i class="${i < box ? 'on' : ''}"></i>`).join('');
-        return `<li><button class="verb-row" data-b="${esc(v.base)}">
-          <span class="forms"><b>${esc(v.base)}</b> · ${esc(v.preterit.join(' / '))} · ${esc(v.participle.join(' / '))}</span>
-          <span class="fr">${esc(v.fr)}</span>
-          <span class="dots" aria-label="Boîte ${box} sur ${MASTERED_BOX}">${dots}</span></button></li>`;
-      }).join('')
-      : '<li class="empty">Rien à revoir pour l\'instant. Bravo !</li>';
-  }
-  list.addEventListener('click', (e) => {
-    const row = e.target.closest('.verb-row');
-    if (!row) return;
-    const v = ctx.verbs.find((x) => x.base === row.dataset.b);
-    list.querySelectorAll('.playing').forEach((r) => r.classList.remove('playing'));
-    row.classList.add('playing');
-    const s = ctx.state.settings;
-    speak(formsSpeech(v), { lang: s.voice, rate: s.rate, onEnd: () => row.classList.remove('playing') });
-  });
-  document.getElementById('list-filters').addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-f]');
-    if (!btn) return;
-    filter = btn.dataset.f;
-    document.querySelectorAll('#list-filters button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    renderList();
-  });
-
-  return { renderList };
 }

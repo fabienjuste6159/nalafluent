@@ -60,7 +60,7 @@ L'application est un site statique en HTML, CSS et JavaScript, sans framework et
 │   ├── storage.js         sauvegarde, export / import
 │   ├── srs.js             répétition espacée (boîtes de Leitner)
 │   └── modules/
-│       ├── verbs.js       questions sur les verbes irréguliers, mode Liste
+│       ├── verbs.js       questions sur les verbes irréguliers
 │       ├── vocab.js       exercices de vocabulaire (v2)
 │       ├── session.js     séance du jour : verbes et mots mélangés
 │       ├── challenges.js  défis hors appli (défi du jour, de la semaine, Idées)
@@ -95,7 +95,7 @@ La v1 contient deux modules : le quiz des verbes irréguliers avec l'avatar qui 
 - **Correction immédiate** : l'avatar réagit (content ou encourageant), prononce la bonne réponse et l'affiche.
 - **Tolérance de saisie** : ignorer majuscules et espaces en trop, accepter « to » devant la base (*to take*). Accepter les doubles formes reconnues (*learnt / learned*, *dreamt / dreamed*, *got / gotten*).
 - **Répétition espacée** par boîtes de Leitner (5 boîtes) : bonne réponse = boîte suivante, erreur = retour en boîte 1. Rythme de révision : boîte 1 à chaque séance, boîte 2 tous les 2 jours, boîte 3 tous les 4 jours, boîte 4 chaque semaine, boîte 5 toutes les 2 semaines.
-- **Mode « Liste »** : consulter tous les verbes, les écouter, filtrer par « à revoir » (verbes ratés à la dernière question).
+- **Pas de mode « Liste »** : retiré en décembre 2026, à la demande du propriétaire. NalaFluent est un jeu, pas un livre de consultation : les verbes et les mots s'apprennent par les exercices et leur correction.
 - **Progression** : nombre de verbes maîtrisés (arrivés en boîte 5) sur le total, série de jours (un jour compte dès qu'une séance est terminée), points.
 - **Export / import de la progression** sous forme de code à copier-coller, pour ne rien perdre en changeant de téléphone.
 - **Réglages** : voix britannique ou américaine, vitesse de la voix, son activé ou non.
@@ -139,7 +139,7 @@ L'essentiel des progrès se fait en dehors de l'appli, en écoutant et en lisant
 
 ### Version 2 : vocabulaire (décembre 2026)
 
-**Que des exercices** (choix du propriétaire) : pas de liste de mots ni de cartes à lire. L'élève découvre chaque mot par une question, et la correction lui montre le mot, sa traduction et la phrase d'exemple.
+**Que des exercices** (choix du propriétaire) : pas de liste de mots ni de cartes à lire, comme pour les verbes. L'élève découvre chaque mot par une question, et la correction lui montre le mot, sa traduction et la phrase d'exemple.
 
 - **Dans la séance du jour**, toujours un seul bouton : 10 questions mélangées. Les verbes prennent au plus 6 places, les mots le reste (au moins 4). Au plus 3 verbes nouveaux et 3 mots nouveaux par séance. La place restante va aux verbes à réviser en attente, puis à des compléments déjà vus (un mot et un verbe à tour de rôle), puis à des mots nouveaux. Le choix est dans `pickDaily` (`js/srs.js`).
 - **Thème par thème** : les mots nouveaux arrivent dans l'ordre des thèmes de `data/vocab.json`, d'abord les mots de niveau 1 de chaque thème, puis ceux de niveau 2. Le thème s'affiche en petit au-dessus de la question.
@@ -321,7 +321,7 @@ Le projet se construit en 7 étapes, une par session de Claude Code, en testant 
 5. **Quiz et répétition espacée**
 
     ```
-    Crée js/srs.js (boîtes de Leitner) et js/modules/verbs.js : séance du jour de 10 questions avec les 3 types de questions décrits, correction immédiate, réactions de l'avatar, et le mode Liste.
+    Crée js/srs.js (boîtes de Leitner) et js/modules/verbs.js : séance du jour de 10 questions avec les 3 types de questions décrits, correction immédiate et réactions de l'avatar.
     ```
 
 6. **Défis, progression et réglages**
@@ -363,7 +363,7 @@ La v1 est terminée quand tous ces points passent sur un vrai iPhone (Safari et 
 
 **v2 (vocabulaire) :**
 
-- La séance du jour mélange verbes et mots, sans liste de mots à lire
+- La séance du jour mélange verbes et mots. Aucune liste à lire, ni de mots ni de verbes : que du jeu
 - Un mot nouveau est d'abord posé en « Que veut dire… ? », jamais en saisie
 - *The kitchen* est accepté pour *kitchen*, *short* est refusé pour « le short »
 - Un mot raté revient dans la séance suivante
