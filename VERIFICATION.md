@@ -1,0 +1,70 @@
+# À tester sur un vrai téléphone
+
+Ces points ne peuvent pas être vérifiés par Claude Code : ils dépendent du téléphone (voix, clavier, installation, mode avion). Le reste des critères de validation de `CLAUDE.md` est vérifié automatiquement (`tests.html` et contrôles dans le navigateur).
+
+Adresse : https://fabienjuste6159.github.io/nalafluent/
+
+**Si l'appli était déjà installée :** la nouvelle version arrive à la deuxième ouverture. Ferme complètement l'appli (balaye-la vers le haut) puis rouvre-la, une ou deux fois.
+
+## iPhone (Safari, puis l'appli installée)
+
+**Installation**
+
+- [ ] Le lien s'ouvre dans Safari, sans compte ni connexion.
+- [ ] Partager → « Sur l'écran d'accueil » : l'icône montre Nala sur fond violet, avec le nom NalaFluent.
+- [ ] Depuis l'icône, l'appli s'ouvre en plein écran, sans barre Safari. Rien n'est caché sous l'heure ni sous la barre du bas.
+
+**Voix et Nala**
+
+- [ ] Après « Commencer », Nala dit « Hi, I'm Nala! » en anglais. Sa bouche bouge pendant la voix et s'arrête après.
+- [ ] Si Nala ne parle pas : vérifier le volume et le bouton silencieux sur le côté de l'iPhone.
+- [ ] Réglages : voix britannique puis américaine, vitesse lente puis rapide, « Écouter la voix ».
+- [ ] Son coupé dans Réglages : Nala ne parle plus, mais son texte reste dans la bulle.
+- [ ] Toucher Nala sur l'accueil : elle bouge les oreilles, des cœurs apparaissent, elle dit une petite phrase. Pendant une question : des cœurs seulement, la consigne reste dans la bulle.
+
+**Séance**
+
+- [ ] Une séance de 10 questions prend environ 5 minutes.
+- [ ] Questions à écrire : le clavier ne met pas de majuscule et ne corrige pas (essayer « learnt » et « goed »). L'écran ne zoome pas quand on touche un champ.
+- [ ] *learnt* et *learned* sont acceptés tous les deux, *goed* est refusé.
+- [ ] Question d'écoute : la bulle affiche « Écoute bien… » sans dévoiler le mot, et « Réécouter » fonctionne.
+- [ ] Le lendemain : un verbe raté la veille revient dans la séance.
+
+**Sauvegarde et hors connexion**
+
+- [ ] Fermer complètement l'appli puis la rouvrir : points, série et verbes sont conservés.
+- [ ] En mode avion, l'appli installée s'ouvre et une séance se fait jusqu'au bout.
+- [ ] Réglages → « Copier mon code », puis coller le code dans Notes. Sur un autre téléphone, coller le code et « Restaurer » : les mêmes points reviennent.
+
+**Défis et Idées**
+
+- [ ] « Fait ! » ajoute les points du défi une seule fois, « Autre défi » en propose un autre.
+- [ ] Les liens de l'écran Idées s'ouvrent dans Safari, en dehors de l'appli, et on revient ensuite dans l'appli.
+
+**Affichage**
+
+- [ ] Mode sombre (Centre de contrôle) : tout reste lisible.
+- [ ] Réglages de l'iPhone → Accessibilité → Mouvement → « Réduire les animations » : Nala ne saute plus, pas de confettis ni de cœurs.
+
+## Android (Chrome)
+
+- [ ] Réglages de l'appli → « Installer NalaFluent » (ou menu ⋮ → Installer l'application) : icône et plein écran.
+- [ ] Le téléphone vibre brièvement à chaque réponse.
+- [ ] Après une séance, le bouton retour ramène à l'accueil, puis quitte l'appli au deuxième appui.
+- [ ] La voix, le mode avion et la sauvegarde, comme sur l'iPhone.
+
+## À relire par un adulte avant de faire tester l'élève
+
+- [ ] Les 3 défis de la semaine ajoutés (film, carnet, 3 vidéos) dans `data/challenges.json`.
+- [ ] Les liens YouTube de l'écran Idées : ce sont des recherches de chaînes (BBC Learning English, Easy English), pas des chaînes précises.
+- [ ] Les verbes à double forme dans `data/verbs.json`.
+
+## Déjà vérifié automatiquement (décembre 2026)
+
+- 43 tests dans `tests.html` : tolérance de saisie, QCM sur les 91 verbes, boîtes de Leitner, série, export / import, défis, caresse de Nala.
+- Tous les écrans à 375 px et 320 px, en thème clair et sombre : pas de défilement horizontal, zones tactiles d'au moins 44 px, champs en 16 px, contraste du texte suffisant.
+- Aucune requête vers un autre domaine que celui de l'appli.
+- Tous les fichiers de l'appli sont dans le cache hors connexion. Hors connexion, une séance complète se fait.
+- Chrome juge l'appli installable (manifeste, icônes 192, 512 et 180 px, service worker).
+- Animations coupées avec « réduire les animations ».
+- Depuis la première ouverture, un exercice s'affiche en 2 appuis.

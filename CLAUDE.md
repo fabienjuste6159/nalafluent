@@ -244,7 +244,7 @@ L'app doit donner envie à un ado de 14 ans de l'ouvrir : un look de jeu mobile 
 - **Clavier** : sur les champs de réponse, désactiver la correction automatique et la majuscule automatique (`autocomplete="off"`, `autocorrect="off"`, `autocapitalize="off"`, `spellcheck="false"`), sinon le téléphone « corrige » les réponses.
 - **Encoches et barre du bas de l'iPhone** : marges avec `env(safe-area-inset-*)`.
 - **Thème clair et thème sombre**, qui suivent le réglage du téléphone.
-- **Couleurs** : une couleur dominante vive, une couleur d'accent pour les bonnes réponses, une couleur douce (pas de rouge agressif) pour les erreurs.
+- **Couleurs** : une couleur dominante vive, une couleur d'accent pour les bonnes réponses, une couleur douce (pas de rouge agressif) pour les erreurs. Pour du texte coloré, utiliser `--main-ink`, `--accent-ink`, `--good-ink` et `--bad-ink` (dans `css/style.css`) : leur contraste est vérifié en thème clair et sombre.
 - **Retour immédiat** : chaque réponse déclenche une réaction visible en moins de 200 ms, plus une vibration courte si le téléphone le permet (Android seulement : l'iPhone ne vibre pas depuis une page web).
 - **Séances courtes** : une séance tient en 5 minutes, avec une barre de progression visible.
 - **Ton** : encourageant, jamais culpabilisant. Pas de message du type « Tu as perdu ta série » en rouge.
@@ -252,6 +252,7 @@ L'app doit donner envie à un ado de 14 ans de l'ouvrir : un look de jeu mobile 
 ## Vérifier et mettre en ligne
 
 - **Tests :** ouvrir `tests.html` dans un navigateur (en ligne : `https://fabienjuste6159.github.io/nalafluent/tests.html`). La page affiche « Tout est bon » ou la liste de ce qui est à revoir. On ne met jamais en ligne une version qui ne passe pas. Quand on ajoute une règle importante, on ajoute le test qui va avec.
+- **Sur un vrai téléphone :** la liste à cocher est dans `VERIFICATION.md`. La refaire après chaque gros changement.
 - **Mise en ligne :** GitHub Pages publie automatiquement la branche `main`. À chaque mise en ligne, changer `VERSION` en haut de `sw.js` (et ajouter tout nouveau fichier à sa liste `FILES`), sinon les téléphones gardent l'ancienne version.
 
 ## Plan de développement avec Claude Code
