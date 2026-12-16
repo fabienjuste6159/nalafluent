@@ -148,6 +148,12 @@ export const NALA_CSS = `
 .nala.encourage [id$="-brow-right"] { transform: rotate(14deg) translateY(2px); }
 .nala.encourage [id$="-head"] { animation: nala-nod 0.45s ease-in-out 2; }
 @keyframes nala-nod { 50% { transform: translateY(5px) rotate(2deg); } }
+/* Caresse : oreilles qui frétillent, tête qui se dandine, yeux plissés de plaisir. */
+.nala.pet .ear-left { animation: nala-ear-l 0.2s ease-in-out 4 alternate; }
+.nala.pet .ear-right { animation: nala-ear-r 0.2s ease-in-out 4 alternate; }
+.nala.pet [id$="-head"] { animation: nala-wiggle 0.8s ease-in-out; }
+@keyframes nala-wiggle { 25% { transform: rotate(-6deg); } 75% { transform: rotate(5deg); } }
+.nala.pet .eyelids { transform: scaleY(0.5); }
 @media (prefers-reduced-motion: reduce) {
   .nala *, .nala { animation: none !important; transition: none !important; }
 }

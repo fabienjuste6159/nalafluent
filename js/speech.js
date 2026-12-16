@@ -17,10 +17,13 @@ export function hasVoice(lang) {
   return voices.some((v) => v.lang.toLowerCase().replace('_', '-') === lang.toLowerCase());
 }
 
+// Les voix installées sur l'appareil d'abord : une voix « en ligne » (Chrome sur ordinateur)
+// enverrait le texte sur internet.
 export function pickVoice(lang = 'en-GB') {
   const norm = (l) => l.replace('_', '-').toLowerCase();
-  return voices.find((v) => norm(v.lang) === lang.toLowerCase())
-      || voices.find((v) => norm(v.lang).startsWith('en'))
+  const list = [...voices].sort((a, b) => (b.localService === true) - (a.localService === true));
+  return list.find((v) => norm(v.lang) === lang.toLowerCase())
+      || list.find((v) => norm(v.lang).startsWith('en'))
       || null;
 }
 

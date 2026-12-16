@@ -1,6 +1,6 @@
 // Service worker : met l'app en cache pour qu'elle marche hors connexion.
 // À chaque mise en ligne, changer VERSION, sinon les téléphones gardent l'ancienne version.
-const VERSION = 'nalafluent-2026-12-15e';
+const VERSION = 'nalafluent-2026-12-16a';
 const FILES = [
   './', 'index.html', 'manifest.json', 'css/style.css',
   'js/app.js', 'js/avatar.js', 'js/nala-svg.js', 'js/speech.js', 'js/storage.js', 'js/srs.js', 'js/modules/verbs.js',
@@ -10,7 +10,8 @@ const FILES = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // cache: 'reload' : on prend les fichiers sur le serveur, jamais une vieille copie du navigateur.
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {

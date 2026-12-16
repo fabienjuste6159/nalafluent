@@ -20,6 +20,7 @@
     import { checkForm, qcmOptions, listenable, listenQuestion, buildQuestions } from './js/modules/verbs.js';
     import { exportCode, importCode } from './js/storage.js';
     import { weekStart, refresh, swap, complete, currentChallenge } from './js/modules/challenges.js';
+    import { petPhrase, PET_PHRASES, PET_ENOUGH } from './js/avatar.js';
 
     const results = [];
     const check = (name, ok) => results.push({ name, ok: !!ok });
@@ -101,6 +102,20 @@
     const back = importCode(exportCode(saved));
     check('Export puis import : progression identique', back && back.points === 120 && back.verbs.go.box === 3 && back.name === 'Élève');
     check('Import d\'un code invalide refusé', importCode('n\'importe quoi') === null);
+    const old = importCode(exportCode({ version: 1, points: 5, settings: { voice: 'en-US' } }));
+    check('Ancien code sans tous les réglages : réglages complétés', old && old.settings.voice === 'en-US' && old.settings.rate === 0.9 && old.settings.sound === true && old.verbs && old.petted === false);
+
+    // Caresse de Nala
+    let last = '', repeat = false, unknown = false;
+    for (let i = 1; i < 300; i++) {
+      if (i % 8 === 0) continue;
+      const p = petPhrase(i, last);
+      if (p === last) repeat = true;
+      if (!PET_PHRASES.includes(p)) unknown = true;
+      last = p;
+    }
+    check('Caresse : jamais deux fois la même phrase de suite', !repeat && !unknown);
+    check('Caresse : à la 8e d\'affilée, Nala rappelle qu\'on est là pour l\'anglais', petPhrase(8, '') === PET_ENOUGH && petPhrase(16, '') === PET_ENOUGH && petPhrase(7, '') !== PET_ENOUGH);
 
     // Défis
     const list = await fetch('data/challenges.json').then((r) => r.json());

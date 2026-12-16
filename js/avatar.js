@@ -8,7 +8,14 @@ css.textContent = NALA_CSS + `
 .confetti { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
 .confetti i { position: absolute; top: 30%; left: 50%; width: 8px; height: 12px; border-radius: 2px; animation: confetti 1.2s ease-out forwards; }
 @keyframes confetti { to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }`;
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
+.nala-box { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; border-radius: 24px; }
+.nala-box:focus-visible { outline: 3px solid #ff4fa3; outline-offset: 4px; }
+.hearts { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.hearts svg { position: absolute; top: 22%; left: calc(50% - 11px); width: 22px; fill: #ff4fa3; animation: heart 1.1s ease-out forwards; }
+.slot-small .hearts svg { width: 14px; left: calc(50% - 7px); }
+@keyframes heart { from { transform: translate(var(--x), 0) scale(0.6); opacity: 1; } to { transform: translate(var(--x), -70px) scale(1.15); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hearts { display: none; } }`;
 document.head.append(css);
 
 const PHRASES = {
@@ -18,7 +25,21 @@ const PHRASES = {
 };
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
-export function createAvatar(box, bubble, getSettings = () => ({})) {
+// Caresse : quand on touche Nala, elle réagit avec une petite phrase (jamais deux fois la même de suite).
+// Au bout de 8 caresses d'affilée, elle rappelle gentiment qu'on est là pour l'anglais.
+export const PET_PHRASES = ['Woof!', 'Woof woof!', 'That tickles!', 'I love you too!', 'More, please!',
+  "Who's a good dog? Me!", "Let's play!", 'Do you like my ears?', 'Is it dinner time?'];
+export const PET_ENOUGH = "Okay, okay! Let's learn some English now!";
+export function petPhrase(count, last, rand = Math.random) {
+  if (count > 0 && count % 8 === 0) return PET_ENOUGH;
+  const pool = PET_PHRASES.filter((p) => p !== last);
+  return pool[Math.floor(rand() * pool.length)];
+}
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+
+// options.quiet() : vrai quand Nala ne doit pas parler si on la caresse (pendant une question,
+// la bulle garde la consigne). options.onPet() : appelé à chaque caresse.
+export function createAvatar(box, bubble, getSettings = () => ({}), options = {}) {
   box.classList.add('nala-box');
   box.innerHTML = nalaSVG('contour', 'nala');
   const svg = box.querySelector('svg');
@@ -74,8 +95,41 @@ export function createAvatar(box, bubble, getSettings = () => ({})) {
     setState('happy');
   }
 
+  // Caresse : oreilles qui bougent, yeux plissés, petits cœurs, et une petite phrase
+  // (au plus une toutes les 1,2 s, pour que la voix ne bégaie pas si on tape vite).
+  let petCount = 0, petLast = '', petSpoke = 0, petTimer = null, petReset = null;
+  function pet() {
+    svg.classList.remove('pet'); void svg.getBoundingClientRect(); svg.classList.add('pet');
+    clearTimeout(petTimer);
+    petTimer = setTimeout(() => svg.classList.remove('pet'), 1200);
+    box.querySelector('.hearts')?.remove();
+    const layer = document.createElement('div');
+    layer.className = 'hearts';
+    layer.innerHTML = [-34, 0, 30].map((x, i) => HEART.replace('<svg', `<svg style="--x:${x}px;animation-delay:${i * 0.12}s"`)).join('');
+    box.append(layer);
+    setTimeout(() => layer.remove(), 1500);
+    options.onPet?.();
+    if (options.quiet?.()) return;
+    petCount += 1;
+    clearTimeout(petReset);
+    petReset = setTimeout(() => { petCount = 0; }, 4000);
+    const now = Date.now();
+    const enough = petCount % 8 === 0;
+    if (!enough && now - petSpoke < 1200) return;
+    petSpoke = now;
+    petLast = petPhrase(petCount, petLast);
+    say(petLast);
+  }
+  box.setAttribute('role', 'button');
+  box.setAttribute('tabindex', '0');
+  box.setAttribute('aria-label', 'Caresser Nala');
+  box.removeAttribute('aria-hidden');
+  box.addEventListener('click', pet);
+  box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pet(); } });
+
   return {
     say,
+    pet,
     // after : texte ajouté après la phrase de réaction (par exemple la bonne réponse).
     happy(after = '') { setState('happy'); say((pick(PHRASES.happy) + ' ' + after).trim()); },
     encourage(after = '') { setState('encourage'); say((pick(PHRASES.encourage) + ' ' + after).trim()); },

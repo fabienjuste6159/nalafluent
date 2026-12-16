@@ -14,7 +14,11 @@ const persist = () => save(state);
 const today = () => todayStr();
 const loadJSON = (url) => fetch(url).then((r) => r.json());
 
-const nala = createAvatar($('avatar'), $('bubble'), () => state.settings);
+const nala = createAvatar($('avatar'), $('bubble'), () => state.settings, {
+  // Pendant une question, Nala ne parle pas quand on la caresse : la bulle garde la consigne.
+  quiet: () => current === 'session',
+  onPet: () => { if (!state.petted) { state.petted = true; persist(); $('pet-hint').hidden = true; } },
+});
 const FINISH_BONUS = 20;
 let verbs = [];
 let challengeList = [];
@@ -26,7 +30,12 @@ const SLOTS = { home: 'home-slot', session: 'session-slot', end: 'end-slot', def
 const TAB_OF = { home: 'home', list: 'progres', defis: 'defis', idees: 'defis', progres: 'progres', reglages: 'reglages' };
 let current = 'home';
 
+// Historique : l'accueil est la racine, chaque écran ouvert ensuite ajoute un niveau
+// (history.state.depth). Revenir à l'accueil remonte tous les niveaux d'un coup :
+// le bouton retour d'Android quitte alors l'appli du premier coup.
+const depth = () => history.state?.depth || 0;
 function show(name, push = true) {
+  const prev = current;
   current = name;
   for (const s of SCREENS) $('screen-' + s).hidden = s !== name;
   if (SLOTS[name]) $(SLOTS[name]).append($('nala-wrap'));
@@ -38,13 +47,17 @@ function show(name, push = true) {
   window.scrollTo(0, 0);
   // Le bouton retour du téléphone revient à l'écran précédent.
   if (push) {
-    if (name === 'home') { if (location.hash) history.replaceState(null, '', location.pathname); }
-    else if (location.hash !== '#' + name) history.pushState(null, '', '#' + name);
+    if (name === 'home') {
+      if (depth()) history.go(-depth());
+      else if (location.hash) history.replaceState(null, '', location.pathname);
+    } else if (prev === 'session' && name === 'end') history.replaceState({ depth: depth() }, '', '#end');
+    else if (location.hash !== '#' + name) history.pushState({ depth: depth() + 1 }, '', '#' + name);
   }
   RENDER[name]?.();
 }
 window.addEventListener('popstate', () => {
   const name = location.hash.slice(1);
+  if (current === 'home' && !name) return; // retour à l'accueil déjà affiché (history.go)
   // On ne revient jamais au milieu d'une séance terminée ou quittée.
   show(SCREENS.includes(name) && name !== 'session' && name !== 'end' ? name : 'home', false);
 });
@@ -59,6 +72,7 @@ function renderHome() {
     <li><b>${state.points}</b><span>points</span></li>
     <li><b>${masteredCount(state.verbs)}/${verbs.length || 91}</b><span>maîtrisés</span></li>`;
   $('start').textContent = !state.started ? 'Commencer' : doneToday ? 'Encore une séance' : 'Séance du jour';
+  $('pet-hint').hidden = !state.started || !!state.petted;
   const name = state.name ? `, ${state.name}` : '';
   $('bubble').textContent = !state.started
     ? 'Appuie sur « Commencer » pour rencontrer Nala.'
@@ -123,6 +137,7 @@ $('start').addEventListener('click', () => {
     nala.celebrate();
     nala.say("Hi, I'm Nala! Let's learn irregular verbs together!");
     $('start').textContent = 'Séance du jour';
+    $('pet-hint').hidden = !!state.petted;
     return;
   }
   if (!verbs.length) return;
@@ -136,7 +151,7 @@ $('end-home').addEventListener('click', () => show('home'));
 $('open-list').addEventListener('click', () => show('list'));
 $('open-ideas').addEventListener('click', () => show('idees'));
 document.addEventListener('click', (e) => {
-  if (e.target.closest('[data-back]')) { history.length > 1 && location.hash ? history.back() : show('home'); }
+  if (e.target.closest('[data-back]')) { depth() ? history.back() : show('home'); }
   if (e.target.closest('#progress-list')) show('list');
 });
 $('tabbar').addEventListener('click', (e) => {

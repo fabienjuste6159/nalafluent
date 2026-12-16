@@ -64,13 +64,13 @@ L'application est un site statique en HTML, CSS et JavaScript, sans framework et
 │       ├── challenges.js  défis hors appli (défi du jour, de la semaine, Idées)
 │       ├── progress.js    écran Progression
 │       ├── settings.js    écran Réglages (voix, installation, code de sauvegarde, à propos)
-│       ├── vocab.js       cartes de vocabulaire
-│       └── grammar.js     exercices de grammaire
+│       ├── vocab.js       cartes de vocabulaire (v2, pas encore créé)
+│       └── grammar.js     exercices de grammaire (v3, pas encore créé)
 └── data/
     ├── verbs.json
     ├── challenges.json
-    ├── vocab.json
-    └── grammar.json
+    ├── vocab.json         (v2)
+    └── grammar.json       (v3)
 ```
 
 **Points spécifiques à l'iPhone :**
@@ -183,6 +183,7 @@ L'avatar s'appelle Nala : c'est la chienne de la famille, dessinée en version c
 | Content | Bonne réponse | Sourire, petit saut |
 | Encourage | Mauvaise réponse | Sourcils inclinés, hochement de tête, jamais moqueur |
 | Fête | Séance terminée, palier atteint | Bras levés ou confettis |
+| Caresse | L'élève touche Nala | Oreilles qui frétillent, yeux plissés, petits cœurs, petite phrase drôle en anglais (*Woof!*, *That tickles!*). Muette pendant une question, pour garder la consigne dans la bulle. Au bout de 8 caresses : *Okay, okay! Let's learn some English now!* Pas de points |
 
 Toutes les animations se coupent si le téléphone est réglé en « réduire les animations » (`prefers-reduced-motion`).
 
@@ -191,7 +192,7 @@ Toutes les animations se coupent si le téléphone est réglé en « réduire le
 - Utiliser `speechSynthesis` avec une voix `en-GB` par défaut, `en-US` en option. Si aucune voix anglaise n'est trouvée, afficher le texte sans voix.
 - Animer la bouche entre les événements `start` et `end` de la voix. Ne pas compter sur l'événement `boundary`, peu fiable sur iPhone. La liste des voix se charge en différé : attendre l'événement `voiceschanged` avant de choisir la voix.
 - Tout ce que dit l'avatar s'affiche aussi dans une bulle de texte, pour les élèves qui ont le son coupé.
-- Phrases courtes et variées pour les réactions, tirées au hasard dans des listes : *Well done!*, *Great job!*, *Almost! Let's try again.*, *Don't worry, you'll get it next time.*
+- Phrases courtes et variées pour les réactions, tirées au hasard dans des listes : *Well done!*, *Great job!*, *Almost!*, *Don't worry, you'll get it next time.* Pas de « try again » : après une erreur, on passe au verbe suivant.
 
 ## Contenu pédagogique
 
@@ -230,7 +231,7 @@ L'application ne collecte aucune donnée : l'utilisateur est mineur, et il n'y a
 
 - Pas de compte, pas de nom, pas d'adresse e-mail, pas d'âge demandé. Un prénom ou pseudo facultatif, stocké uniquement sur l'appareil, pour que l'avatar salue l'élève.
 - Aucun outil de statistiques, aucun cookie publicitaire, aucune police ni script chargé depuis un service tiers qui pourrait suivre l'utilisateur. On utilise les polices système du téléphone : rien à télécharger ni à inclure.
-- La progression est stockée dans `localStorage`, sous une seule clé versionnée (par exemple `englishApp.v1`), pour pouvoir faire évoluer le format sans perdre les données existantes.
+- La progression est stockée dans `localStorage`, sous une seule clé versionnée (`nalafluent.v1`), pour pouvoir faire évoluer le format sans perdre les données existantes.
 - La reconnaissance vocale (v4) passe par le moteur du navigateur. Sur certains navigateurs, la voix est traitée par les serveurs d'Apple ou de Google : l'app doit l'indiquer en une phrase avant la première utilisation du micro, et le micro reste désactivé par défaut.
 - Une page « À propos » courte indique ces points en français simple.
 
