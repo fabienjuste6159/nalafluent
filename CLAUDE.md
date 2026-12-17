@@ -63,17 +63,17 @@ L'application est un site statique en HTML, CSS et JavaScript, sans framework et
 │   └── modules/
 │       ├── verbs.js       questions sur les verbes irréguliers
 │       ├── vocab.js       exercices de vocabulaire (v2)
-│       ├── session.js     séance du jour : verbes et mots mélangés
+│       ├── session.js     séance du jour : verbes, phrases et mots mélangés
 │       ├── challenges.js  défis hors appli (défi du jour, de la semaine, Idées)
 │       ├── progress.js    écran Progression
 │       ├── settings.js    écran Réglages (voix, installation, code de sauvegarde, à propos)
-│       └── grammar.js     exercices de grammaire (v3, pas encore créé)
+│       └── grammar.js     exercices de grammaire et phrases (v3)
 └── data/
     ├── verbs.json
     ├── challenges.json
     ├── vocab.json         (v2 : 13 thèmes, 555 mots, relus)
     ├── levels.json        les 10 niveaux : verbes, thèmes, chapitre de grammaire
-    └── grammar.json       (v3)
+    └── grammar.json       (v3 : chapitres des niveaux 1 à 3, 90 phrases relues)
 ```
 
 **Points spécifiques à l'iPhone :**
@@ -89,7 +89,7 @@ La v1 contient deux modules : le quiz des verbes irréguliers avec l'avatar qui 
 ### Version 1 : verbes irréguliers
 
 - **Écran d'accueil** : l'avatar salue l'élève, affiche sa série de jours consécutifs, ses points et un bouton « Séance du jour ».
-- **Séance du jour** : 10 questions, environ 5 minutes. Depuis la v2, elle mélange verbes et mots (voir Version 2). Les verbes ratés reviennent en priorité. Au plus 3 verbes nouveaux par séance, pour ne pas décourager. Exception : la toute première séance ne prend que des nouveaux de niveau 1 pour démarrer (6 verbes et 4 mots depuis la v2). S'il manque des verbes à réviser, la séance se complète avec des verbes déjà vus (une bonne réponse ne les fait pas monter de boîte). Un verbe nouveau est d'abord posé en QCM ou à l'écoute, jamais en saisie.
+- **Séance du jour** : 10 questions, environ 5 minutes. Depuis la v2, elle mélange verbes et mots (voir Version 2). Les verbes ratés reviennent en priorité. Au plus 3 verbes nouveaux par séance, pour ne pas décourager. Exception : la toute première séance ne prend que des nouveautés du niveau 1 pour démarrer (3 verbes, 4 phrases et 3 mots depuis la v3). S'il manque des verbes à réviser, la séance se complète avec des verbes déjà vus (une bonne réponse ne les fait pas monter de boîte). Un verbe nouveau est d'abord posé en QCM ou à l'écoute, jamais en saisie.
 - **Trois types de questions**, mélangés :
     1. Saisie : « *prendre* → base, prétérit, participe passé ? » (3 champs)
     2. QCM : « Prétérit de *to go* ? » avec 4 propositions dont des pièges réalistes (*goed*, *gone*, *wented*)
@@ -143,7 +143,7 @@ L'essentiel des progrès se fait en dehors de l'appli, en écoutant et en lisant
 
 **Que des exercices** (choix du propriétaire) : pas de liste de mots ni de cartes à lire, comme pour les verbes. L'élève découvre chaque mot par une question, et la correction lui montre le mot, sa traduction et la phrase d'exemple.
 
-- **Dans la séance du jour**, toujours un seul bouton : 10 questions mélangées. Les verbes prennent au plus 6 places, les mots le reste (au moins 4). Au plus 3 verbes nouveaux et 3 mots nouveaux par séance. La place restante va aux verbes à réviser en attente, puis à des compléments déjà vus (un mot et un verbe à tour de rôle), puis à des mots nouveaux. Le choix est dans `pickDaily` (`js/srs.js`).
+- **Dans la séance du jour**, toujours un seul bouton : 10 questions mélangées. Depuis la v3 : 3 places pour les verbes, 4 pour les phrases de grammaire, le reste pour les mots (au moins 3). Dans ses places, chaque sorte passe d'abord ses révisions, puis au plus 3 nouveautés. La place restante va aux révisions en attente, puis à des compléments déjà vus (les plus fragiles d'abord, une sorte après l'autre), puis à des nouveautés. Le choix est dans `pickDaily` et `dailyPools` (`js/srs.js`).
 - **Thème par thème** : les mots nouveaux arrivent dans l'ordre des thèmes de `data/vocab.json`, d'abord les mots de niveau 1 de chaque thème, puis ceux de niveau 2. Le thème s'affiche en petit au-dessus de la question.
 - **Quatre types de questions** :
     1. « Que veut dire *kitchen* ? » : le mot anglais est écrit et dit par Nala, 4 traductions au choix
@@ -155,7 +155,39 @@ L'essentiel des progrès se fait en dehors de l'appli, en écoutant et en lisant
 - **Tolérance de saisie** : ignorer majuscules, espaces en trop, tirets, points et apostrophes, accepter l'article ou « to » au début (*the kitchen*, *to cook*) et les formes de `alt`. Pas de tolérance singulier / pluriel : *short* pour « le short » est justement l'erreur à corriger.
 - **Écoute** : pas de sigle (*CV*, *PE*) ni de mot qui se prononce comme un autre mot de la liste (*board* / *bored* : liste `HOMOPHONES` dans `js/modules/vocab.js`, à compléter quand on ajoute des mots).
 - **Correction** : Nala dit le mot puis la phrase d'exemple. La remarque du mot (`note`, faux amis) s'affiche dessous.
-- **Progression** : mots maîtrisés sur 555 et thème en cours. Sur l'accueil, « maîtrisés » compte les verbes et les mots. Les mots sont sauvegardés dans `vocab` (même format de fiche que `verbs`).
+- **Progression** : mots maîtrisés sur 555 et thème en cours. Sur l'accueil, « maîtrisés » compte les verbes, les mots et (depuis la v3) les phrases. Les mots sont sauvegardés dans `vocab` (même format de fiche que `verbs`).
+
+### Version 3 : grammaire et phrases (décembre 2026)
+
+**Que des exercices**, comme le reste : pas de leçon à lire. Chaque chapitre a un rappel de 3 lignes, mais l'élève n'en voit qu'une à la fois : la ligne utile à la phrase, ou une remarque propre à la phrase (`tip`).
+
+- **Un chapitre par niveau**, dans `data/grammar.json`, 30 phrases chacun. Fait : le présent (niveau 1), les questions (niveau 2), les quantités (niveau 3). Les phrases parlent des thèmes du niveau (la maison et la famille au niveau 1…).
+- **Dans la séance du jour** : 4 places sur 10 (voir Version 2), au plus 3 phrases nouvelles. Dans un niveau, les phrases arrivent règle par règle (d'abord la ligne 1 du rappel).
+- **Quatre types d'exercices** :
+    1. Phrase à trou : la phrase anglaise avec un blanc et sa traduction, 4 propositions
+    2. Saisie : la même phrase à trou, l'élève écrit ce qui manque. Le verbe à conjuguer est donné entre parenthèses (*My sister ____ (play) the piano*)
+    3. Étiquettes : la traduction française, l'élève remet les mots anglais dans l'ordre en les touchant. En révision, une étiquette piège en plus (une forme fausse, *play* pour *plays*), à laisser de côté
+    4. Écoute : Nala dit la phrase sans l'écrire, l'élève la reconstruit avec les étiquettes
+- **Une phrase nouvelle** est toujours posée en phrase à trou, avec sa ligne de rappel au-dessus des propositions.
+- **Correction** : la phrase entière et sa traduction, dites par Nala. Après une erreur, la ligne de rappel s'affiche dessous. Le trou se remplit avec la bonne réponse.
+- **Étiquettes** : sans ponctuation, première lettre en minuscule pour ne pas trahir le premier mot, sauf *I* et les noms propres de `KEEP_CAPS` (`js/modules/grammar.js`, à compléter quand une phrase contient un nouveau nom propre : vérifié dans `tests.html`). Une phrase de plus de 10 mots n'est pas proposée en étiquettes.
+- **Ordres acceptés** : la phrase, ses autres ordres justes donnés dans `orders`, et la phrase avec son complément de temps devant (*Every day my sister plays the piano*, liste `TIME_PHRASES`). Pas pour les questions.
+- **Tolérance de saisie** : ignorer majuscules, espaces en trop et point final. Les formes longues (*does not* pour *doesn't*) sont ajoutées par le générateur, sauf là où elles seraient fausses (*Why do not you…*). Les autres bonnes réponses sont dans `alt` (*What* pour *Which*).
+- **Écoute** : pas pour une phrase marquée `"listen": false` (*Shh!*, mal lu par la voix).
+- **Progrès** : phrases maîtrisées sur le total. Sauvegarde dans `gram` (même format de fiche que `verbs`).
+
+Format dans `data/grammar.json` :
+
+```json
+{ "chapters": [ { "id": "present", "title": "Le présent", "rule": ["ligne 1", "ligne 2", "ligne 3"], "items": [
+  { "id": "pres-01", "en": "My sister plays the piano every day.", "fr": "Ma sœur joue du piano tous les jours.",
+    "gap": "plays", "wrong": ["play", "playing", "are playing"], "rule": 0, "hint": "play" }
+] } ] }
+```
+
+`id` : stable, il sert de clé de sauvegarde, ne jamais le changer ni le réutiliser. `id` du chapitre : celui du champ `grammar` de `levels.json`. `gap` : le morceau à trouver, présent une seule fois dans la phrase. `wrong` : 3 pièges, des erreurs réalistes et jamais une autre bonne réponse dans le contexte (la traduction est affichée). `rule` : numéro de la ligne du rappel (0 à 2). Facultatifs : `hint` (verbe entre parenthèses pour la saisie), `alt`, `tip`, `orders`, `listen`.
+
+**Générateur :** les phrases sont écrites dans un script Python (dans le bloc-notes de session de Claude Code, pas dans le dépôt) qui vérifie tout avant d'écrire le JSON : trou présent une seule fois, 3 pièges différents, aucun piège égal à une bonne réponse, 12 mots au plus, rappel de 3 lignes de 100 signes au plus, majuscules au milieu d'une phrase limitées aux noms propres connus, autres ordres avec les mêmes mots, orthographe anglaise et française (correcteur `pyspellchecker`). `tests.html` refait ces vérifications sur le fichier en ligne.
 
 ### Niveaux (décembre 2026)
 
@@ -177,15 +209,15 @@ L'essentiel des progrès se fait en dehors de l'appli, en écoutant et en lisant
 | 10 · B1 | Le passif | La nature, les fêtes et traditions* |
 
 - **Séance du jour** : les nouveautés viennent du niveau en cours (`rankFor` dans `js/levels.js`) : d'abord l'essentiel du niveau, puis l'essentiel des niveaux d'avant pas encore vu (niveau sauté, contenu ajouté depuis), puis les mots « pour aller plus loin ». Jamais de nouveauté d'un niveau pas encore atteint. Les révisions portent sur tout ce qui a été vu.
-- **L'essentiel d'un niveau** : ses verbes et les mots de niveau 1 de ses thèmes (plus tard : sa grammaire et ses phrases).
-- **Défi du niveau** : 15 questions sur l'essentiel du niveau (5 verbes, 10 mots), 12 bonnes réponses pour passer au niveau suivant, +100 points. Nala le propose en bouton principal quand tout l'essentiel du niveau a été vu et que 80 % est su (bonne réponse à la dernière question). Il reste possible avant, par le lien « Déjà facile ? Tente le défi du niveau » : un bon élève saute les niveaux qu'il connaît déjà, sans test de départ. Raté : aucune pénalité, on retente quand on veut.
+- **L'essentiel d'un niveau** : ses verbes, les 30 phrases de son chapitre de grammaire et les mots de niveau 1 de ses thèmes.
+- **Défi du niveau** : 15 questions sur l'essentiel du niveau (4 verbes, 5 phrases, 6 mots ; 5 verbes et 10 mots tant que le niveau n'a pas sa grammaire), 12 bonnes réponses pour passer au niveau suivant, +100 points. Nala le propose en bouton principal quand tout l'essentiel du niveau a été vu et que 80 % est su (bonne réponse à la dernière question). Il reste possible avant, par le lien « Déjà facile ? Tente le défi du niveau » : un bon élève saute les niveaux qu'il connaît déjà, sans test de départ. Raté : aucune pénalité, on retente quand on veut.
 - **Accueil** : la carte du niveau (numéro, A1 / A2 / B1, nom, barre de ce qui est su, série, points, maîtrisés), puis le bouton principal, toujours visible sans faire défiler, même sur un petit iPhone.
 - **Progrès** : le parcours des 10 niveaux (réussi, en cours avec son pourcentage, à venir).
 - **Sauvegarde** : `level` (1 à 10) et `finished` (vrai après le défi du niveau 10).
 
 **Étapes suivantes, dans l'ordre :**
 
-1. **Grammaire et phrases** (`data/grammar.json`) : pour chaque niveau, un rappel de 3 lignes et 30 exercices (trou à compléter, choix entre 4 réponses, phrase à remettre dans l'ordre en touchant les mots), plus des phrases à traduire et à écouter puis écrire.
+1. **Grammaire et phrases** : fait pour les niveaux 1 à 3 (voir Version 3). Reste à écrire les chapitres des niveaux 4 à 10, 30 phrases chacun, avec le générateur et ses vérifications.
 2. **Parler** : répéter une phrase de Nala, répondre à une question. Au micro si le téléphone le permet (`SpeechRecognition` : bien sur Android avec Chrome, moins sûr sur iPhone, surtout dans l'appli installée ; internet nécessaire ; la voix passe par Google ou Apple, donc micro coupé par défaut et une phrase d'explication avant la première utilisation). Sinon, l'élève dit la phrase à voix haute, écoute Nala et se note lui-même.
 3. **Les 7 nouveaux thèmes** marqués d'une étoile, déjà placés dans `levels.json` (identifiants : quotidien, courses, meteo, pays, animaux, loisirs, fetes).
 
@@ -194,7 +226,7 @@ L'essentiel des progrès se fait en dehors de l'appli, en écoutant et en lisant
 | Version | Module | Contenu |
 |---|---|---|
 | v2 | Vocabulaire | Fait (décembre 2026) : 13 thèmes en exercices, mélangés aux verbes dans la séance du jour, en répétition espacée |
-| v3 | Grammaire et phrases | Un chapitre par niveau (voir Niveaux et section Contenu), phrases à construire, traduire, écouter |
+| v3 | Grammaire et phrases | En cours (décembre 2026) : moteur fait, chapitres des niveaux 1 à 3 en ligne (voir Version 3), niveaux 4 à 10 à écrire |
 | v4 | Oral | Dans les niveaux : l'avatar dit une phrase ou pose une question, l'élève répond au micro si le navigateur le permet, sinon il lit sa réponse à voix haute et s'auto-évalue |
 | v5 | Récompenses | Tenues et accessoires de l'avatar débloqués avec les points, badges |
 | v6 | Espace parent | Résumé de la semaine, protégé par un code simple, sans envoi de données |
@@ -272,7 +304,7 @@ Format attendu dans `data/verbs.json` :
 9. Formation des questions et mots interrogatifs
 10. Quantifieurs : *some*, *any*, *much*, *many*, *a lot of*, *a few*, *a little*
 
-Chaque chapitre contient un rappel de la règle en 3 lignes maximum, en français, puis 30 exercices courts (trou à compléter, choix multiple, remise en ordre de mots), pour que le jeu ne tourne pas en rond.
+Chaque chapitre contient un rappel de la règle en 3 lignes maximum, en français, puis 30 exercices courts (trou à compléter, choix multiple, remise en ordre de mots), pour que le jeu ne tourne pas en rond. Format et règles d'écriture : voir Version 3.
 
 **Vocabulaire (v2) :** 30 à 50 mots par thème, chacun avec traduction et phrase d'exemple courte en anglais. Format dans `data/vocab.json`, un thème par bloc :
 
@@ -401,6 +433,13 @@ La v1 est terminée quand tous ces points passent sur un vrai iPhone (Safari et 
 - Un mot nouveau est d'abord posé en « Que veut dire… ? », jamais en saisie
 - *The kitchen* est accepté pour *kitchen*, *short* est refusé pour « le short »
 - Un mot raté revient dans la séance suivante
+
+**v3 (grammaire et phrases) :**
+
+- Une phrase nouvelle est d'abord posée en phrase à trou, avec sa ligne de rappel
+- *does not* est accepté pour *doesn't*, *Why do not you* est refusé
+- Les étiquettes se placent et se retirent d'un appui, l'étiquette piège n'est jamais une bonne réponse
+- *Every day my sister plays the piano* est accepté comme *My sister plays the piano every day*
 
 **Niveaux :**
 

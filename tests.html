@@ -16,9 +16,10 @@
   <p id="result">Tests en cours…</p>
   <ul id="list"></ul>
   <script type="module">
-    import { record, pickSession, pickDaily, addDays, updateStreak, currentStreak, INTERVALS } from './js/srs.js';
+    import { record, pickSession, pickDaily, dailyPools, addDays, updateStreak, currentStreak, INTERVALS } from './js/srs.js';
     import { checkForm, qcmOptions, listenable, listenQuestion, buildQuestions } from './js/modules/verbs.js';
     import { flattenVocab, checkWord, wordOptions, wordKind, wordListenable, wordQuestion } from './js/modules/vocab.js';
+    import { flattenGrammar, gapParts, checkGap, gapOptions, tiles, checkOrder, tileSet, frontedTime, gramQuestion, gramAnswer, orderable, KEEP_CAPS } from './js/modules/grammar.js';
     import { buildDaily } from './js/modules/session.js';
     import { assignLevels, rankFor, levelContent, levelStatus, pickBoss, bossPass, levelUp } from './js/levels.js';
     import { exportCode, importCode } from './js/storage.js';
@@ -207,60 +208,139 @@
     check('Mot déjà vu : saisie, QCM dans les 2 sens, jamais d\'écoute sans voix',
       revQ.every((q) => q.type !== 'listen') && ['type', 'english', 'meaning'].every((t) => revQ.some((q) => q.type === t)));
 
-    // Séance du jour : verbes et mots mélangés
-    const p1 = pickDaily(verbs, W, { verbs: {}, vocab: {} }, d);
-    const v1 = p1.filter((x) => x.mod === 'verb'), w1 = p1.filter((x) => x.mod === 'word');
-    check('Première séance : 6 verbes et 4 mots nouveaux, de niveau 1', p1.length === 10 && v1.length === 6 && w1.length === 4 && p1.every((x) => x.kind === 'new' && x.item.level === 1));
-    check('Les mots arrivent thème par thème : d\'abord la maison', w1.every((x) => x.item.theme === 0));
-    const st3 = { verbs: {}, vocab: {} };
-    p1.forEach((x, i) => { const store = x.mod === 'verb' ? st3.verbs : st3.vocab; store[x.mod === 'verb' ? x.item.base : x.item.en] = record(undefined, i > 1, d); });
-    const missedItems = p1.slice(0, 2).map((x) => x.item);
-    const p2 = pickDaily(verbs, W, st3, addDays(d, 1));
-    check('Séance suivante : les ratés reviennent (verbe ou mot)', missedItems.every((it) => p2.some((x) => x.item === it)));
-    check('Séance suivante : 10 questions différentes, au plus 3 verbes et 3 mots nouveaux',
-      p2.length === 10 && new Set(p2.map((x) => x.item)).size === 10
-      && p2.filter((x) => x.mod === 'verb' && x.kind === 'new').length <= 3 && p2.filter((x) => x.mod === 'word' && x.kind === 'new').length <= 3);
-    const p4 = pickDaily(verbs, [], { verbs: {}, vocab: {} }, d);
-    check('Sans vocabulaire chargé : 10 verbes, comme avant', p4.length === 10 && p4.every((x) => x.mod === 'verb'));
+    // Grammaire : le contenu
+    const grammar = await fetch('data/grammar.json').then((r) => r.json());
+    const levels = (await fetch('data/levels.json').then((r) => r.json())).levels;
+    const G = flattenGrammar(grammar);
+    const Gi = (id) => G.find((g) => g.id === id);
+    const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    check('Grammaire : un chapitre par niveau, dans l\'ordre des niveaux (identifiants de levels.json)',
+      grammar.chapters.length >= 1 && grammar.chapters.every((c, i) => c.id === levels[i].grammar && c.title));
+    check('Grammaire : 30 phrases par chapitre, un rappel de 3 lignes au plus (100 signes par ligne)',
+      grammar.chapters.every((c) => c.items.length === 30 && c.rule.length >= 1 && c.rule.length <= 3 && c.rule.every((r) => r.length <= 100)));
+    check('Grammaire : identifiants uniques', new Set(G.map((g) => g.id)).size === G.length);
+    let gapOk = true, trapOk = true, lenOk = true, capsOk = true, ordersOk = true;
+    for (const g of G) {
+      const n = (g.en.match(new RegExp(`(^|[^\\w'])${reEsc(g.gap)}(?![\\w'])`, 'g')) || []).length;
+      if (n !== 1 || gapParts(g).join(g.gap) !== g.en) { gapOk = false; console.log('trou', g.id); }
+      const good = [g.gap, ...(g.alt || [])].map((x) => x.toLowerCase());
+      if (g.wrong.length !== 3 || new Set(g.wrong.map((x) => x.toLowerCase())).size !== 3 || g.wrong.some((x) => good.includes(x.toLowerCase()))) { trapOk = false; console.log('pièges', g.id); }
+      if (g.en.split(/\s+/).length > 12 || !g.fr || !g.tip) { lenOk = false; console.log('longueur', g.id); }
+      const raw = g.en.split(/\s+/);
+      raw.forEach((t, k) => {
+        const c = t.replace(/[.,!?;:"]/g, '');
+        if (k > 0 && !/[.!?]$/.test(raw[k - 1]) && /^[A-Z]/.test(c) && !KEEP_CAPS.includes(c) && !/^I('|$)/.test(c)) { capsOk = false; console.log('majuscule', g.id, c); }
+      });
+      if ((g.orders || []).some((o) => tiles(o).map((x) => x.toLowerCase()).sort().join() !== tiles(g.en).map((x) => x.toLowerCase()).sort().join())) { ordersOk = false; console.log('ordre', g.id); }
+    }
+    check('Grammaire : le trou est une seule fois dans la phrase', gapOk);
+    check('Grammaire : 3 pièges différents, jamais une bonne réponse', trapOk);
+    check('Grammaire : 12 mots au plus, une traduction et un rappel pour chaque phrase', lenOk);
+    check('Grammaire : majuscule au milieu d\'une phrase = nom propre connu (KEEP_CAPS)', capsOk);
+    check('Grammaire : les autres ordres acceptés utilisent les mêmes mots', ordersOk);
+    check('Grammaire : 4 propositions, une seule bonne, pour chaque phrase',
+      G.every((g) => { const o = gapOptions(g); return o.length === 4 && new Set(o).size === 4 && o.filter((x) => x === g.gap).length === 1; }));
+    check('Grammaire : au moins 80 % des phrases se remettent dans l\'ordre (10 étiquettes au plus)', G.filter(orderable).length >= 0.8 * G.length);
+
+    // Grammaire : les exercices
+    const p03 = Gi('pres-03');
+    check('Trou : « doesn\'t », « does not » et « Does not. » acceptés, « don\'t » refusé',
+      checkGap("doesn't", p03) && checkGap('does not', p03) && checkGap('Does not.', p03) && checkGap('doesn’t', p03) && !checkGap("don't", p03) && !checkGap('', p03));
+    check('Trou : « Why do not you… » refusé (forme longue seulement là où elle est juste)', !checkGap('do not', Gi('ques-23')) && checkGap("don't", Gi('ques-23')));
+    check('Trou : Which et What acceptés pour « Quelle matière… »', checkGap('which', Gi('ques-05')) && checkGap('What', Gi('ques-05')));
+    const p01 = Gi('pres-01');
+    check('Étiquettes : sans ponctuation, minuscule au début, I, Tom et TV gardent leur majuscule',
+      tiles(Gi('pres-02').en).join(' ') === 'look the baby is sleeping in the bedroom' && tiles(Gi('pres-05').en)[1] === 'Tom'
+      && tiles(Gi('pres-08').en)[0] === 'I' && tiles(Gi('pres-08').en).includes('TV') && tiles(Gi('pres-14').en).includes("I'm"));
+    check('Ordre : la phrase juste acceptée, le complément de temps devant aussi',
+      checkOrder(tiles(p01.en), p01) && frontedTime(p01.en) === 'every day My sister plays the piano.' && checkOrder('every day my sister plays the piano'.split(' '), p01));
+    check('Ordre : mots mélangés ou étiquette piège refusés',
+      !checkOrder('my sister plays every day the piano'.split(' '), p01) && !checkOrder('my sister play the piano every day'.split(' '), p01) && !checkOrder([], p01));
+    check('Ordre : l\'autre ordre juste accepté (They\'re playing cards, they aren\'t watching TV)',
+      checkOrder("they're playing cards they aren't watching TV".split(' '), Gi('pres-28')) && !checkOrder(['TV'], Gi('pres-28')));
+    check('Ordre : pas de complément de temps déplacé dans une question', frontedTime(Gi('ques-22').en) === null);
+    const ts = tileSet(p01, { trap: true }), ts0 = tileSet(p01);
+    check('Étiquettes : toutes les bonnes, plus une forme fausse en piège en révision',
+      ts0.slice().sort().join() === tiles(p01.en).slice().sort().join() && ts.length === ts0.length + 1 && ts.filter((t) => !tiles(p01.en).includes(t)).every((t) => p01.wrong.includes(t)));
+    const gNew = G.map((item) => gramQuestion({ item, kind: 'new', mod: 'gram' }));
+    check('Phrase nouvelle : toujours « Complète la phrase » avec 4 propositions', gNew.every((q) => q.type === 'gap' && q.options.length === 4));
+    const gRev = G.map((item) => gramQuestion({ item, kind: 'review', mod: 'gram' }, { canListen: false }));
+    check('Phrase déjà vue : saisie, étiquettes et propositions, jamais d\'écoute sans voix',
+      gRev.every((q) => q.type !== 'listen') && ['type', 'order', 'gap'].every((t) => gRev.some((q) => q.type === t)));
+    let listenGOk = true;
+    for (let i = 0; i < 20; i++) for (const item of G.filter((g) => g.listen === false || !orderable(g))) if (gramQuestion({ item, kind: 'review' }).type === 'listen') listenGOk = false;
+    check('Écoute : jamais pour une phrase marquée listen: false (Shh!) ni trop longue', listenGOk);
+    check('Correction : le rappel de la règle après une erreur, pas après une bonne réponse ni deux fois pour une phrase nouvelle',
+      gramAnswer(p01, { ok: false }).note === p01.tip && !gramAnswer(p01, { ok: false, kind: 'new' }).note && !gramAnswer(p01, { ok: true }).note && gramAnswer(p01).speech === p01.en);
+
+    // Séance du jour : verbes, phrases et mots mélangés
+    const empty = () => ({ verbs: {}, vocab: {}, gram: {} });
+    const STORE = { verb: 'verbs', word: 'vocab', gram: 'gram' };
+    const keyOf = (x) => (x.mod === 'verb' ? x.item.base : x.mod === 'word' ? x.item.en : x.item.id);
+    const count = (list, mod, kind) => list.filter((x) => x.mod === mod && (!kind || x.kind === kind)).length;
+    const p1 = pickDaily(dailyPools(verbs, W, G), empty(), d);
+    check('Première séance : 3 verbes, 4 phrases et 3 mots nouveaux', p1.length === 10 && count(p1, 'verb') === 3 && count(p1, 'gram') === 4 && count(p1, 'word') === 3 && p1.every((x) => x.kind === 'new'));
+    check('Première séance : verbes et mots de niveau 1, d\'abord la maison', p1.every((x) => x.mod === 'gram' || x.item.level === 1) && p1.filter((x) => x.mod === 'word').every((x) => x.item.theme === 0));
+    const st3 = empty();
+    p1.forEach((x, i) => { st3[STORE[x.mod]][keyOf(x)] = record(undefined, i > 2, d); });
+    const missedItems = p1.slice(0, 3).map((x) => x.item);
+    const p2 = pickDaily(dailyPools(verbs, W, G), st3, addDays(d, 1));
+    check('Séance suivante : les ratés reviennent (verbe, phrase ou mot)', missedItems.every((it) => p2.some((x) => x.item === it)));
+    check('Séance suivante : 10 questions différentes, au plus 3 nouveautés de chaque sorte',
+      p2.length === 10 && new Set(p2.map((x) => x.item)).size === 10 && ['verb', 'gram', 'word'].every((m) => count(p2, m, 'new') <= 3));
+    const p4 = pickDaily(dailyPools(verbs, [], []), empty(), d);
+    check('Sans vocabulaire ni grammaire chargés : 10 verbes, comme avant', p4.length === 10 && p4.every((x) => x.mod === 'verb'));
+    const p5 = pickDaily(dailyPools(verbs, W, []), empty(), d);
+    check('Sans grammaire chargée : verbes et mots, 10 questions', p5.length === 10 && count(p5, 'verb') === 3 && count(p5, 'word') === 7);
+    // Élève qui a déjà joué avant l'arrivée de la grammaire : 4 phrases nouvelles pour démarrer.
+    const before = empty();
+    p5.forEach((x) => { before[STORE[x.mod]][keyOf(x)] = { box: 2, due: addDays(d, 30), seen: 1, wrong: 0 }; });
+    const p6 = pickDaily(dailyPools(verbs, W, G), before, d);
+    check('Grammaire ajoutée en cours de route : 4 phrases nouvelles dès la séance suivante', count(p6, 'gram', 'new') === 4 && p6.length === 10);
     const qs = buildDaily(p2, verbs, W);
     check('Chaque fiche de la séance devient une question', qs.length === 10 && qs.every((q) => q.type && q.item));
 
     // Niveaux : chaque verbe et chaque thème dans un seul niveau, de 1 à 10
-    const levels = (await fetch('data/levels.json').then((r) => r.json())).levels;
     const lvVerbs = levels.flatMap((l) => l.verbs), lvThemes = levels.flatMap((l) => l.themes);
     check('Niveaux : 10 niveaux, de A1 à B1, chacun avec un nom et un chapitre de grammaire',
       levels.length === 10 && levels.every((l, i) => l.n === i + 1 && l.name && l.grammar && ['A1', 'A2', 'A2+', 'B1'].includes(l.cefr)));
     check('Niveaux : les 91 verbes, chacun dans un seul niveau', lvVerbs.length === 91 && new Set(lvVerbs).size === 91 && verbs.every((v) => lvVerbs.includes(v.base)));
     check('Niveaux : les verbes essentiels d\'abord (niveaux 1 à 5)', verbs.every((v) => (v.level === 1) === (levels.findIndex((l) => l.verbs.includes(v.base)) < 5)));
     check('Niveaux : chaque thème de vocabulaire dans un seul niveau', vocab.themes.every((t) => lvThemes.filter((x) => x === t.id).length === 1) && new Set(lvThemes).size === lvThemes.length);
-    const VL = verbs.map((v) => ({ ...v })), WL = flattenVocab(vocab);
-    assignLevels(levels, VL, WL);
+    const VL = verbs.map((v) => ({ ...v })), WL = flattenVocab(vocab), GG = flattenGrammar(grammar);
+    assignLevels(levels, VL, WL, GG);
     const GL = (en) => WL.find((w) => w.en === en).gl;
     check('Niveaux : kitchen au niveau 1 (maison), pencil case au niveau 2 (école)', GL('kitchen') === 1 && GL('pencil case') === 2);
-    const q1 = pickDaily(VL, WL, { verbs: {}, vocab: {} }, d, { rank: rankFor(1) });
-    check('Niveau 1, première séance : 6 verbes et 4 mots, tous du niveau 1', q1.length === 10 && q1.filter((x) => x.mod === 'verb').length === 6 && q1.every((x) => x.item.gl === 1 && x.kind === 'new'));
+    check('Niveaux : le présent au niveau 1, les questions au 2, les quantités au 3',
+      GG.filter((g) => g.chapter === 'present').every((g) => g.gl === 1) && GG.filter((g) => g.chapter === 'questions').every((g) => g.gl === 2) && GG.filter((g) => g.chapter === 'quantifiers').every((g) => g.gl === 3));
+    const q1 = pickDaily(dailyPools(VL, WL, GG), empty(), d, { rank: rankFor(1) });
+    check('Niveau 1, première séance : 3 verbes, 4 phrases, 3 mots, tous du niveau 1', q1.length === 10 && count(q1, 'verb') === 3 && count(q1, 'gram') === 4 && q1.every((x) => x.item.gl === 1 && x.kind === 'new'));
+    check('Niveau 1 : les phrases arrivent règle par règle (d\'abord le présent simple)', q1.filter((x) => x.mod === 'gram').every((x) => x.item.rule === 0));
     let lockedOk = true;
-    for (let i = 0; i < 20; i++) if (pickDaily(VL, WL, { verbs: {}, vocab: {} }, d, { rank: rankFor(2) }).some((x) => x.item.gl > 2)) lockedOk = false;
+    for (let i = 0; i < 20; i++) if (pickDaily(dailyPools(VL, WL, GG), empty(), d, { rank: rankFor(2) }).some((x) => x.item.gl > 2)) lockedOk = false;
     check('Niveau 2 : jamais de nouveauté d\'un niveau pas encore atteint', lockedOk);
-    const st1 = { verbs: {}, vocab: {}, level: 1 };
-    const s0 = levelStatus(st1, 1, VL, WL);
-    check('Niveau 1 : l\'essentiel = 11 verbes et les mots de niveau 1 de la maison et de la famille',
-      s0.total === 11 + WL.filter((w) => w.gl === 1 && w.level === 1).length && !s0.ready);
-    const content1 = levelContent(1, VL, WL);
-    content1.forEach((x, i) => { const store = x.mod === 'verb' ? st1.verbs : st1.vocab; store[x.mod === 'verb' ? x.item.base : x.item.en] = { box: i % 10 === 0 ? 1 : 2, due: d, seen: 1, wrong: 0 }; });
-    check('Niveau 1 tout vu et su à 80 % : défi du niveau proposé', levelStatus(st1, 1, VL, WL).ready);
+    const st1 = { ...empty(), level: 1 };
+    const s0 = levelStatus(st1, 1, VL, WL, GG);
+    check('Niveau 1 : l\'essentiel = 11 verbes, 30 phrases et les mots de niveau 1 de la maison et de la famille',
+      s0.total === 11 + 30 + WL.filter((w) => w.gl === 1 && w.level === 1).length && !s0.ready);
+    const content1 = levelContent(1, VL, WL, GG);
+    content1.forEach((x, i) => { st1[STORE[x.mod]][keyOf(x)] = { box: i % 10 === 0 ? 1 : 2, due: d, seen: 1, wrong: 0 }; });
+    check('Niveau 1 tout vu et su à 80 % : défi du niveau proposé', levelStatus(st1, 1, VL, WL, GG).ready);
     // Niveau 1 réussi, rien à réviser aujourd'hui : les nouveautés viennent du niveau 2.
     const later = (m) => Object.fromEntries(Object.keys(m).map((k) => [k, { box: 2, due: addDays(d, 30), seen: 1, wrong: 0 }]));
-    const q2 = pickDaily(VL, WL, { verbs: later(st1.verbs), vocab: later(st1.vocab), level: 2 }, d, { rank: rankFor(2) });
+    const q2 = pickDaily(dailyPools(VL, WL, GG), { verbs: later(st1.verbs), vocab: later(st1.vocab), gram: later(st1.gram), level: 2 }, d, { rank: rankFor(2) });
     const new2 = q2.filter((x) => x.kind === 'new');
-    check('Niveau 2 : 3 verbes et 3 mots nouveaux, tous du niveau 2', new2.length === 6 && new2.every((x) => x.item.gl === 2) && new2.filter((x) => x.mod === 'word').length === 3);
-    const boss = pickBoss(1, VL, WL);
-    check('Défi du niveau : 15 questions différentes, 5 verbes et 10 mots, tous du niveau', boss.length === 15 && new Set(boss.map((x) => x.item)).size === 15
-      && boss.filter((x) => x.mod === 'verb').length === 5 && boss.every((x) => x.item.gl === 1 && x.kind === 'review'));
+    check('Niveau 2 : 3 verbes, 3 phrases et 3 mots nouveaux, tous du niveau 2',
+      new2.length === 9 && new2.every((x) => x.item.gl === 2) && ['verb', 'gram', 'word'].every((m) => count(new2, m) === 3));
+    const boss = pickBoss(1, VL, WL, GG);
+    check('Défi du niveau : 15 questions différentes, 4 verbes, 5 phrases et 6 mots, tous du niveau', boss.length === 15 && new Set(boss.map((x) => x.item)).size === 15
+      && count(boss, 'verb') === 4 && count(boss, 'gram') === 5 && count(boss, 'word') === 6 && boss.every((x) => x.item.gl === 1 && x.kind === 'review'));
+    const boss4 = pickBoss(4, VL, WL, GG);
+    check('Défi d\'un niveau sans sa grammaire : 5 verbes et 10 mots', boss4.length === 15 && count(boss4, 'verb') === 5 && count(boss4, 'word') === 10);
     check('Défi du niveau : 12 bonnes réponses sur 15 pour passer', bossPass(15) === 12);
     const up = { level: 9 }; levelUp(up, 10); const up2 = { level: 10 }; levelUp(up2, 10);
     check('Défi réussi : niveau suivant, et parcours terminé après le niveau 10', up.level === 10 && !up.finished && up2.level === 10 && up2.finished);
-    check('Ancien code de sauvegarde : niveau 1', importCode(exportCode({ version: 1, points: 3 })).level === 1);
+    check('Ancien code de sauvegarde : niveau 1, grammaire vide', importCode(exportCode({ version: 1, points: 3 })).level === 1 && !Object.keys(importCode(exportCode({ version: 1 })).gram).length);
 
     check('Bulle : « to have » ? ne se coupe pas avant la ponctuation', frenchSpaces('Participe passé de « to have » ?') === 'Participe passé de «\u00a0to have\u00a0»\u00a0?' && frenchSpaces('Well done! Great job.') === 'Well done! Great job.');
 

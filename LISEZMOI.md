@@ -1,6 +1,6 @@
 # NalaFluent
 
-Jeu d'anglais pour la 4e et la 3e, avec Nala : 10 niveaux de A1 à B1, avec verbes irréguliers et vocabulaire (13 thèmes), en exercices. Site statique (HTML, CSS, JavaScript), sans compte, hors connexion, installable sur l'écran d'accueil.
+Jeu d'anglais pour la 4e et la 3e, avec Nala : 10 niveaux de A1 à B1, avec verbes irréguliers, vocabulaire (13 thèmes) et phrases de grammaire (niveaux 1 à 3 pour l'instant), en exercices. Site statique (HTML, CSS, JavaScript), sans compte, hors connexion, installable sur l'écran d'accueil.
 
 - **Cahier des charges** : `CLAUDE.md` (Claude Code le lit à chaque session).
 - **Adresse** : https://fabienjuste6159.github.io/nalafluent/

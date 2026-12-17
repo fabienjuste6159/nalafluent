@@ -84,42 +84,62 @@ export function pickSession(list, progress, today, { n = 10, maxNew = 3, key = (
   return shuffle(picked, rand);
 }
 
-// Séance du jour : verbes et mots mélangés, 10 questions.
-// Les verbes prennent au plus 6 places, les mots le reste (au moins 4).
-// Au plus 3 verbes nouveaux et 3 mots nouveaux. La première fois, que des nouveaux de niveau 1.
-// Place restante : les verbes à réviser en attente, puis des compléments, puis des nouveaux mots.
+// Séance du jour : verbes, phrases de grammaire et mots mélangés, 10 questions.
+// Chaque sorte de fiche a ses places : 3 verbes, 4 phrases, les mots prennent le reste (au moins 3).
+// Dans ses places, une sorte passe d'abord ses révisions, puis au plus 3 nouvelles.
+// La première fois qu'une sorte arrive (début du jeu, grammaire ajoutée), ses places sont toutes pour des nouvelles.
+// Place restante : les révisions en attente, puis des compléments déjà vus (les plus fragiles d'abord,
+// une sorte après l'autre), puis des nouvelles (mots, phrases, verbes).
 // rank(mod, item) : ordre des nouveautés, par niveau du jeu (rankFor dans levels.js).
-// Chaque fiche : { mod: 'verb' | 'word', item, kind: 'review' | 'new' | 'extra' }.
+// Chaque fiche : { mod: 'verb' | 'gram' | 'word', item, kind: 'review' | 'new' | 'extra' }.
 export const verbKey = (v) => v.base;
 export const wordKey = (w) => w.en;
-export function pickDaily(verbs, words, state, today, { n = 10, verbSlots = 6, maxNewVerbs = 3, maxNewWords = 3, rank = (mod, x) => defaultRank(x), rand = Math.random } = {}) {
-  const pv = state.verbs || {}, pw = state.vocab || {};
-  const dueV = dueItems(verbs, pv, verbKey, today), dueW = dueItems(words, pw, wordKey, today);
-  const freshV = freshItems(verbs, pv, verbKey, rand, (x) => rank('verb', x));
-  const freshW = freshItems(words, pw, wordKey, rand, (x) => rank('word', x));
-  const firstV = !verbs.some((v) => pv[verbKey(v)]), firstW = !words.some((w) => pw[wordKey(w)]);
+export const gramKey = (g) => g.id;
+export const KEYS = { verb: verbKey, word: wordKey, gram: gramKey };
+// Où est rangée la progression de chaque sorte de fiche dans la sauvegarde.
+export const STORES = { verb: 'verbs', word: 'vocab', gram: 'gram' };
+const FILL = ['word', 'gram', 'verb'];
+
+export function dailyPools(verbs, words, grams = []) {
+  return [
+    { mod: 'verb', list: verbs, slots: 3, maxNew: 3 },
+    { mod: 'gram', list: grams, slots: 4, maxNew: 3 },
+    { mod: 'word', list: words, slots: 3, maxNew: 3 },
+  ];
+}
+
+// pools : [{ mod, list, slots, maxNew }], dans l'ordre. La dernière sorte qui a des fiches prend toute la place restante.
+export function pickDaily(pools, state, today, { n = 10, rank = (mod, x) => defaultRank(x), rand = Math.random } = {}) {
+  const ps = pools.filter((p) => p.list.length).map((p) => {
+    const prog = state[STORES[p.mod]] || {}, key = KEYS[p.mod];
+    return {
+      ...p, prog, key,
+      due: dueItems(p.list, prog, key, today),
+      fresh: freshItems(p.list, prog, key, rand, (x) => rank(p.mod, x)),
+      first: !p.list.some((x) => prog[key(x)]),
+      usedDue: 0, usedNew: 0,
+    };
+  });
   const picked = [];
   const add = (mod, kind, items) => { for (const item of items) picked.push({ mod, kind, item }); };
-  const taken = (item) => picked.some((p) => p.item === item);
-
-  const vRev = dueV.slice(0, verbSlots);
-  const vNew = freshV.slice(0, Math.min(verbSlots - vRev.length, firstV ? verbSlots : maxNewVerbs));
-  add('verb', 'review', vRev); add('verb', 'new', vNew);
-  const wSlots = n - picked.length;
-  const wRev = dueW.slice(0, wSlots);
-  const wNew = freshW.slice(0, Math.min(wSlots - wRev.length, firstW ? wSlots : maxNewWords));
-  add('word', 'review', wRev); add('word', 'new', wNew);
-
   const room = () => Math.max(0, n - picked.length);
-  add('verb', 'review', dueV.slice(vRev.length, vRev.length + room()));
-  // Compléments : les plus fragiles d'abord, un mot et un verbe à tour de rôle.
-  const extras = [
-    ...extraItems(verbs, pv, verbKey, today).map((item, i) => ({ mod: 'verb', item, i, box: pv[verbKey(item)].box })),
-    ...extraItems(words, pw, wordKey, today).map((item, i) => ({ mod: 'word', item, i, box: pw[wordKey(item)].box })),
-  ].sort((a, b) => a.box - b.box || a.i - b.i || (a.mod === 'word' ? -1 : 1));
+
+  ps.forEach((p, i) => {
+    const slots = i === ps.length - 1 ? room() : Math.min(p.slots, room());
+    const rev = p.due.slice(0, slots);
+    const fresh = p.fresh.slice(0, Math.min(slots - rev.length, p.first ? slots : p.maxNew));
+    p.usedDue = rev.length; p.usedNew = fresh.length;
+    add(p.mod, 'review', rev); add(p.mod, 'new', fresh);
+  });
+  for (const p of ps) { const more = p.due.slice(p.usedDue, p.usedDue + room()); p.usedDue += more.length; add(p.mod, 'review', more); }
+  // Compléments : les plus fragiles d'abord, une sorte après l'autre.
+  const extras = ps.flatMap((p) => extraItems(p.list, p.prog, p.key, today).map((item, i) => ({ mod: p.mod, item, i, box: p.prog[p.key(item)].box })))
+    .sort((a, b) => a.box - b.box || a.i - b.i || FILL.indexOf(a.mod) - FILL.indexOf(b.mod));
   for (const x of extras.slice(0, room())) picked.push({ mod: x.mod, kind: 'extra', item: x.item });
-  add('word', 'new', freshW.filter((w) => !taken(w)).slice(0, room()));
-  add('verb', 'new', freshV.filter((v) => !taken(v)).slice(0, room()));
+  for (const mod of FILL) {
+    const p = ps.find((q) => q.mod === mod);
+    if (p) add(mod, 'new', p.fresh.slice(p.usedNew, p.usedNew + room()));
+  }
   return shuffle(picked, rand);
 }
 

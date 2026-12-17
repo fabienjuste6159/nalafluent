@@ -1,0 +1,1245 @@
+{
+ "chapters": [
+  {
+   "id": "present",
+   "title": "Le présent",
+   "rule": [
+    "Présent simple : habitudes, goûts, vérités. Avec he, she, it : verbe + -s (she plays).",
+    "be + -ing : ce qui se passe en ce moment (now, at the moment, Look!, Listen!).",
+    "Négation et question : don't / doesn't, do / does + verbe sans -s. Avec be : isn't, aren't, Is… ?"
+   ],
+   "items": [
+    {
+     "id": "pres-01",
+     "en": "My sister plays the piano every day.",
+     "fr": "Ma sœur joue du piano tous les jours.",
+     "gap": "plays",
+     "wrong": [
+      "play",
+      "playing",
+      "are playing"
+     ],
+     "rule": 0,
+     "hint": "play"
+    },
+    {
+     "id": "pres-02",
+     "en": "Look! The baby is sleeping in the bedroom.",
+     "fr": "Regarde ! Le bébé dort dans la chambre.",
+     "gap": "is sleeping",
+     "wrong": [
+      "sleeps",
+      "sleep",
+      "are sleeping"
+     ],
+     "rule": 1,
+     "hint": "sleep"
+    },
+    {
+     "id": "pres-03",
+     "en": "My brother doesn't like vegetables.",
+     "fr": "Mon frère n'aime pas les légumes.",
+     "gap": "doesn't",
+     "wrong": [
+      "don't",
+      "isn't",
+      "not"
+     ],
+     "rule": 2,
+     "alt": [
+      "does not"
+     ]
+    },
+    {
+     "id": "pres-04",
+     "en": "Does your mum work at home?",
+     "fr": "Est-ce que ta mère travaille à la maison ?",
+     "gap": "Does",
+     "wrong": [
+      "Do",
+      "Is",
+      "Are"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "pres-05",
+     "en": "Where's Tom? He's having a shower.",
+     "fr": "Où est Tom ? Il prend une douche.",
+     "gap": "having",
+     "wrong": [
+      "has",
+      "have",
+      "haveing"
+     ],
+     "rule": 1,
+     "hint": "have"
+    },
+    {
+     "id": "pres-06",
+     "en": "We always have dinner together.",
+     "fr": "Nous dînons toujours ensemble.",
+     "gap": "have",
+     "wrong": [
+      "has",
+      "having",
+      "to have"
+     ],
+     "rule": 0,
+     "hint": "have"
+    },
+    {
+     "id": "pres-07",
+     "en": "My dad is cooking pasta at the moment.",
+     "fr": "Mon père prépare des pâtes en ce moment.",
+     "gap": "is cooking",
+     "wrong": [
+      "cooks",
+      "cook",
+      "are cooking"
+     ],
+     "rule": 1,
+     "hint": "cook"
+    },
+    {
+     "id": "pres-08",
+     "en": "I don't watch TV in the morning.",
+     "fr": "Je ne regarde pas la télé le matin.",
+     "gap": "don't",
+     "wrong": [
+      "doesn't",
+      "am not",
+      "not"
+     ],
+     "rule": 2,
+     "alt": [
+      "do not"
+     ]
+    },
+    {
+     "id": "pres-09",
+     "en": "Our cat sleeps on my bed every night.",
+     "fr": "Notre chat dort sur mon lit toutes les nuits.",
+     "gap": "sleeps",
+     "wrong": [
+      "sleep",
+      "sleeping",
+      "are sleeping"
+     ],
+     "rule": 0,
+     "hint": "sleep"
+    },
+    {
+     "id": "pres-10",
+     "en": "Are you listening to me?",
+     "fr": "Est-ce que tu m'écoutes ?",
+     "gap": "listening",
+     "wrong": [
+      "listen",
+      "listens",
+      "listenning"
+     ],
+     "rule": 1,
+     "hint": "listen"
+    },
+    {
+     "id": "pres-11",
+     "en": "My parents don't work on Sundays.",
+     "fr": "Mes parents ne travaillent pas le dimanche.",
+     "gap": "don't",
+     "wrong": [
+      "doesn't",
+      "aren't",
+      "not"
+     ],
+     "rule": 2,
+     "alt": [
+      "do not"
+     ]
+    },
+    {
+     "id": "pres-12",
+     "en": "She isn't doing her homework right now.",
+     "fr": "Elle ne fait pas ses devoirs en ce moment.",
+     "gap": "isn't doing",
+     "wrong": [
+      "doesn't do",
+      "don't do",
+      "isn't do"
+     ],
+     "rule": 2,
+     "hint": "do",
+     "alt": [
+      "is not doing"
+     ]
+    },
+    {
+     "id": "pres-13",
+     "en": "My grandparents live in a small house.",
+     "fr": "Mes grands-parents habitent dans une petite maison.",
+     "gap": "live",
+     "wrong": [
+      "lives",
+      "are live",
+      "living"
+     ],
+     "rule": 0,
+     "hint": "live"
+    },
+    {
+     "id": "pres-14",
+     "en": "What are you doing? I'm tidying my room.",
+     "fr": "Qu'est-ce que tu fais ? Je range ma chambre.",
+     "gap": "tidying",
+     "wrong": [
+      "tidy",
+      "tidies",
+      "tiding"
+     ],
+     "rule": 1,
+     "hint": "tidy"
+    },
+    {
+     "id": "pres-15",
+     "en": "He washes the dishes after dinner.",
+     "fr": "Il fait la vaisselle après le dîner.",
+     "gap": "washes",
+     "wrong": [
+      "washs",
+      "wash",
+      "washing"
+     ],
+     "rule": 0,
+     "hint": "wash",
+     "tip": "Après -o, -s, -sh, -ch, -x, on ajoute -es : she goes, he washes."
+    },
+    {
+     "id": "pres-16",
+     "en": "Does your brother have a phone?",
+     "fr": "Est-ce que ton frère a un téléphone ?",
+     "gap": "have",
+     "wrong": [
+      "has",
+      "having",
+      "had"
+     ],
+     "rule": 2,
+     "hint": "have",
+     "tip": "Après does, le verbe ne prend pas de -s : Does he have… ?"
+    },
+    {
+     "id": "pres-17",
+     "en": "My mum is working in the garden.",
+     "fr": "Ma mère est en train de travailler dans le jardin.",
+     "gap": "is working",
+     "wrong": [
+      "works",
+      "work",
+      "are working"
+     ],
+     "rule": 1,
+     "hint": "work"
+    },
+    {
+     "id": "pres-18",
+     "en": "Shh! The children are sleeping.",
+     "fr": "Chut ! Les enfants dorment.",
+     "gap": "are sleeping",
+     "wrong": [
+      "is sleeping",
+      "sleep",
+      "sleeps"
+     ],
+     "rule": 1,
+     "hint": "sleep",
+     "listen": false
+    },
+    {
+     "id": "pres-19",
+     "en": "I am thirteen years old.",
+     "fr": "J'ai treize ans.",
+     "gap": "am",
+     "wrong": [
+      "have",
+      "has",
+      "is"
+     ],
+     "rule": 0,
+     "tip": "Pour l'âge, on utilise be : I'm thirteen (years old), jamais I have."
+    },
+    {
+     "id": "pres-20",
+     "en": "Do you help your parents at home?",
+     "fr": "Est-ce que tu aides tes parents à la maison ?",
+     "gap": "Do",
+     "wrong": [
+      "Does",
+      "Are",
+      "Is"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "pres-21",
+     "en": "My cousins are staying with us this week.",
+     "fr": "Mes cousins restent chez nous cette semaine.",
+     "gap": "are staying",
+     "wrong": [
+      "stay",
+      "stays",
+      "is staying"
+     ],
+     "rule": 1,
+     "hint": "stay"
+    },
+    {
+     "id": "pres-22",
+     "en": "Lucy never goes to bed before ten.",
+     "fr": "Lucy ne se couche jamais avant dix heures.",
+     "gap": "goes",
+     "wrong": [
+      "go",
+      "gos",
+      "going"
+     ],
+     "rule": 0,
+     "hint": "go",
+     "tip": "Après -o, -s, -sh, -ch, -x, on ajoute -es : she goes, he washes."
+    },
+    {
+     "id": "pres-23",
+     "en": "Why is your sister crying?",
+     "fr": "Pourquoi ta sœur pleure-t-elle ?",
+     "gap": "crying",
+     "wrong": [
+      "cries",
+      "cry",
+      "to cry"
+     ],
+     "rule": 1,
+     "hint": "cry"
+    },
+    {
+     "id": "pres-24",
+     "en": "We don't have a garden.",
+     "fr": "Nous n'avons pas de jardin.",
+     "gap": "don't",
+     "wrong": [
+      "haven't",
+      "doesn't",
+      "aren't"
+     ],
+     "rule": 2,
+     "alt": [
+      "do not"
+     ]
+    },
+    {
+     "id": "pres-25",
+     "en": "Nala loves long walks in the park.",
+     "fr": "Nala adore les longues promenades au parc.",
+     "gap": "loves",
+     "wrong": [
+      "love",
+      "loving",
+      "to love"
+     ],
+     "rule": 0,
+     "hint": "love"
+    },
+    {
+     "id": "pres-26",
+     "en": "Is your brother playing video games again?",
+     "fr": "Est-ce que ton frère joue encore aux jeux vidéo ?",
+     "gap": "playing",
+     "wrong": [
+      "play",
+      "plays",
+      "to play"
+     ],
+     "rule": 1,
+     "hint": "play"
+    },
+    {
+     "id": "pres-27",
+     "en": "My sister has two cats.",
+     "fr": "Ma sœur a deux chats.",
+     "gap": "has",
+     "wrong": [
+      "have",
+      "haves",
+      "is having"
+     ],
+     "rule": 0,
+     "hint": "have",
+     "tip": "Avec he, she, it, have devient has."
+    },
+    {
+     "id": "pres-28",
+     "en": "They aren't watching TV, they're playing cards.",
+     "fr": "Ils ne regardent pas la télé, ils jouent aux cartes.",
+     "gap": "aren't",
+     "wrong": [
+      "don't",
+      "isn't",
+      "doesn't"
+     ],
+     "rule": 2,
+     "alt": [
+      "are not"
+     ],
+     "orders": [
+      "They're playing cards, they aren't watching TV."
+     ]
+    },
+    {
+     "id": "pres-29",
+     "en": "Dad gets up at six every morning.",
+     "fr": "Papa se lève à six heures tous les matins.",
+     "gap": "gets",
+     "wrong": [
+      "get",
+      "are getting",
+      "getting"
+     ],
+     "rule": 0,
+     "hint": "get"
+    },
+    {
+     "id": "pres-30",
+     "en": "Listen! Someone is knocking at the door.",
+     "fr": "Écoute ! Quelqu'un frappe à la porte.",
+     "gap": "is knocking",
+     "wrong": [
+      "knocks",
+      "knock",
+      "are knocking"
+     ],
+     "rule": 1,
+     "hint": "knock"
+    }
+   ]
+  },
+  {
+   "id": "questions",
+   "title": "Les questions",
+   "rule": [
+    "Verbe ordinaire : Do / Does + sujet + verbe sans -s (Does she like maths?).",
+    "Avec be ou can, on inverse le sujet et le verbe : Is he late? Can you swim?",
+    "Le mot interrogatif vient en premier : What, Where, When, Who, Why, How, Which, Whose."
+   ],
+   "items": [
+    {
+     "id": "ques-01",
+     "en": "Do you like maths?",
+     "fr": "Tu aimes les maths ?",
+     "gap": "Do",
+     "wrong": [
+      "Does",
+      "Are",
+      "Have"
+     ],
+     "rule": 0
+    },
+    {
+     "id": "ques-02",
+     "en": "What time does school start?",
+     "fr": "À quelle heure commence l'école ?",
+     "gap": "does",
+     "wrong": [
+      "do",
+      "is",
+      "are"
+     ],
+     "rule": 0
+    },
+    {
+     "id": "ques-03",
+     "en": "How old is your little sister?",
+     "fr": "Quel âge a ta petite sœur ?",
+     "gap": "is",
+     "wrong": [
+      "has",
+      "does",
+      "have"
+     ],
+     "rule": 1,
+     "tip": "Pour l'âge : How old is… ? avec be, jamais have."
+    },
+    {
+     "id": "ques-04",
+     "en": "Whose pencil case is this?",
+     "fr": "À qui est cette trousse ?",
+     "gap": "Whose",
+     "wrong": [
+      "Who's",
+      "Who",
+      "Where"
+     ],
+     "rule": 2,
+     "tip": "Whose = à qui (on demande le propriétaire). Who's = Who is.",
+     "orders": [
+      "Whose is this pencil case?"
+     ]
+    },
+    {
+     "id": "ques-05",
+     "en": "Which subject do you prefer?",
+     "fr": "Quelle matière préfères-tu ?",
+     "gap": "Which",
+     "wrong": [
+      "Who",
+      "Where",
+      "How"
+     ],
+     "rule": 2,
+     "alt": [
+      "What"
+     ]
+    },
+    {
+     "id": "ques-06",
+     "en": "Where do you have lunch?",
+     "fr": "Où est-ce que tu déjeunes ?",
+     "gap": "Where",
+     "wrong": [
+      "What",
+      "When",
+      "Who"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "ques-07",
+     "en": "When is your birthday?",
+     "fr": "C'est quand, ton anniversaire ?",
+     "gap": "When",
+     "wrong": [
+      "Where",
+      "Who",
+      "Why"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "ques-08",
+     "en": "Can you help me with my homework?",
+     "fr": "Tu peux m'aider à faire mes devoirs ?",
+     "gap": "Can",
+     "wrong": [
+      "Are",
+      "Does",
+      "Have"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "ques-09",
+     "en": "Is Tom in your class?",
+     "fr": "Est-ce que Tom est dans ta classe ?",
+     "gap": "Is",
+     "wrong": [
+      "Does",
+      "Do",
+      "Has"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "ques-10",
+     "en": "Why are you late?",
+     "fr": "Pourquoi es-tu en retard ?",
+     "gap": "are",
+     "wrong": [
+      "do",
+      "is",
+      "have"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "ques-11",
+     "en": "Who is your English teacher?",
+     "fr": "Qui est ton professeur d'anglais ?",
+     "gap": "Who",
+     "wrong": [
+      "Whose",
+      "Where",
+      "Why"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "ques-12",
+     "en": "How do you go to school?",
+     "fr": "Comment vas-tu au collège ?",
+     "gap": "How",
+     "wrong": [
+      "What",
+      "Who",
+      "Which"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "ques-13",
+     "en": "Does your friend live near the school?",
+     "fr": "Est-ce que ton ami habite près du collège ?",
+     "gap": "Does",
+     "wrong": [
+      "Do",
+      "Is",
+      "Has"
+     ],
+     "rule": 0
+    },
+    {
+     "id": "ques-14",
+     "en": "What are you doing after school?",
+     "fr": "Qu'est-ce que tu fais après les cours ?",
+     "gap": "are",
+     "wrong": [
+      "do",
+      "does",
+      "is"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "ques-15",
+     "en": "How many pupils are there in your class?",
+     "fr": "Combien d'élèves y a-t-il dans ta classe ?",
+     "gap": "many",
+     "wrong": [
+      "much",
+      "often",
+      "old"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "ques-16",
+     "en": "Where does your mum work?",
+     "fr": "Où travaille ta mère ?",
+     "gap": "does",
+     "wrong": [
+      "do",
+      "is",
+      "are"
+     ],
+     "rule": 0,
+     "tip": "Après does, le verbe ne prend pas de -s : Where does she work?"
+    },
+    {
+     "id": "ques-17",
+     "en": "What do you usually have for breakfast?",
+     "fr": "Qu'est-ce que tu prends d'habitude au petit déjeuner ?",
+     "gap": "do",
+     "wrong": [
+      "does",
+      "are",
+      "is"
+     ],
+     "rule": 0
+    },
+    {
+     "id": "ques-18",
+     "en": "Are you ready for the test?",
+     "fr": "Es-tu prêt pour le contrôle ?",
+     "gap": "Are",
+     "wrong": [
+      "Do",
+      "Is",
+      "Have"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "ques-19",
+     "en": "How often do you brush your teeth?",
+     "fr": "À quelle fréquence te brosses-tu les dents ?",
+     "gap": "often",
+     "wrong": [
+      "many",
+      "much",
+      "old"
+     ],
+     "rule": 2,
+     "tip": "How often… ? = à quelle fréquence, combien de fois."
+    },
+    {
+     "id": "ques-20",
+     "en": "What's your favourite subject?",
+     "fr": "Quelle est ta matière préférée ?",
+     "gap": "What's",
+     "wrong": [
+      "Who's",
+      "Where's",
+      "How's"
+     ],
+     "rule": 2,
+     "alt": [
+      "What is"
+     ]
+    },
+    {
+     "id": "ques-21",
+     "en": "Can I open the window, please?",
+     "fr": "Je peux ouvrir la fenêtre, s'il te plaît ?",
+     "gap": "Can",
+     "wrong": [
+      "Am",
+      "Does",
+      "Have"
+     ],
+     "rule": 1,
+     "orders": [
+      "Please can I open the window?"
+     ]
+    },
+    {
+     "id": "ques-22",
+     "en": "Which bus do you take in the morning?",
+     "fr": "Quel bus prends-tu le matin ?",
+     "gap": "Which",
+     "wrong": [
+      "Who",
+      "Where",
+      "Whose"
+     ],
+     "rule": 2,
+     "alt": [
+      "What"
+     ]
+    },
+    {
+     "id": "ques-23",
+     "en": "Why don't you come with us?",
+     "fr": "Pourquoi tu ne viens pas avec nous ?",
+     "gap": "don't",
+     "wrong": [
+      "doesn't",
+      "aren't",
+      "not"
+     ],
+     "rule": 0
+    },
+    {
+     "id": "ques-24",
+     "en": "Who do you sit next to in maths?",
+     "fr": "Tu es assis à côté de qui en maths ?",
+     "gap": "Who",
+     "wrong": [
+      "Whose",
+      "Where",
+      "How"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "ques-25",
+     "en": "Who knows the answer?",
+     "fr": "Qui connaît la réponse ?",
+     "gap": "knows",
+     "wrong": [
+      "know",
+      "do know",
+      "knowing"
+     ],
+     "rule": 2,
+     "hint": "know",
+     "tip": "Quand Who est le sujet, pas de do : Who knows… ?"
+    },
+    {
+     "id": "ques-26",
+     "en": "Do your parents check your homework?",
+     "fr": "Est-ce que tes parents vérifient tes devoirs ?",
+     "gap": "Do",
+     "wrong": [
+      "Does",
+      "Are",
+      "Is"
+     ],
+     "rule": 0
+    },
+    {
+     "id": "ques-27",
+     "en": "What does this word mean?",
+     "fr": "Que veut dire ce mot ?",
+     "gap": "mean",
+     "wrong": [
+      "means",
+      "meaning",
+      "meant"
+     ],
+     "rule": 0,
+     "hint": "mean",
+     "tip": "Après does, le verbe ne prend pas de -s : Where does she work?"
+    },
+    {
+     "id": "ques-28",
+     "en": "Where are my keys?",
+     "fr": "Où sont mes clés ?",
+     "gap": "are",
+     "wrong": [
+      "is",
+      "do",
+      "have"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "ques-29",
+     "en": "What time do you go to bed?",
+     "fr": "À quelle heure tu te couches ?",
+     "gap": "go",
+     "wrong": [
+      "goes",
+      "going",
+      "to go"
+     ],
+     "rule": 0,
+     "hint": "go"
+    },
+    {
+     "id": "ques-30",
+     "en": "Are your friends coming to the party?",
+     "fr": "Est-ce que tes amis viennent à la fête ?",
+     "gap": "Are",
+     "wrong": [
+      "Do",
+      "Is",
+      "Does"
+     ],
+     "rule": 1
+    }
+   ]
+  },
+  {
+   "id": "quantifiers",
+   "title": "Les quantités",
+   "rule": [
+    "some : phrase affirmative et demande polie. any : négation et question. no = not any.",
+    "many + pluriel (many eggs), much + indénombrable (much milk). a lot of : avec les deux.",
+    "a few + pluriel, a little + indénombrable. Et : a slice of, a bottle of, a packet of…"
+   ],
+   "items": [
+    {
+     "id": "qty-01",
+     "en": "There are some apples in the fridge.",
+     "fr": "Il y a des pommes dans le frigo.",
+     "gap": "some",
+     "wrong": [
+      "any",
+      "much",
+      "a little"
+     ],
+     "rule": 0,
+     "orders": [
+      "In the fridge there are some apples."
+     ]
+    },
+    {
+     "id": "qty-02",
+     "en": "We don't have any milk.",
+     "fr": "Nous n'avons pas de lait.",
+     "gap": "any",
+     "wrong": [
+      "some",
+      "many",
+      "a few"
+     ],
+     "rule": 0
+    },
+    {
+     "id": "qty-03",
+     "en": "How many eggs do you need?",
+     "fr": "Combien d'œufs te faut-il ?",
+     "gap": "many",
+     "wrong": [
+      "much",
+      "lot",
+      "often"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "qty-04",
+     "en": "How much is this T-shirt?",
+     "fr": "Combien coûte ce T-shirt ?",
+     "gap": "much",
+     "wrong": [
+      "many",
+      "more",
+      "lot"
+     ],
+     "rule": 1,
+     "tip": "How much… ? sert aussi à demander un prix."
+    },
+    {
+     "id": "qty-05",
+     "en": "Can I have a slice of cake?",
+     "fr": "Je peux avoir une part de gâteau ?",
+     "gap": "slice",
+     "wrong": [
+      "glass",
+      "bottle",
+      "carton"
+     ],
+     "rule": 2,
+     "alt": [
+      "piece"
+     ]
+    },
+    {
+     "id": "qty-06",
+     "en": "Is there any bread left?",
+     "fr": "Est-ce qu'il reste du pain ?",
+     "gap": "any",
+     "wrong": [
+      "many",
+      "a few",
+      "few"
+     ],
+     "rule": 0
+    },
+    {
+     "id": "qty-07",
+     "en": "I drink a lot of water every day.",
+     "fr": "Je bois beaucoup d'eau tous les jours.",
+     "gap": "a lot of",
+     "wrong": [
+      "many",
+      "a few",
+      "lots"
+     ],
+     "rule": 1,
+     "alt": [
+      "lots of"
+     ]
+    },
+    {
+     "id": "qty-08",
+     "en": "There isn't much sugar in this tea.",
+     "fr": "Il n'y a pas beaucoup de sucre dans ce thé.",
+     "gap": "much",
+     "wrong": [
+      "many",
+      "a few",
+      "lot"
+     ],
+     "rule": 1,
+     "alt": [
+      "a lot of",
+      "lots of"
+     ]
+    },
+    {
+     "id": "qty-09",
+     "en": "I need a few tomatoes for the salad.",
+     "fr": "Il me faut quelques tomates pour la salade.",
+     "gap": "a few",
+     "wrong": [
+      "a little",
+      "much",
+      "a lot"
+     ],
+     "rule": 2,
+     "alt": [
+      "some"
+     ]
+    },
+    {
+     "id": "qty-10",
+     "en": "Add a little salt, please.",
+     "fr": "Ajoute un peu de sel, s'il te plaît.",
+     "gap": "a little",
+     "wrong": [
+      "a few",
+      "many",
+      "few"
+     ],
+     "rule": 2,
+     "alt": [
+      "a bit of"
+     ],
+     "orders": [
+      "Please add a little salt."
+     ]
+    },
+    {
+     "id": "qty-11",
+     "en": "How much money do you have?",
+     "fr": "Combien d'argent as-tu ?",
+     "gap": "much",
+     "wrong": [
+      "many",
+      "lot",
+      "few"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "qty-12",
+     "en": "We need a bottle of orange juice.",
+     "fr": "Il nous faut une bouteille de jus d'orange.",
+     "gap": "bottle",
+     "wrong": [
+      "slice",
+      "piece",
+      "loaf"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "qty-13",
+     "en": "There aren't many shops in my village.",
+     "fr": "Il n'y a pas beaucoup de magasins dans mon village.",
+     "gap": "many",
+     "wrong": [
+      "much",
+      "a little",
+      "lot"
+     ],
+     "rule": 1,
+     "alt": [
+      "a lot of",
+      "lots of"
+     ]
+    },
+    {
+     "id": "qty-14",
+     "en": "Can I have some water, please?",
+     "fr": "Je peux avoir de l'eau, s'il te plaît ?",
+     "gap": "some",
+     "wrong": [
+      "many",
+      "a few",
+      "few"
+     ],
+     "rule": 0,
+     "orders": [
+      "Please can I have some water?"
+     ]
+    },
+    {
+     "id": "qty-15",
+     "en": "There's a packet of biscuits in the cupboard.",
+     "fr": "Il y a un paquet de biscuits dans le placard.",
+     "gap": "packet",
+     "wrong": [
+      "slice",
+      "glass",
+      "loaf"
+     ],
+     "rule": 2,
+     "orders": [
+      "In the cupboard there's a packet of biscuits."
+     ]
+    },
+    {
+     "id": "qty-16",
+     "en": "How many sandwiches do you want?",
+     "fr": "Combien de sandwichs veux-tu ?",
+     "gap": "many",
+     "wrong": [
+      "much",
+      "lot",
+      "often"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "qty-17",
+     "en": "There's a lot of cheese on this pizza.",
+     "fr": "Il y a beaucoup de fromage sur cette pizza.",
+     "gap": "a lot of",
+     "wrong": [
+      "many",
+      "a few",
+      "lots"
+     ],
+     "rule": 1,
+     "alt": [
+      "lots of"
+     ]
+    },
+    {
+     "id": "qty-18",
+     "en": "There's only a little milk left.",
+     "fr": "Il ne reste qu'un peu de lait.",
+     "gap": "a little",
+     "wrong": [
+      "a few",
+      "many",
+      "few"
+     ],
+     "rule": 2,
+     "alt": [
+      "a bit of"
+     ]
+    },
+    {
+     "id": "qty-19",
+     "en": "Are there any strawberries?",
+     "fr": "Est-ce qu'il y a des fraises ?",
+     "gap": "any",
+     "wrong": [
+      "much",
+      "a little",
+      "a lot"
+     ],
+     "rule": 0
+    },
+    {
+     "id": "qty-20",
+     "en": "I'd like a kilo of potatoes, please.",
+     "fr": "Je voudrais un kilo de pommes de terre, s'il vous plaît.",
+     "gap": "kilo",
+     "wrong": [
+      "slice",
+      "glass",
+      "bottle"
+     ],
+     "rule": 2,
+     "orders": [
+      "Please, I'd like a kilo of potatoes."
+     ]
+    },
+    {
+     "id": "qty-21",
+     "en": "This shop doesn't sell any vegetables.",
+     "fr": "Ce magasin ne vend pas de légumes.",
+     "gap": "any",
+     "wrong": [
+      "much",
+      "a little",
+      "no"
+     ],
+     "rule": 0
+    },
+    {
+     "id": "qty-22",
+     "en": "How much bread do we need?",
+     "fr": "Combien de pain nous faut-il ?",
+     "gap": "much",
+     "wrong": [
+      "many",
+      "lot",
+      "few"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "qty-23",
+     "en": "Mum buys a loaf of bread every morning.",
+     "fr": "Maman achète un pain tous les matins.",
+     "gap": "loaf",
+     "wrong": [
+      "slice",
+      "glass",
+      "bottle"
+     ],
+     "rule": 2,
+     "tip": "a loaf of bread : un pain entier. a slice of bread : une tranche."
+    },
+    {
+     "id": "qty-24",
+     "en": "There are too many people in this shop.",
+     "fr": "Il y a trop de monde dans ce magasin.",
+     "gap": "too many",
+     "wrong": [
+      "too much",
+      "a lot",
+      "much"
+     ],
+     "rule": 1,
+     "tip": "too many + pluriel, too much + indénombrable. people est un pluriel."
+    },
+    {
+     "id": "qty-25",
+     "en": "There's too much salt in this soup.",
+     "fr": "Il y a trop de sel dans cette soupe.",
+     "gap": "too much",
+     "wrong": [
+      "too many",
+      "a lot",
+      "many"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "qty-26",
+     "en": "A lot of children love pizza.",
+     "fr": "Beaucoup d'enfants adorent la pizza.",
+     "gap": "A lot of",
+     "wrong": [
+      "Much",
+      "Lot of",
+      "A lot"
+     ],
+     "rule": 1,
+     "alt": [
+      "Lots of",
+      "Many"
+     ]
+    },
+    {
+     "id": "qty-27",
+     "en": "Do we need any eggs?",
+     "fr": "Est-ce qu'il nous faut des œufs ?",
+     "gap": "any",
+     "wrong": [
+      "much",
+      "a little",
+      "a lot"
+     ],
+     "rule": 0
+    },
+    {
+     "id": "qty-28",
+     "en": "My dad puts a little milk in his coffee.",
+     "fr": "Mon père met un peu de lait dans son café.",
+     "gap": "a little",
+     "wrong": [
+      "a few",
+      "many",
+      "few"
+     ],
+     "rule": 2,
+     "alt": [
+      "a bit of"
+     ]
+    },
+    {
+     "id": "qty-29",
+     "en": "How much are these shoes?",
+     "fr": "Combien coûtent ces chaussures ?",
+     "gap": "are",
+     "wrong": [
+      "is",
+      "does",
+      "do"
+     ],
+     "rule": 1,
+     "tip": "Le verbe s'accorde : How much is… + singulier, How much are… + pluriel."
+    },
+    {
+     "id": "qty-30",
+     "en": "There's no milk in the fridge.",
+     "fr": "Il n'y a pas de lait dans le frigo.",
+     "gap": "no",
+     "wrong": [
+      "any",
+      "not",
+      "none"
+     ],
+     "rule": 0,
+     "orders": [
+      "In the fridge there's no milk."
+     ]
+    }
+   ]
+  }
+ ]
+}

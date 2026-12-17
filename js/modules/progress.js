@@ -1,4 +1,4 @@
-// Écran Progression : verbes et mots maîtrisés, série, points, défis réussis, parcours des niveaux, verbes par boîte.
+// Écran Progression : verbes, phrases et mots maîtrisés, série, points, défis réussis, parcours des niveaux, verbes par boîte.
 import { currentStreak, MASTERED_BOX } from '../srs.js';
 import { levelStatus } from '../levels.js';
 
@@ -7,7 +7,7 @@ const ICON = {
   locked: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
 };
 
-// ctx : { state, verbs, words, levels (getters), today() }
+// ctx : { state, verbs, words, grams, levels (getters), today() }
 export function createProgress(ctx) {
   const root = document.getElementById('progress-body');
 
@@ -21,12 +21,14 @@ export function createProgress(ctx) {
     const words = ctx.words;
     const vocab = s.vocab || {};
     const wordsMastered = words.filter((w) => (vocab[w.en]?.box || 0) >= MASTERED_BOX).length;
+    const grams = ctx.grams;
+    const gramsMastered = grams.filter((g) => (s.gram?.[g.id]?.box || 0) >= MASTERED_BOX).length;
     // Parcours : niveaux réussis, niveau en cours (avec ce qui est déjà su), niveaux à venir.
     const themeName = new Map(words.map((w) => [w.themeId, w.themeName]));
     const L = s.level || 1;
     const path = ctx.levels.map((lv) => {
       const state = lv.n < L || (s.finished && lv.n === L) ? 'done' : lv.n === L ? 'current' : 'locked';
-      const st = state === 'current' ? levelStatus(s, lv.n, verbs, words) : null;
+      const st = state === 'current' ? levelStatus(s, lv.n, verbs, words, grams) : null;
       const themes = lv.themes.map((t) => themeName.get(t)).filter(Boolean).join(' · ');
       const right = st ? `${st.total ? Math.round((st.known / st.total) * 100) : 0} %` : `<span class="p-cefr">${lv.cefr}</span>`;
       return `<li class="${state}"${state === 'current' ? ' aria-current="step"' : ''}>
@@ -45,6 +47,11 @@ export function createProgress(ctx) {
         <p><b>${wordsMastered}</b> / ${words.length}</p>
         <span>mots maîtrisés</span>
         <div class="meter"><i style="width:${(wordsMastered / words.length) * 100}%"></i></div>
+      </div>` : ''}
+      ${grams.length ? `<div class="big-stat">
+        <p><b>${gramsMastered}</b> / ${grams.length}</p>
+        <span>phrases maîtrisées</span>
+        <div class="meter"><i style="width:${(gramsMastered / grams.length) * 100}%"></i></div>
       </div>` : ''}
       <ul class="stats">
         <li><b>${streak}</b><span>jour${streak > 1 ? 's' : ''} de série</span></li>
