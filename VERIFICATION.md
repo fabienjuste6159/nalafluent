@@ -40,6 +40,7 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 - [ ] Étiquettes : un appui sur un mot le place dans la phrase, un appui sur un mot placé le remet en bas. « Valider » est grisé tant qu'aucun mot n'est placé. Les étiquettes sont faciles à toucher, même avec le pouce.
 - [ ] Étiquettes en écoute : Nala dit la phrase, la bulle n'affiche que « Écoute bien… », « Réécouter » fonctionne.
 - [ ] Après une erreur, la ligne de rappel s'affiche dans la correction.
+- [ ] Plus loin dans le jeu (par exemple après le défi du niveau 4) : les phrases parlent du passé, de la météo et des vêtements.
 
 **Niveaux** (à essayer sur ton téléphone, pas sur celui de l'élève, car le défi change son niveau)
 
@@ -76,13 +77,14 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 - Les liens de l'écran Idées : ce sont des recherches YouTube (BBC Learning English, Easy English), pas des chaînes précises, donc rien qui puisse disparaître ou changer de propriétaire.
 - Les 91 verbes de `data/verbs.json` : identiques à l'annexe de `CLAUDE.md`, doubles formes comprises.
 - Le vocabulaire (`data/vocab.json`, 13 thèmes, 555 mots) : orthographe anglaise et française, traductions, niveau, exemples courts et justes, anglais britannique, pas deux mots avec la même traduction.
-- La grammaire des niveaux 1 à 3 (`data/grammar.json`, 90 phrases) : phrases justes et naturelles, anglais britannique, traductions, pièges qui sont de vraies fautes d'élève (*goed*, *Does he has*, *too much people*) mais jamais une autre bonne réponse, rappels exacts, orthographe vérifiée au correcteur.
+- La grammaire des 10 niveaux (`data/grammar.json`, 300 phrases) : phrases justes et naturelles, anglais britannique, traductions, pièges qui sont de vraies fautes d'élève (*goed*, *Does he has*, *too much people*, *more fast*, *If I will*) mais jamais une autre bonne réponse, rappels exacts, orthographe vérifiée au correcteur.
 
 ## Déjà vérifié automatiquement (décembre 2026)
 
-- 116 tests dans `tests.html` : tolérance de saisie (verbes, mots et phrases), QCM sur les 91 verbes, les 555 mots et les 90 phrases, phrases remises en ordre (autres ordres justes, étiquette piège), boîtes de Leitner, séance mélangée verbes, phrases et mots, niveaux et défi du niveau, série, export / import, défis, caresse de Nala, choix de la voix, contenu du vocabulaire et de la grammaire.
+- 121 tests dans `tests.html` : tolérance de saisie (verbes, mots et phrases), QCM sur les 91 verbes, les 555 mots et les 300 phrases, phrases remises en ordre (autres ordres justes, étiquette piège), boîtes de Leitner, séance mélangée verbes, phrases et mots, niveaux et défi du niveau, série, export / import, défis, caresse de Nala, choix de la voix, contenu du vocabulaire et de la grammaire.
 - 7 séances jouées de bout en bout dans le navigateur, avec les 4 types de questions sur les mots, à 375 et 320 px, en thème clair et sombre.
 - 12 séances et un défi joués avec la grammaire : les 4 types d'exercices de phrases (trou, saisie, étiquettes, écoute), bonnes et mauvaises réponses, à 375 px en clair et 320 px en sombre.
+- Les 210 phrases des niveaux 4 à 10 affichées une à une en trou, saisie et étiquettes à 320 px : rien ne dépasse. 2 séances jouées à chacun de ces niveaux.
 - Niveaux joués dans le navigateur : séance au niveau 1, défi réussi (niveau 2), défi raté, défi proposé quand le niveau est su, parcours dans Progrès.
 - Accueil : bouton principal visible sans défiler de 320 × 568 (iPhone SE) à 414 × 896.
 - Tous les écrans à 375 px et 320 px, en thème clair et sombre : pas de défilement horizontal, zones tactiles d'au moins 44 px, champs en 16 px, contraste du texte suffisant.

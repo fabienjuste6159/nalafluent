@@ -1240,6 +1240,3025 @@
      ]
     }
    ]
+  },
+  {
+   "id": "past",
+   "title": "Le passé",
+   "rule": [
+    "Prétérit : action finie (yesterday, last week, two days ago). Verbe + -ed ou forme irrégulière.",
+    "Négation et question : didn't / Did + verbe de base (I didn't go. Did you see… ?).",
+    "was / were + -ing : action en cours à un moment du passé (I was sleeping when…)."
+   ],
+   "items": [
+    {
+     "id": "past-01",
+     "en": "It rained all day yesterday.",
+     "fr": "Il a plu toute la journée hier.",
+     "gap": "rained",
+     "wrong": [
+      "rains",
+      "raining",
+      "rainned"
+     ],
+     "rule": 0,
+     "hint": "rain"
+    },
+    {
+     "id": "past-02",
+     "en": "I wore my new jacket to school.",
+     "fr": "J'ai mis ma nouvelle veste pour aller au collège.",
+     "gap": "wore",
+     "wrong": [
+      "weared",
+      "worn",
+      "wears"
+     ],
+     "rule": 0,
+     "hint": "wear"
+    },
+    {
+     "id": "past-03",
+     "en": "We didn't go out because it was too cold.",
+     "fr": "Nous ne sommes pas sortis parce qu'il faisait trop froid.",
+     "gap": "didn't",
+     "wrong": [
+      "don't",
+      "wasn't",
+      "not"
+     ],
+     "rule": 1,
+     "alt": [
+      "did not"
+     ]
+    },
+    {
+     "id": "past-04",
+     "en": "Did you see the snow this morning?",
+     "fr": "Tu as vu la neige ce matin ?",
+     "gap": "see",
+     "wrong": [
+      "saw",
+      "seen",
+      "seeing"
+     ],
+     "rule": 1,
+     "hint": "see",
+     "tip": "Après did, le verbe reste à la base : Did you see… ? (pas saw)."
+    },
+    {
+     "id": "past-05",
+     "en": "My sister bought a red dress last Saturday.",
+     "fr": "Ma sœur a acheté une robe rouge samedi dernier.",
+     "gap": "bought",
+     "wrong": [
+      "buyed",
+      "buys",
+      "brought"
+     ],
+     "rule": 0,
+     "hint": "buy",
+     "tip": "buy → bought (acheter). Ne pas confondre avec bring → brought (apporter)."
+    },
+    {
+     "id": "past-06",
+     "en": "Lucy fell and broke her arm.",
+     "fr": "Lucy est tombée et s'est cassé le bras.",
+     "gap": "broke",
+     "wrong": [
+      "breaked",
+      "broken",
+      "breaks"
+     ],
+     "rule": 0,
+     "hint": "break"
+    },
+    {
+     "id": "past-07",
+     "en": "The sun was shining when we left the house.",
+     "fr": "Le soleil brillait quand nous sommes sortis de la maison.",
+     "gap": "was shining",
+     "wrong": [
+      "is shining",
+      "were shining",
+      "shining"
+     ],
+     "rule": 2,
+     "hint": "shine",
+     "alt": [
+      "shone"
+     ],
+     "orders": [
+      "When we left the house, the sun was shining."
+     ]
+    },
+    {
+     "id": "past-08",
+     "en": "What were you doing at eight o'clock?",
+     "fr": "Que faisais-tu à huit heures ?",
+     "gap": "were",
+     "wrong": [
+      "was",
+      "did",
+      "do"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "past-09",
+     "en": "I didn't hear the thunder last night.",
+     "fr": "Je n'ai pas entendu le tonnerre la nuit dernière.",
+     "gap": "hear",
+     "wrong": [
+      "heard",
+      "hears",
+      "hearing"
+     ],
+     "rule": 1,
+     "hint": "hear"
+    },
+    {
+     "id": "past-10",
+     "en": "She chose a blue T-shirt and white trainers.",
+     "fr": "Elle a choisi un T-shirt bleu et des baskets blanches.",
+     "gap": "chose",
+     "wrong": [
+      "choosed",
+      "chosen",
+      "choose"
+     ],
+     "rule": 0,
+     "hint": "choose",
+     "orders": [
+      "She chose white trainers and a blue T-shirt."
+     ]
+    },
+    {
+     "id": "past-11",
+     "en": "It was snowing when I woke up.",
+     "fr": "Il neigeait quand je me suis réveillé.",
+     "gap": "was snowing",
+     "wrong": [
+      "is snowing",
+      "were snowing",
+      "snowing"
+     ],
+     "rule": 2,
+     "hint": "snow",
+     "orders": [
+      "When I woke up, it was snowing."
+     ]
+    },
+    {
+     "id": "past-12",
+     "en": "Where did you buy your boots?",
+     "fr": "Où as-tu acheté tes bottes ?",
+     "gap": "did",
+     "wrong": [
+      "was",
+      "were",
+      "have"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "past-13",
+     "en": "The weather was terrible last summer.",
+     "fr": "Il a fait un temps horrible l'été dernier.",
+     "gap": "was",
+     "wrong": [
+      "were",
+      "is",
+      "has"
+     ],
+     "rule": 0
+    },
+    {
+     "id": "past-14",
+     "en": "We were playing football when it started to rain.",
+     "fr": "Nous jouions au foot quand il a commencé à pleuvoir.",
+     "gap": "were playing",
+     "wrong": [
+      "was playing",
+      "are playing",
+      "were play"
+     ],
+     "rule": 2,
+     "hint": "play",
+     "orders": [
+      "When it started to rain, we were playing football."
+     ]
+    },
+    {
+     "id": "past-15",
+     "en": "Did it rain during the holidays?",
+     "fr": "Est-ce qu'il a plu pendant les vacances ?",
+     "gap": "Did",
+     "wrong": [
+      "Was",
+      "Were",
+      "Has"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "past-16",
+     "en": "My dad came home very late.",
+     "fr": "Mon père est rentré très tard.",
+     "gap": "came",
+     "wrong": [
+      "comed",
+      "come",
+      "coming"
+     ],
+     "rule": 0,
+     "hint": "come"
+    },
+    {
+     "id": "past-17",
+     "en": "I felt cold, so I put on a jumper.",
+     "fr": "J'avais froid, alors j'ai mis un pull.",
+     "gap": "felt",
+     "wrong": [
+      "feeled",
+      "fell",
+      "feeling"
+     ],
+     "rule": 0,
+     "hint": "feel",
+     "tip": "feel → felt (se sentir). Ne pas confondre avec fall → fell (tomber)."
+    },
+    {
+     "id": "past-18",
+     "en": "Tom didn't take his umbrella.",
+     "fr": "Tom n'a pas pris son parapluie.",
+     "gap": "take",
+     "wrong": [
+      "took",
+      "taken",
+      "takes"
+     ],
+     "rule": 1,
+     "hint": "take"
+    },
+    {
+     "id": "past-19",
+     "en": "Two years ago, I lived in Scotland.",
+     "fr": "Il y a deux ans, j'habitais en Écosse.",
+     "gap": "lived",
+     "wrong": [
+      "live",
+      "living",
+      "was live"
+     ],
+     "rule": 0,
+     "hint": "live",
+     "alt": [
+      "was living"
+     ],
+     "orders": [
+      "I lived in Scotland two years ago."
+     ]
+    },
+    {
+     "id": "past-20",
+     "en": "The film began at seven.",
+     "fr": "Le film a commencé à sept heures.",
+     "gap": "began",
+     "wrong": [
+      "begun",
+      "beginned",
+      "start"
+     ],
+     "rule": 0,
+     "hint": "begin"
+    },
+    {
+     "id": "past-21",
+     "en": "Were you wearing your school uniform?",
+     "fr": "Est-ce que tu portais ton uniforme scolaire ?",
+     "gap": "Were",
+     "wrong": [
+      "Was",
+      "Did",
+      "Do"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "past-22",
+     "en": "It was very windy, so we stayed at home.",
+     "fr": "Il y avait beaucoup de vent, alors nous sommes restés à la maison.",
+     "gap": "stayed",
+     "wrong": [
+      "stay",
+      "staied",
+      "were stay"
+     ],
+     "rule": 0,
+     "hint": "stay"
+    },
+    {
+     "id": "past-23",
+     "en": "I saw a rainbow after the storm.",
+     "fr": "J'ai vu un arc-en-ciel après l'orage.",
+     "gap": "saw",
+     "wrong": [
+      "seed",
+      "seen",
+      "sawed"
+     ],
+     "rule": 0,
+     "hint": "see"
+    },
+    {
+     "id": "past-24",
+     "en": "Sorry, I wasn't listening.",
+     "fr": "Désolé, je n'écoutais pas.",
+     "gap": "wasn't",
+     "wrong": [
+      "weren't",
+      "didn't",
+      "don't"
+     ],
+     "rule": 2,
+     "alt": [
+      "was not"
+     ]
+    },
+    {
+     "id": "past-25",
+     "en": "My jeans became too small.",
+     "fr": "Mon jean est devenu trop petit.",
+     "gap": "became",
+     "wrong": [
+      "becomed",
+      "becomes",
+      "has became"
+     ],
+     "rule": 0,
+     "hint": "become"
+    },
+    {
+     "id": "past-26",
+     "en": "We had a lovely day at the beach.",
+     "fr": "Nous avons passé une très belle journée à la plage.",
+     "gap": "had",
+     "wrong": [
+      "haved",
+      "has",
+      "having"
+     ],
+     "rule": 0,
+     "hint": "have"
+    },
+    {
+     "id": "past-27",
+     "en": "What did you do last weekend?",
+     "fr": "Qu'est-ce que tu as fait le week-end dernier ?",
+     "gap": "do",
+     "wrong": [
+      "did",
+      "done",
+      "doing"
+     ],
+     "rule": 1,
+     "hint": "do"
+    },
+    {
+     "id": "past-28",
+     "en": "It was hot, so I took off my sweatshirt.",
+     "fr": "Il faisait chaud, alors j'ai enlevé mon sweat.",
+     "gap": "took off",
+     "wrong": [
+      "taked off",
+      "take off",
+      "taken off"
+     ],
+     "rule": 0,
+     "hint": "take off"
+    },
+    {
+     "id": "past-29",
+     "en": "Nala was sleeping under the table during the storm.",
+     "fr": "Nala dormait sous la table pendant l'orage.",
+     "gap": "was sleeping",
+     "wrong": [
+      "were sleeping",
+      "is sleeping",
+      "sleeping"
+     ],
+     "rule": 2,
+     "hint": "sleep",
+     "alt": [
+      "slept"
+     ]
+    },
+    {
+     "id": "past-30",
+     "en": "Why didn't you wear your gloves?",
+     "fr": "Pourquoi tu n'as pas mis tes gants ?",
+     "gap": "didn't",
+     "wrong": [
+      "doesn't",
+      "wasn't",
+      "not"
+     ],
+     "rule": 1
+    }
+   ]
+  },
+  {
+   "id": "future",
+   "title": "Le futur",
+   "rule": [
+    "will + verbe : prévision, promesse, décision prise sur le moment (I'll help you!).",
+    "be going to + verbe : projet déjà décidé, ou ce qu'on voit arriver (It's going to rain).",
+    "Négation : won't (= will not), I'm not going to. Question : Will you… ? Are you going to… ?"
+   ],
+   "items": [
+    {
+     "id": "fut-01",
+     "en": "Next summer, we're going to visit Italy.",
+     "fr": "L'été prochain, nous allons visiter l'Italie.",
+     "gap": "going to",
+     "wrong": [
+      "go to",
+      "will",
+      "going"
+     ],
+     "rule": 1,
+     "orders": [
+      "We're going to visit Italy next summer."
+     ]
+    },
+    {
+     "id": "fut-02",
+     "en": "I think it will be sunny tomorrow.",
+     "fr": "Je pense qu'il fera beau demain.",
+     "gap": "will",
+     "wrong": [
+      "is",
+      "going",
+      "does"
+     ],
+     "rule": 0
+    },
+    {
+     "id": "fut-03",
+     "en": "Don't worry, I'll help you with your suitcase.",
+     "fr": "Ne t'inquiète pas, je vais t'aider avec ta valise.",
+     "gap": "I'll",
+     "wrong": [
+      "I'm",
+      "I",
+      "I've"
+     ],
+     "rule": 0,
+     "alt": [
+      "I will"
+     ]
+    },
+    {
+     "id": "fut-04",
+     "en": "Look at those clouds! It's going to rain.",
+     "fr": "Regarde ces nuages ! Il va pleuvoir.",
+     "gap": "going to",
+     "wrong": [
+      "will",
+      "go to",
+      "going"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "fut-05",
+     "en": "We won't be late, I promise.",
+     "fr": "Nous ne serons pas en retard, promis.",
+     "gap": "won't",
+     "wrong": [
+      "don't",
+      "aren't",
+      "willn't"
+     ],
+     "rule": 2,
+     "alt": [
+      "will not"
+     ],
+     "orders": [
+      "I promise we won't be late."
+     ]
+    },
+    {
+     "id": "fut-06",
+     "en": "Are you going to take the train to Paris?",
+     "fr": "Est-ce que tu vas prendre le train pour Paris ?",
+     "gap": "Are",
+     "wrong": [
+      "Do",
+      "Will",
+      "Is"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "fut-07",
+     "en": "The plane will land in two hours.",
+     "fr": "L'avion atterrira dans deux heures.",
+     "gap": "will land",
+     "wrong": [
+      "will lands",
+      "is land",
+      "will landing"
+     ],
+     "rule": 0,
+     "hint": "land",
+     "alt": [
+      "is going to land",
+      "lands",
+      "is landing"
+     ]
+    },
+    {
+     "id": "fut-08",
+     "en": "I'm going to learn Spanish next year.",
+     "fr": "Je vais apprendre l'espagnol l'année prochaine.",
+     "gap": "learn",
+     "wrong": [
+      "learning",
+      "to learn",
+      "learns"
+     ],
+     "rule": 1,
+     "hint": "learn"
+    },
+    {
+     "id": "fut-09",
+     "en": "Will you send me a postcard?",
+     "fr": "Tu m'enverras une carte postale ?",
+     "gap": "send",
+     "wrong": [
+      "sends",
+      "sending",
+      "sent"
+     ],
+     "rule": 2,
+     "hint": "send"
+    },
+    {
+     "id": "fut-10",
+     "en": "She's going to fly to New York on Friday.",
+     "fr": "Elle va prendre l'avion pour New York vendredi.",
+     "gap": "fly",
+     "wrong": [
+      "flies",
+      "flying",
+      "flew"
+     ],
+     "rule": 1,
+     "hint": "fly"
+    },
+    {
+     "id": "fut-11",
+     "en": "I'm not going to stay in a hotel.",
+     "fr": "Je ne vais pas dormir à l'hôtel.",
+     "gap": "I'm not",
+     "wrong": [
+      "I don't",
+      "I won't",
+      "I not"
+     ],
+     "rule": 2,
+     "alt": [
+      "I am not"
+     ]
+    },
+    {
+     "id": "fut-12",
+     "en": "I'm sure you'll love London.",
+     "fr": "Je suis sûr que tu vas adorer Londres.",
+     "gap": "you'll",
+     "wrong": [
+      "you're",
+      "you've",
+      "your"
+     ],
+     "rule": 0,
+     "alt": [
+      "you will"
+     ]
+    },
+    {
+     "id": "fut-13",
+     "en": "When are you going to leave?",
+     "fr": "Quand est-ce que tu vas partir ?",
+     "gap": "leave",
+     "wrong": [
+      "leaving",
+      "left",
+      "to leave"
+     ],
+     "rule": 1,
+     "hint": "leave"
+    },
+    {
+     "id": "fut-14",
+     "en": "It won't be cold in Spain in July.",
+     "fr": "Il ne fera pas froid en Espagne en juillet.",
+     "gap": "won't",
+     "wrong": [
+      "doesn't",
+      "isn't",
+      "not"
+     ],
+     "rule": 2,
+     "alt": [
+      "will not"
+     ],
+     "orders": [
+      "In July, it won't be cold in Spain."
+     ]
+    },
+    {
+     "id": "fut-15",
+     "en": "We're going to drive across France.",
+     "fr": "Nous allons traverser la France en voiture.",
+     "gap": "drive",
+     "wrong": [
+      "drove",
+      "driving",
+      "drives"
+     ],
+     "rule": 1,
+     "hint": "drive"
+    },
+    {
+     "id": "fut-16",
+     "en": "The phone is ringing. I'll answer it!",
+     "fr": "Le téléphone sonne. Je réponds !",
+     "gap": "I'll",
+     "wrong": [
+      "I'm going",
+      "I",
+      "I've"
+     ],
+     "rule": 0,
+     "alt": [
+      "I will"
+     ],
+     "tip": "Décision prise sur le moment : will (I'll answer it!)."
+    },
+    {
+     "id": "fut-17",
+     "en": "How long will the journey take?",
+     "fr": "Combien de temps va durer le voyage ?",
+     "gap": "will",
+     "wrong": [
+      "is",
+      "going",
+      "are"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "fut-18",
+     "en": "My cousins will arrive on Monday.",
+     "fr": "Mes cousins arriveront lundi.",
+     "gap": "will arrive",
+     "wrong": [
+      "will arrives",
+      "arrives",
+      "are arrive"
+     ],
+     "rule": 0,
+     "hint": "arrive",
+     "alt": [
+      "are arriving",
+      "are going to arrive",
+      "arrive"
+     ]
+    },
+    {
+     "id": "fut-19",
+     "en": "What will you do after the holidays?",
+     "fr": "Que feras-tu après les vacances ?",
+     "gap": "will",
+     "wrong": [
+      "are",
+      "going",
+      "does"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "fut-20",
+     "en": "Lucy wants to travel. She's going to visit Japan.",
+     "fr": "Lucy veut voyager. Elle va visiter le Japon.",
+     "gap": "She's",
+     "wrong": [
+      "She",
+      "She'll",
+      "Her"
+     ],
+     "rule": 1,
+     "alt": [
+      "She is"
+     ]
+    },
+    {
+     "id": "fut-21",
+     "en": "Hurry up! We're going to miss the bus.",
+     "fr": "Dépêche-toi ! On va rater le bus.",
+     "gap": "miss",
+     "wrong": [
+      "missing",
+      "missed",
+      "to miss"
+     ],
+     "rule": 1,
+     "hint": "miss"
+    },
+    {
+     "id": "fut-22",
+     "en": "I won't forget my passport this time.",
+     "fr": "Je n'oublierai pas mon passeport cette fois.",
+     "gap": "forget",
+     "wrong": [
+      "forgot",
+      "forgetting",
+      "forgets"
+     ],
+     "rule": 2,
+     "hint": "forget"
+    },
+    {
+     "id": "fut-23",
+     "en": "Will it be hot in Greece?",
+     "fr": "Est-ce qu'il fera chaud en Grèce ?",
+     "gap": "Will",
+     "wrong": [
+      "Does",
+      "Is",
+      "Going"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "fut-24",
+     "en": "They're going to stay with a family in England.",
+     "fr": "Ils vont loger dans une famille en Angleterre.",
+     "gap": "stay",
+     "wrong": [
+      "staying",
+      "stayed",
+      "stays"
+     ],
+     "rule": 1,
+     "hint": "stay"
+    },
+    {
+     "id": "fut-25",
+     "en": "I'll write to you every week, I promise.",
+     "fr": "Je t'écrirai toutes les semaines, promis.",
+     "gap": "I'll",
+     "wrong": [
+      "I'm",
+      "I've",
+      "Me"
+     ],
+     "rule": 0,
+     "alt": [
+      "I will"
+     ],
+     "orders": [
+      "I promise I'll write to you every week."
+     ]
+    },
+    {
+     "id": "fut-26",
+     "en": "We aren't going to swim today.",
+     "fr": "Nous n'allons pas nous baigner aujourd'hui.",
+     "gap": "aren't",
+     "wrong": [
+      "don't",
+      "won't",
+      "isn't"
+     ],
+     "rule": 2,
+     "alt": [
+      "are not"
+     ]
+    },
+    {
+     "id": "fut-27",
+     "en": "One day, I'll speak English perfectly.",
+     "fr": "Un jour, je parlerai anglais parfaitement.",
+     "gap": "speak",
+     "wrong": [
+      "speaking",
+      "spoke",
+      "speaks"
+     ],
+     "rule": 0,
+     "hint": "speak",
+     "orders": [
+      "I'll speak English perfectly one day."
+     ]
+    },
+    {
+     "id": "fut-28",
+     "en": "What are you going to do in Scotland?",
+     "fr": "Qu'est-ce que tu vas faire en Écosse ?",
+     "gap": "are",
+     "wrong": [
+      "do",
+      "will",
+      "is"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "fut-29",
+     "en": "I'm going to buy some souvenirs for my friends.",
+     "fr": "Je vais acheter des souvenirs pour mes amis.",
+     "gap": "buy",
+     "wrong": [
+      "buying",
+      "bought",
+      "buys"
+     ],
+     "rule": 1,
+     "hint": "buy"
+    },
+    {
+     "id": "fut-30",
+     "en": "Wait, I'll open the door for you.",
+     "fr": "Attends, je vais t'ouvrir la porte.",
+     "gap": "open",
+     "wrong": [
+      "opening",
+      "opened",
+      "opens"
+     ],
+     "rule": 0,
+     "hint": "open"
+    }
+   ]
+  },
+  {
+   "id": "comparison",
+   "title": "Comparer",
+   "rule": [
+    "Mot court : -er than, the -est (faster than, the fastest). Mot long : more… than, the most…",
+    "Irréguliers : good → better → the best, bad → worse → the worst, far → further.",
+    "Égalité : as… as (as tall as). Négation : not as… as. Après un comparatif : than."
+   ],
+   "items": [
+    {
+     "id": "comp-01",
+     "en": "A cheetah is faster than a lion.",
+     "fr": "Un guépard est plus rapide qu'un lion.",
+     "gap": "faster",
+     "wrong": [
+      "more fast",
+      "fastest",
+      "fast"
+     ],
+     "rule": 0,
+     "hint": "fast"
+    },
+    {
+     "id": "comp-02",
+     "en": "Tennis is more difficult than badminton.",
+     "fr": "Le tennis est plus difficile que le badminton.",
+     "gap": "more difficult",
+     "wrong": [
+      "difficulter",
+      "most difficult",
+      "more difficulter"
+     ],
+     "rule": 0,
+     "hint": "difficult"
+    },
+    {
+     "id": "comp-03",
+     "en": "The blue whale is the biggest animal in the world.",
+     "fr": "La baleine bleue est le plus grand animal du monde.",
+     "gap": "biggest",
+     "wrong": [
+      "bigest",
+      "bigger",
+      "most big"
+     ],
+     "rule": 0,
+     "hint": "big",
+     "tip": "Une voyelle puis une consonne à la fin : la consonne double (big → bigger, the biggest)."
+    },
+    {
+     "id": "comp-04",
+     "en": "My brother is better at football than me.",
+     "fr": "Mon frère est meilleur que moi au foot.",
+     "gap": "better",
+     "wrong": [
+      "gooder",
+      "more good",
+      "best"
+     ],
+     "rule": 1,
+     "hint": "good"
+    },
+    {
+     "id": "comp-05",
+     "en": "That was the worst match of the season.",
+     "fr": "C'était le pire match de la saison.",
+     "gap": "worst",
+     "wrong": [
+      "baddest",
+      "worse",
+      "most bad"
+     ],
+     "rule": 1,
+     "hint": "bad"
+    },
+    {
+     "id": "comp-06",
+     "en": "My dog is as big as yours.",
+     "fr": "Mon chien est aussi gros que le tien.",
+     "gap": "as big as",
+     "wrong": [
+      "so big as",
+      "as big than",
+      "as bigger as"
+     ],
+     "rule": 2,
+     "hint": "big"
+    },
+    {
+     "id": "comp-07",
+     "en": "Swimming is the most popular sport at my school.",
+     "fr": "La natation est le sport le plus populaire de mon collège.",
+     "gap": "most popular",
+     "wrong": [
+      "popularest",
+      "most popularest",
+      "much popular"
+     ],
+     "rule": 0,
+     "hint": "popular"
+    },
+    {
+     "id": "comp-08",
+     "en": "Rabbits are smaller than cats.",
+     "fr": "Les lapins sont plus petits que les chats.",
+     "gap": "smaller",
+     "wrong": [
+      "more small",
+      "smallest",
+      "small"
+     ],
+     "rule": 0,
+     "hint": "small"
+    },
+    {
+     "id": "comp-09",
+     "en": "Our team is worse than last year.",
+     "fr": "Notre équipe est pire que l'année dernière.",
+     "gap": "worse",
+     "wrong": [
+      "badder",
+      "worst",
+      "more bad"
+     ],
+     "rule": 1,
+     "hint": "bad"
+    },
+    {
+     "id": "comp-10",
+     "en": "This is the best day of my life!",
+     "fr": "C'est le plus beau jour de ma vie !",
+     "gap": "best",
+     "wrong": [
+      "goodest",
+      "better",
+      "most good"
+     ],
+     "rule": 1,
+     "hint": "good"
+    },
+    {
+     "id": "comp-11",
+     "en": "Is a crocodile more dangerous than a shark?",
+     "fr": "Est-ce qu'un crocodile est plus dangereux qu'un requin ?",
+     "gap": "more dangerous",
+     "wrong": [
+      "dangerouser",
+      "most dangerous",
+      "dangerous"
+     ],
+     "rule": 0,
+     "hint": "dangerous"
+    },
+    {
+     "id": "comp-12",
+     "en": "Running isn't as easy as you think.",
+     "fr": "Courir n'est pas aussi facile que tu le penses.",
+     "gap": "as easy as",
+     "wrong": [
+      "so easy than",
+      "as easier as",
+      "as easy than"
+     ],
+     "rule": 2,
+     "hint": "easy"
+    },
+    {
+     "id": "comp-13",
+     "en": "The elephant is heavier than the rhino.",
+     "fr": "L'éléphant est plus lourd que le rhinocéros.",
+     "gap": "heavier",
+     "wrong": [
+      "heavyer",
+      "more heavy",
+      "heaviest"
+     ],
+     "rule": 0,
+     "hint": "heavy",
+     "tip": "-y après une consonne devient -i : heavy → heavier, the heaviest."
+    },
+    {
+     "id": "comp-14",
+     "en": "Who is the tallest player in your team?",
+     "fr": "Qui est le plus grand joueur de ton équipe ?",
+     "gap": "tallest",
+     "wrong": [
+      "most tall",
+      "tallerest",
+      "more tall"
+     ],
+     "rule": 0,
+     "hint": "tall"
+    },
+    {
+     "id": "comp-15",
+     "en": "Gorillas are much stronger than humans.",
+     "fr": "Les gorilles sont beaucoup plus forts que les humains.",
+     "gap": "stronger",
+     "wrong": [
+      "more strong",
+      "strongest",
+      "strong"
+     ],
+     "rule": 0,
+     "hint": "strong"
+    },
+    {
+     "id": "comp-16",
+     "en": "The final was more exciting than the semi-final.",
+     "fr": "La finale était plus passionnante que la demi-finale.",
+     "gap": "more exciting",
+     "wrong": [
+      "excitinger",
+      "most exciting",
+      "exciting"
+     ],
+     "rule": 0,
+     "hint": "exciting"
+    },
+    {
+     "id": "comp-17",
+     "en": "My score was as good as yours.",
+     "fr": "Mon score était aussi bon que le tien.",
+     "gap": "as good as",
+     "wrong": [
+      "as better as",
+      "so good than",
+      "as good than"
+     ],
+     "rule": 2,
+     "hint": "good"
+    },
+    {
+     "id": "comp-18",
+     "en": "A tortoise is slower than a rabbit.",
+     "fr": "Une tortue est plus lente qu'un lapin.",
+     "gap": "slower",
+     "wrong": [
+      "more slow",
+      "slowest",
+      "slow"
+     ],
+     "rule": 0,
+     "hint": "slow"
+    },
+    {
+     "id": "comp-19",
+     "en": "These are the most expensive trainers in the shop.",
+     "fr": "Ce sont les baskets les plus chères du magasin.",
+     "gap": "most expensive",
+     "wrong": [
+      "expensivest",
+      "most expensivest",
+      "expensiver"
+     ],
+     "rule": 0,
+     "hint": "expensive"
+    },
+    {
+     "id": "comp-20",
+     "en": "The stadium is further away than the pool.",
+     "fr": "Le stade est plus loin que la piscine.",
+     "gap": "further",
+     "wrong": [
+      "farer",
+      "more far",
+      "furthest"
+     ],
+     "rule": 1,
+     "hint": "far",
+     "alt": [
+      "farther"
+     ]
+    },
+    {
+     "id": "comp-21",
+     "en": "A dolphin is more intelligent than a fish.",
+     "fr": "Un dauphin est plus intelligent qu'un poisson.",
+     "gap": "than",
+     "wrong": [
+      "that",
+      "as",
+      "then"
+     ],
+     "rule": 2,
+     "tip": "Après un comparatif : than (jamais that ni then)."
+    },
+    {
+     "id": "comp-22",
+     "en": "Basketball players are usually taller than footballers.",
+     "fr": "Les basketteurs sont en général plus grands que les footballeurs.",
+     "gap": "taller",
+     "wrong": [
+      "more tall",
+      "tallest",
+      "tall"
+     ],
+     "rule": 0,
+     "hint": "tall"
+    },
+    {
+     "id": "comp-23",
+     "en": "My cat is the laziest animal in the house.",
+     "fr": "Mon chat est l'animal le plus paresseux de la maison.",
+     "gap": "laziest",
+     "wrong": [
+      "lazyest",
+      "most lazy",
+      "more lazy"
+     ],
+     "rule": 0,
+     "hint": "lazy"
+    },
+    {
+     "id": "comp-24",
+     "en": "Today's training was harder than usual.",
+     "fr": "L'entraînement d'aujourd'hui était plus dur que d'habitude.",
+     "gap": "harder",
+     "wrong": [
+      "more hard",
+      "hardest",
+      "hard"
+     ],
+     "rule": 0,
+     "hint": "hard"
+    },
+    {
+     "id": "comp-25",
+     "en": "She's the best swimmer in the club.",
+     "fr": "C'est la meilleure nageuse du club.",
+     "gap": "best",
+     "wrong": [
+      "goodest",
+      "most good",
+      "bestest"
+     ],
+     "rule": 1,
+     "hint": "good"
+    },
+    {
+     "id": "comp-26",
+     "en": "My old trainers weren't as comfortable as these.",
+     "fr": "Mes vieilles baskets n'étaient pas aussi confortables que celles-ci.",
+     "gap": "as comfortable as",
+     "wrong": [
+      "as comfortabler as",
+      "so comfortable than",
+      "as comfortable than"
+     ],
+     "rule": 2,
+     "hint": "comfortable"
+    },
+    {
+     "id": "comp-27",
+     "en": "Which is bigger, a hippo or a rhino?",
+     "fr": "Lequel est le plus gros, un hippopotame ou un rhinocéros ?",
+     "gap": "bigger",
+     "wrong": [
+      "more big",
+      "biggest",
+      "biger"
+     ],
+     "rule": 0,
+     "hint": "big",
+     "tip": "Entre deux choses, on utilise le comparatif : Which is bigger… ?",
+     "orders": [
+      "Which is bigger, a rhino or a hippo?"
+     ]
+    },
+    {
+     "id": "comp-28",
+     "en": "This race is longer than the last one.",
+     "fr": "Cette course est plus longue que la précédente.",
+     "gap": "longer",
+     "wrong": [
+      "more long",
+      "longest",
+      "long"
+     ],
+     "rule": 0,
+     "hint": "long"
+    },
+    {
+     "id": "comp-29",
+     "en": "He's as strong as an ox.",
+     "fr": "Il est fort comme un bœuf.",
+     "gap": "as strong as",
+     "wrong": [
+      "so strong than",
+      "as stronger as",
+      "as strong than"
+     ],
+     "rule": 2,
+     "hint": "strong"
+    },
+    {
+     "id": "comp-30",
+     "en": "Goalkeepers are the most important players.",
+     "fr": "Les gardiens de but sont les joueurs les plus importants.",
+     "gap": "most important",
+     "wrong": [
+      "importantest",
+      "most importanter",
+      "much important"
+     ],
+     "rule": 0,
+     "hint": "important"
+    }
+   ]
+  },
+  {
+   "id": "modals",
+   "title": "Pouvoir et devoir",
+   "rule": [
+    "can / can't : pouvoir, savoir faire. could : passé de can, ou demande polie (Could you… ?).",
+    "must / have to : obligation. mustn't : interdiction. don't have to : pas obligé.",
+    "should : conseil (You should rest). Après un modal : verbe de base, sans to ni -s."
+   ],
+   "items": [
+    {
+     "id": "mod-01",
+     "en": "I can't walk, my leg hurts.",
+     "fr": "Je ne peux pas marcher, j'ai mal à la jambe.",
+     "gap": "can't",
+     "wrong": [
+      "don't can",
+      "can't to",
+      "doesn't can"
+     ],
+     "rule": 0,
+     "alt": [
+      "cannot",
+      "can not"
+     ],
+     "orders": [
+      "My leg hurts, I can't walk."
+     ]
+    },
+    {
+     "id": "mod-02",
+     "en": "You should see a doctor.",
+     "fr": "Tu devrais voir un médecin.",
+     "gap": "should",
+     "wrong": [
+      "should to",
+      "shoulds",
+      "must to"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "mod-03",
+     "en": "You mustn't cross the road here.",
+     "fr": "Tu ne dois pas traverser la rue ici.",
+     "gap": "mustn't",
+     "wrong": [
+      "don't have to",
+      "mustn't to",
+      "don't must"
+     ],
+     "rule": 1,
+     "alt": [
+      "must not"
+     ],
+     "tip": "mustn't = interdiction. don't have to = pas obligé."
+    },
+    {
+     "id": "mod-04",
+     "en": "You don't have to pay for the bus.",
+     "fr": "Tu n'es pas obligé de payer le bus.",
+     "gap": "don't have to",
+     "wrong": [
+      "mustn't",
+      "haven't to",
+      "don't must"
+     ],
+     "rule": 1,
+     "alt": [
+      "do not have to"
+     ],
+     "tip": "don't have to = pas obligé. mustn't = interdiction."
+    },
+    {
+     "id": "mod-05",
+     "en": "Can you tell me the way to the station?",
+     "fr": "Tu peux m'indiquer le chemin de la gare ?",
+     "gap": "Can",
+     "wrong": [
+      "Do",
+      "Are",
+      "Does"
+     ],
+     "rule": 0
+    },
+    {
+     "id": "mod-06",
+     "en": "My grandmother could swim when she was young.",
+     "fr": "Ma grand-mère savait nager quand elle était jeune.",
+     "gap": "could",
+     "wrong": [
+      "can",
+      "could to",
+      "cans"
+     ],
+     "rule": 0,
+     "orders": [
+      "When she was young, my grandmother could swim."
+     ]
+    },
+    {
+     "id": "mod-07",
+     "en": "You have to turn left at the bank.",
+     "fr": "Tu dois tourner à gauche à la banque.",
+     "gap": "have to",
+     "wrong": [
+      "has to",
+      "must to",
+      "have"
+     ],
+     "rule": 1,
+     "alt": [
+      "must"
+     ]
+    },
+    {
+     "id": "mod-08",
+     "en": "She has to take her medicine every morning.",
+     "fr": "Elle doit prendre son médicament tous les matins.",
+     "gap": "has to",
+     "wrong": [
+      "have to",
+      "must to",
+      "has"
+     ],
+     "rule": 1,
+     "alt": [
+      "must"
+     ],
+     "tip": "Avec he, she, it : has to."
+    },
+    {
+     "id": "mod-09",
+     "en": "Could you speak more slowly, please?",
+     "fr": "Pourriez-vous parler plus lentement, s'il vous plaît ?",
+     "gap": "speak",
+     "wrong": [
+      "speaking",
+      "to speak",
+      "speaks"
+     ],
+     "rule": 2,
+     "hint": "speak",
+     "orders": [
+      "Please could you speak more slowly?",
+      "Could you please speak more slowly?"
+     ]
+    },
+    {
+     "id": "mod-10",
+     "en": "You shouldn't eat so many sweets.",
+     "fr": "Tu ne devrais pas manger autant de bonbons.",
+     "gap": "shouldn't",
+     "wrong": [
+      "don't should",
+      "shouldn't to",
+      "not should"
+     ],
+     "rule": 2,
+     "alt": [
+      "should not"
+     ]
+    },
+    {
+     "id": "mod-11",
+     "en": "You can't park your car here.",
+     "fr": "Tu ne peux pas garer ta voiture ici.",
+     "gap": "park",
+     "wrong": [
+      "parking",
+      "to park",
+      "parks"
+     ],
+     "rule": 2,
+     "hint": "park"
+    },
+    {
+     "id": "mod-12",
+     "en": "I couldn't sleep because of my toothache.",
+     "fr": "Je n'ai pas pu dormir à cause de mon mal de dents.",
+     "gap": "couldn't",
+     "wrong": [
+      "didn't can",
+      "couldn't to",
+      "wasn't can"
+     ],
+     "rule": 0,
+     "alt": [
+      "could not"
+     ]
+    },
+    {
+     "id": "mod-13",
+     "en": "Do you have to wear glasses?",
+     "fr": "Est-ce que tu dois porter des lunettes ?",
+     "gap": "Do",
+     "wrong": [
+      "Are",
+      "Does",
+      "Is"
+     ],
+     "rule": 1,
+     "tip": "Question avec have to : Do you have to… ?"
+    },
+    {
+     "id": "mod-14",
+     "en": "You must wash your hands before lunch.",
+     "fr": "Tu dois te laver les mains avant le déjeuner.",
+     "gap": "wash",
+     "wrong": [
+      "to wash",
+      "washing",
+      "washes"
+     ],
+     "rule": 2,
+     "hint": "wash"
+    },
+    {
+     "id": "mod-15",
+     "en": "Can we go to the museum tomorrow?",
+     "fr": "Est-ce qu'on peut aller au musée demain ?",
+     "gap": "go",
+     "wrong": [
+      "to go",
+      "going",
+      "goes"
+     ],
+     "rule": 2,
+     "hint": "go"
+    },
+    {
+     "id": "mod-16",
+     "en": "Tom hurt his back, so he can't play rugby.",
+     "fr": "Tom s'est fait mal au dos, alors il ne peut pas jouer au rugby.",
+     "gap": "play",
+     "wrong": [
+      "to play",
+      "playing",
+      "plays"
+     ],
+     "rule": 2,
+     "hint": "play"
+    },
+    {
+     "id": "mod-17",
+     "en": "You mustn't run near the swimming pool.",
+     "fr": "Il ne faut pas courir au bord de la piscine.",
+     "gap": "run",
+     "wrong": [
+      "to run",
+      "running",
+      "runs"
+     ],
+     "rule": 2,
+     "hint": "run"
+    },
+    {
+     "id": "mod-18",
+     "en": "Should I call an ambulance?",
+     "fr": "Est-ce que je devrais appeler une ambulance ?",
+     "gap": "Should",
+     "wrong": [
+      "Am",
+      "Does",
+      "Have"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "mod-19",
+     "en": "I had to stay in bed for three days.",
+     "fr": "J'ai dû rester au lit pendant trois jours.",
+     "gap": "had to",
+     "wrong": [
+      "musted",
+      "must to",
+      "had"
+     ],
+     "rule": 1,
+     "tip": "must n'a pas de passé : on dit had to (j'ai dû)."
+    },
+    {
+     "id": "mod-20",
+     "en": "What should I do?",
+     "fr": "Qu'est-ce que je devrais faire ?",
+     "gap": "should",
+     "wrong": [
+      "must to",
+      "am",
+      "does"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "mod-21",
+     "en": "Can you see the castle from here?",
+     "fr": "Tu peux voir le château d'ici ?",
+     "gap": "see",
+     "wrong": [
+      "seeing",
+      "to see",
+      "sees"
+     ],
+     "rule": 2,
+     "hint": "see"
+    },
+    {
+     "id": "mod-22",
+     "en": "Can you touch your toes?",
+     "fr": "Tu arrives à toucher tes orteils ?",
+     "gap": "Can",
+     "wrong": [
+      "Are",
+      "Does",
+      "Is"
+     ],
+     "rule": 0
+    },
+    {
+     "id": "mod-23",
+     "en": "You must stop at the red light.",
+     "fr": "Tu dois t'arrêter au feu rouge.",
+     "gap": "must",
+     "wrong": [
+      "must to",
+      "musts",
+      "mustn't"
+     ],
+     "rule": 1,
+     "alt": [
+      "have to"
+     ]
+    },
+    {
+     "id": "mod-24",
+     "en": "Could I borrow your pen?",
+     "fr": "Je pourrais emprunter ton stylo ?",
+     "gap": "borrow",
+     "wrong": [
+      "to borrow",
+      "borrowing",
+      "lend"
+     ],
+     "rule": 0,
+     "tip": "borrow = emprunter. lend = prêter."
+    },
+    {
+     "id": "mod-25",
+     "en": "You don't have to come if you're tired.",
+     "fr": "Tu n'es pas obligé de venir si tu es fatigué.",
+     "gap": "don't have to",
+     "wrong": [
+      "mustn't",
+      "haven't to",
+      "don't must"
+     ],
+     "rule": 1,
+     "alt": [
+      "do not have to"
+     ],
+     "orders": [
+      "If you're tired, you don't have to come."
+     ]
+    },
+    {
+     "id": "mod-26",
+     "en": "The doctor says I can go back to school.",
+     "fr": "Le médecin dit que je peux retourner à l'école.",
+     "gap": "can",
+     "wrong": [
+      "can to",
+      "cans",
+      "could to"
+     ],
+     "rule": 0
+    },
+    {
+     "id": "mod-27",
+     "en": "You should wear a helmet when you ride a bike.",
+     "fr": "Tu devrais porter un casque quand tu fais du vélo.",
+     "gap": "should",
+     "wrong": [
+      "should to",
+      "shoulds",
+      "shall to"
+     ],
+     "rule": 2,
+     "orders": [
+      "When you ride a bike, you should wear a helmet."
+     ]
+    },
+    {
+     "id": "mod-28",
+     "en": "Visitors mustn't touch the paintings.",
+     "fr": "Les visiteurs ne doivent pas toucher les tableaux.",
+     "gap": "mustn't",
+     "wrong": [
+      "don't have to",
+      "mustn't to",
+      "doesn't must"
+     ],
+     "rule": 1,
+     "alt": [
+      "must not"
+     ]
+    },
+    {
+     "id": "mod-29",
+     "en": "My little brother can't tie his shoelaces.",
+     "fr": "Mon petit frère ne sait pas faire ses lacets.",
+     "gap": "can't",
+     "wrong": [
+      "doesn't can",
+      "can't to",
+      "cans't"
+     ],
+     "rule": 0,
+     "alt": [
+      "cannot",
+      "can not"
+     ]
+    },
+    {
+     "id": "mod-30",
+     "en": "Do we have to change trains?",
+     "fr": "Est-ce qu'on doit changer de train ?",
+     "gap": "have to",
+     "wrong": [
+      "must",
+      "has to",
+      "having to"
+     ],
+     "rule": 1
+    }
+   ]
+  },
+  {
+   "id": "present-perfect",
+   "title": "Le present perfect",
+   "rule": [
+    "have / has + participe passé : expérience ou résultat, sans moment précis (I've seen it).",
+    "for + durée (for two years), since + point de départ (since 2020). Et : ever, never, already, yet.",
+    "Moment précis et fini (yesterday, last week, in 2020, When… ?) : prétérit."
+   ],
+   "items": [
+    {
+     "id": "pp-01",
+     "en": "I've never seen this film.",
+     "fr": "Je n'ai jamais vu ce film.",
+     "gap": "seen",
+     "wrong": [
+      "saw",
+      "see",
+      "seed"
+     ],
+     "rule": 0,
+     "hint": "see"
+    },
+    {
+     "id": "pp-02",
+     "en": "Have you ever played chess?",
+     "fr": "As-tu déjà joué aux échecs ?",
+     "gap": "played",
+     "wrong": [
+      "play",
+      "playing",
+      "plaied"
+     ],
+     "rule": 0,
+     "hint": "play"
+    },
+    {
+     "id": "pp-03",
+     "en": "She has lived here for five years.",
+     "fr": "Elle habite ici depuis cinq ans.",
+     "gap": "for",
+     "wrong": [
+      "since",
+      "during",
+      "from"
+     ],
+     "rule": 1,
+     "tip": "for + durée : for five years. since + point de départ : since 2020."
+    },
+    {
+     "id": "pp-04",
+     "en": "We've known each other since primary school.",
+     "fr": "Nous nous connaissons depuis l'école primaire.",
+     "gap": "since",
+     "wrong": [
+      "for",
+      "during",
+      "until"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "pp-05",
+     "en": "I watched a great documentary last night.",
+     "fr": "J'ai regardé un super documentaire hier soir.",
+     "gap": "watched",
+     "wrong": [
+      "have watched",
+      "has watched",
+      "watch"
+     ],
+     "rule": 2,
+     "hint": "watch",
+     "tip": "Avec last night, yesterday ou ago : prétérit."
+    },
+    {
+     "id": "pp-06",
+     "en": "Has your brother finished his game yet?",
+     "fr": "Est-ce que ton frère a déjà fini sa partie ?",
+     "gap": "yet",
+     "wrong": [
+      "still",
+      "since",
+      "for"
+     ],
+     "rule": 1,
+     "tip": "yet (déjà, encore) : à la fin des questions et des négations."
+    },
+    {
+     "id": "pp-07",
+     "en": "I've already read this book.",
+     "fr": "J'ai déjà lu ce livre.",
+     "gap": "already",
+     "wrong": [
+      "yet",
+      "ever",
+      "still"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "pp-08",
+     "en": "They haven't posted the video yet.",
+     "fr": "Ils n'ont pas encore publié la vidéo.",
+     "gap": "haven't",
+     "wrong": [
+      "hasn't",
+      "didn't",
+      "don't"
+     ],
+     "rule": 0,
+     "alt": [
+      "have not"
+     ]
+    },
+    {
+     "id": "pp-09",
+     "en": "How long have you had your phone?",
+     "fr": "Depuis combien de temps as-tu ton téléphone ?",
+     "gap": "had",
+     "wrong": [
+      "have",
+      "has",
+      "having"
+     ],
+     "rule": 1,
+     "hint": "have",
+     "tip": "Depuis combien de temps… ? = How long have you… ?"
+    },
+    {
+     "id": "pp-10",
+     "en": "My dad has broken the remote control.",
+     "fr": "Mon père a cassé la télécommande.",
+     "gap": "has broken",
+     "wrong": [
+      "has broke",
+      "have broken",
+      "is broken"
+     ],
+     "rule": 0,
+     "hint": "break",
+     "alt": [
+      "broke"
+     ]
+    },
+    {
+     "id": "pp-11",
+     "en": "Have you seen my headphones?",
+     "fr": "Tu as vu mon casque ?",
+     "gap": "seen",
+     "wrong": [
+      "saw",
+      "see",
+      "seeing"
+     ],
+     "rule": 0,
+     "hint": "see"
+    },
+    {
+     "id": "pp-12",
+     "en": "I've been a fan of this band since 2022.",
+     "fr": "Je suis fan de ce groupe depuis 2022.",
+     "gap": "since",
+     "wrong": [
+      "for",
+      "ago",
+      "during"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "pp-13",
+     "en": "We went to the cinema on Saturday.",
+     "fr": "Nous sommes allés au cinéma samedi.",
+     "gap": "went",
+     "wrong": [
+      "have gone",
+      "have been",
+      "has gone"
+     ],
+     "rule": 2,
+     "hint": "go"
+    },
+    {
+     "id": "pp-14",
+     "en": "She's never been to a concert.",
+     "fr": "Elle n'est jamais allée à un concert.",
+     "gap": "been",
+     "wrong": [
+      "went",
+      "go",
+      "was"
+     ],
+     "rule": 0,
+     "tip": "been to = être déjà allé quelque part : I've been to London."
+    },
+    {
+     "id": "pp-15",
+     "en": "Have you finished your homework? Yes, I have.",
+     "fr": "Tu as fini tes devoirs ? Oui.",
+     "gap": "have",
+     "wrong": [
+      "did",
+      "do",
+      "am"
+     ],
+     "rule": 0,
+     "tip": "Réponse courte : Yes, I have. / No, I haven't."
+    },
+    {
+     "id": "pp-16",
+     "en": "I've just downloaded a new app.",
+     "fr": "Je viens de télécharger une nouvelle appli.",
+     "gap": "just",
+     "wrong": [
+      "yet",
+      "ever",
+      "since"
+     ],
+     "rule": 1,
+     "tip": "just = venir de : I've just eaten (je viens de manger)."
+    },
+    {
+     "id": "pp-17",
+     "en": "How many times have you watched this series?",
+     "fr": "Combien de fois as-tu regardé cette série ?",
+     "gap": "watched",
+     "wrong": [
+      "watch",
+      "watching",
+      "did watch"
+     ],
+     "rule": 0,
+     "hint": "watch"
+    },
+    {
+     "id": "pp-18",
+     "en": "I lost my phone two days ago.",
+     "fr": "J'ai perdu mon téléphone il y a deux jours.",
+     "gap": "lost",
+     "wrong": [
+      "have lost",
+      "has lost",
+      "losed"
+     ],
+     "rule": 2,
+     "hint": "lose"
+    },
+    {
+     "id": "pp-19",
+     "en": "My cousin has played the guitar for six years.",
+     "fr": "Mon cousin joue de la guitare depuis six ans.",
+     "gap": "has played",
+     "wrong": [
+      "plays",
+      "is playing",
+      "have played"
+     ],
+     "rule": 1,
+     "hint": "play",
+     "alt": [
+      "has been playing"
+     ],
+     "tip": "Français : présent + depuis. Anglais : present perfect + for ou since."
+    },
+    {
+     "id": "pp-20",
+     "en": "Have you ever been to a theme park?",
+     "fr": "Es-tu déjà allé dans un parc d'attractions ?",
+     "gap": "ever",
+     "wrong": [
+      "yet",
+      "since",
+      "for"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "pp-21",
+     "en": "I haven't spoken to her since Monday.",
+     "fr": "Je ne lui ai pas parlé depuis lundi.",
+     "gap": "spoken",
+     "wrong": [
+      "spoke",
+      "speak",
+      "speaked"
+     ],
+     "rule": 0,
+     "hint": "speak"
+    },
+    {
+     "id": "pp-22",
+     "en": "When did you start the game?",
+     "fr": "Quand as-tu commencé la partie ?",
+     "gap": "did",
+     "wrong": [
+      "have",
+      "has",
+      "are"
+     ],
+     "rule": 2,
+     "tip": "Question avec When : prétérit (When did you… ?)."
+    },
+    {
+     "id": "pp-23",
+     "en": "We've been here since ten o'clock.",
+     "fr": "Nous sommes ici depuis dix heures.",
+     "gap": "We've been",
+     "wrong": [
+      "We're",
+      "We were",
+      "We has been"
+     ],
+     "rule": 1,
+     "alt": [
+      "We have been"
+     ]
+    },
+    {
+     "id": "pp-24",
+     "en": "Have you ever eaten sushi?",
+     "fr": "As-tu déjà mangé des sushis ?",
+     "gap": "eaten",
+     "wrong": [
+      "ate",
+      "eat",
+      "eated"
+     ],
+     "rule": 0,
+     "hint": "eat"
+    },
+    {
+     "id": "pp-25",
+     "en": "Nala has eaten my slipper!",
+     "fr": "Nala a mangé mon chausson !",
+     "gap": "has eaten",
+     "wrong": [
+      "have eaten",
+      "has ate",
+      "is eaten"
+     ],
+     "rule": 0,
+     "hint": "eat",
+     "alt": [
+      "ate"
+     ]
+    },
+    {
+     "id": "pp-26",
+     "en": "I've had this video game since Christmas.",
+     "fr": "J'ai ce jeu vidéo depuis Noël.",
+     "gap": "had",
+     "wrong": [
+      "have",
+      "has",
+      "got"
+     ],
+     "rule": 1,
+     "hint": "have"
+    },
+    {
+     "id": "pp-27",
+     "en": "Last year, we visited a film studio.",
+     "fr": "L'année dernière, nous avons visité un studio de cinéma.",
+     "gap": "visited",
+     "wrong": [
+      "have visited",
+      "has visited",
+      "visit"
+     ],
+     "rule": 2,
+     "hint": "visit",
+     "orders": [
+      "We visited a film studio last year."
+     ]
+    },
+    {
+     "id": "pp-28",
+     "en": "She hasn't answered my message yet.",
+     "fr": "Elle n'a pas encore répondu à mon message.",
+     "gap": "answered",
+     "wrong": [
+      "answer",
+      "answers",
+      "answer to"
+     ],
+     "rule": 0,
+     "hint": "answer"
+    },
+    {
+     "id": "pp-29",
+     "en": "Have you heard their new song?",
+     "fr": "Tu as entendu leur nouvelle chanson ?",
+     "gap": "heard",
+     "wrong": [
+      "hear",
+      "heared",
+      "hearing"
+     ],
+     "rule": 0,
+     "hint": "hear"
+    },
+    {
+     "id": "pp-30",
+     "en": "This is the first time I've played this game.",
+     "fr": "C'est la première fois que je joue à ce jeu.",
+     "gap": "I've played",
+     "wrong": [
+      "I play",
+      "I'm playing",
+      "I'm play"
+     ],
+     "rule": 0,
+     "alt": [
+      "I have played"
+     ],
+     "tip": "This is the first time + present perfect (en français : présent)."
+    }
+   ]
+  },
+  {
+   "id": "conditional",
+   "title": "Si… et would",
+   "rule": [
+    "If + présent, will + verbe : ce qui arrivera si… (If it rains, I'll stay at home).",
+    "If + prétérit, would + verbe : situation imaginaire (If I were rich, I would travel).",
+    "would like = voudrais. If I were you, I'd… : pour conseiller. Jamais will ni would après if."
+   ],
+   "items": [
+    {
+     "id": "cond-01",
+     "en": "If you work hard, you'll pass your exams.",
+     "fr": "Si tu travailles dur, tu réussiras tes examens.",
+     "gap": "work",
+     "wrong": [
+      "will work",
+      "worked",
+      "works"
+     ],
+     "rule": 0,
+     "hint": "work",
+     "tip": "Après if, pas de will : If you work hard…",
+     "orders": [
+      "You'll pass your exams if you work hard."
+     ]
+    },
+    {
+     "id": "cond-02",
+     "en": "If I were rich, I would buy a big house.",
+     "fr": "Si j'étais riche, j'achèterais une grande maison.",
+     "gap": "would",
+     "wrong": [
+      "will",
+      "would to",
+      "am"
+     ],
+     "rule": 1,
+     "orders": [
+      "I would buy a big house if I were rich."
+     ]
+    },
+    {
+     "id": "cond-03",
+     "en": "If I had more time, I'd learn the guitar.",
+     "fr": "Si j'avais plus de temps, j'apprendrais la guitare.",
+     "gap": "had",
+     "wrong": [
+      "have",
+      "would have",
+      "will have"
+     ],
+     "rule": 1,
+     "hint": "have",
+     "orders": [
+      "I'd learn the guitar if I had more time."
+     ]
+    },
+    {
+     "id": "cond-04",
+     "en": "I'd like to be a vet.",
+     "fr": "J'aimerais être vétérinaire.",
+     "gap": "I'd like",
+     "wrong": [
+      "I'd liked",
+      "I'll like",
+      "I'd likes"
+     ],
+     "rule": 2,
+     "alt": [
+      "I would like"
+     ]
+    },
+    {
+     "id": "cond-05",
+     "en": "If I were you, I'd talk to the teacher.",
+     "fr": "À ta place, je parlerais au professeur.",
+     "gap": "were",
+     "wrong": [
+      "am",
+      "will be",
+      "would be"
+     ],
+     "rule": 2,
+     "alt": [
+      "was"
+     ],
+     "orders": [
+      "I'd talk to the teacher if I were you."
+     ]
+    },
+    {
+     "id": "cond-06",
+     "en": "She would be happier if she had a dog.",
+     "fr": "Elle serait plus heureuse si elle avait un chien.",
+     "gap": "would be",
+     "wrong": [
+      "will be",
+      "would",
+      "is"
+     ],
+     "rule": 1,
+     "orders": [
+      "If she had a dog, she would be happier."
+     ]
+    },
+    {
+     "id": "cond-07",
+     "en": "What would you do if you won the lottery?",
+     "fr": "Que ferais-tu si tu gagnais au loto ?",
+     "gap": "won",
+     "wrong": [
+      "win",
+      "would win",
+      "wins"
+     ],
+     "rule": 1,
+     "hint": "win"
+    },
+    {
+     "id": "cond-08",
+     "en": "If it's sunny tomorrow, we'll go to the beach.",
+     "fr": "S'il fait beau demain, nous irons à la plage.",
+     "gap": "we'll go",
+     "wrong": [
+      "we go",
+      "we would go",
+      "we went"
+     ],
+     "rule": 0,
+     "alt": [
+      "we will go"
+     ],
+     "orders": [
+      "We'll go to the beach if it's sunny tomorrow."
+     ]
+    },
+    {
+     "id": "cond-09",
+     "en": "I would be scared if I saw a ghost.",
+     "fr": "J'aurais peur si je voyais un fantôme.",
+     "gap": "saw",
+     "wrong": [
+      "see",
+      "would see",
+      "seen"
+     ],
+     "rule": 1,
+     "hint": "see",
+     "orders": [
+      "If I saw a ghost, I would be scared."
+     ]
+    },
+    {
+     "id": "cond-10",
+     "en": "Would you like to work in a hospital?",
+     "fr": "Aimerais-tu travailler dans un hôpital ?",
+     "gap": "Would",
+     "wrong": [
+      "Are",
+      "Does",
+      "Have"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "cond-11",
+     "en": "If you don't hurry, you'll miss the bus.",
+     "fr": "Si tu ne te dépêches pas, tu vas rater le bus.",
+     "gap": "don't hurry",
+     "wrong": [
+      "won't hurry",
+      "didn't hurry",
+      "doesn't hurry"
+     ],
+     "rule": 0,
+     "hint": "hurry",
+     "alt": [
+      "do not hurry"
+     ],
+     "orders": [
+      "You'll miss the bus if you don't hurry."
+     ]
+    },
+    {
+     "id": "cond-12",
+     "en": "I'd be a firefighter if I were braver.",
+     "fr": "Je serais pompier si j'étais plus courageux.",
+     "gap": "were",
+     "wrong": [
+      "am",
+      "would be",
+      "be"
+     ],
+     "rule": 1,
+     "alt": [
+      "was"
+     ],
+     "orders": [
+      "If I were braver, I'd be a firefighter."
+     ]
+    },
+    {
+     "id": "cond-13",
+     "en": "If I lose my keys, my mum will be angry.",
+     "fr": "Si je perds mes clés, ma mère sera en colère.",
+     "gap": "lose",
+     "wrong": [
+      "will lose",
+      "lost",
+      "loose"
+     ],
+     "rule": 0,
+     "hint": "lose",
+     "orders": [
+      "My mum will be angry if I lose my keys."
+     ]
+    },
+    {
+     "id": "cond-14",
+     "en": "He would feel better if he slept more.",
+     "fr": "Il se sentirait mieux s'il dormait plus.",
+     "gap": "slept",
+     "wrong": [
+      "sleeps",
+      "would sleep",
+      "sleeped"
+     ],
+     "rule": 1,
+     "hint": "sleep",
+     "orders": [
+      "If he slept more, he would feel better."
+     ]
+    },
+    {
+     "id": "cond-15",
+     "en": "What would you like to do later?",
+     "fr": "Qu'est-ce que tu aimerais faire plus tard ?",
+     "gap": "would",
+     "wrong": [
+      "will",
+      "are",
+      "does"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "cond-16",
+     "en": "If I see Tom, I'll tell him.",
+     "fr": "Si je vois Tom, je le lui dirai.",
+     "gap": "I'll tell",
+     "wrong": [
+      "I tell",
+      "I would tell",
+      "I told"
+     ],
+     "rule": 0,
+     "alt": [
+      "I will tell"
+     ]
+    },
+    {
+     "id": "cond-17",
+     "en": "If I could fly, I would visit every country.",
+     "fr": "Si je pouvais voler, je visiterais tous les pays.",
+     "gap": "could",
+     "wrong": [
+      "can",
+      "would can",
+      "will can"
+     ],
+     "rule": 1,
+     "orders": [
+      "I would visit every country if I could fly."
+     ]
+    },
+    {
+     "id": "cond-18",
+     "en": "I wouldn't like to be a dentist.",
+     "fr": "Je n'aimerais pas être dentiste.",
+     "gap": "wouldn't",
+     "wrong": [
+      "won't",
+      "wouldn't to",
+      "not would"
+     ],
+     "rule": 2,
+     "alt": [
+      "would not"
+     ]
+    },
+    {
+     "id": "cond-19",
+     "en": "She'll be disappointed if she doesn't win.",
+     "fr": "Elle sera déçue si elle ne gagne pas.",
+     "gap": "doesn't win",
+     "wrong": [
+      "won't win",
+      "didn't win",
+      "don't win"
+     ],
+     "rule": 0,
+     "hint": "win",
+     "alt": [
+      "does not win"
+     ],
+     "orders": [
+      "If she doesn't win, she'll be disappointed."
+     ]
+    },
+    {
+     "id": "cond-20",
+     "en": "If we had a garden, we'd grow vegetables.",
+     "fr": "Si nous avions un jardin, nous ferions pousser des légumes.",
+     "gap": "we'd",
+     "wrong": [
+      "we'll",
+      "we",
+      "we'd to"
+     ],
+     "rule": 1,
+     "alt": [
+      "we would"
+     ],
+     "orders": [
+      "We'd grow vegetables if we had a garden."
+     ]
+    },
+    {
+     "id": "cond-21",
+     "en": "I'd love to be an actor.",
+     "fr": "J'adorerais être acteur.",
+     "gap": "love",
+     "wrong": [
+      "loved",
+      "loving",
+      "loves"
+     ],
+     "rule": 2,
+     "hint": "love"
+    },
+    {
+     "id": "cond-22",
+     "en": "You'll feel better if you eat something.",
+     "fr": "Tu te sentiras mieux si tu manges quelque chose.",
+     "gap": "eat",
+     "wrong": [
+      "will eat",
+      "ate",
+      "eats"
+     ],
+     "rule": 0,
+     "hint": "eat",
+     "orders": [
+      "If you eat something, you'll feel better."
+     ]
+    },
+    {
+     "id": "cond-23",
+     "en": "If I were a teacher, I would never give homework.",
+     "fr": "Si j'étais professeur, je ne donnerais jamais de devoirs.",
+     "gap": "give",
+     "wrong": [
+      "gave",
+      "to give",
+      "gives"
+     ],
+     "rule": 1,
+     "hint": "give",
+     "orders": [
+      "I would never give homework if I were a teacher."
+     ]
+    },
+    {
+     "id": "cond-24",
+     "en": "If you need help, I'll be there.",
+     "fr": "Si tu as besoin d'aide, je serai là.",
+     "gap": "need",
+     "wrong": [
+      "will need",
+      "needed",
+      "needs"
+     ],
+     "rule": 0,
+     "hint": "need",
+     "orders": [
+      "I'll be there if you need help."
+     ]
+    },
+    {
+     "id": "cond-25",
+     "en": "If I were you, I'd apologise.",
+     "fr": "À ta place, je m'excuserais.",
+     "gap": "I'd",
+     "wrong": [
+      "I'll",
+      "I",
+      "I'm"
+     ],
+     "rule": 2,
+     "alt": [
+      "I would"
+     ],
+     "orders": [
+      "I'd apologise if I were you."
+     ]
+    },
+    {
+     "id": "cond-26",
+     "en": "My parents would be proud if I became a doctor.",
+     "fr": "Mes parents seraient fiers si je devenais médecin.",
+     "gap": "became",
+     "wrong": [
+      "become",
+      "would become",
+      "becomed"
+     ],
+     "rule": 1,
+     "hint": "become",
+     "orders": [
+      "If I became a doctor, my parents would be proud."
+     ]
+    },
+    {
+     "id": "cond-27",
+     "en": "If it rains, the match will be cancelled.",
+     "fr": "S'il pleut, le match sera annulé.",
+     "gap": "rains",
+     "wrong": [
+      "will rain",
+      "rained",
+      "rain"
+     ],
+     "rule": 0,
+     "hint": "rain",
+     "orders": [
+      "The match will be cancelled if it rains."
+     ]
+    },
+    {
+     "id": "cond-28",
+     "en": "Would you be angry if I borrowed your bike?",
+     "fr": "Tu serais fâché si j'empruntais ton vélo ?",
+     "gap": "borrowed",
+     "wrong": [
+      "borrow",
+      "would borrow",
+      "lent"
+     ],
+     "rule": 1,
+     "hint": "borrow"
+    },
+    {
+     "id": "cond-29",
+     "en": "I would be so excited if I met my favourite singer.",
+     "fr": "Je serais super content si je rencontrais mon chanteur préféré.",
+     "gap": "met",
+     "wrong": [
+      "meet",
+      "would meet",
+      "meeted"
+     ],
+     "rule": 1,
+     "hint": "meet",
+     "orders": [
+      "If I met my favourite singer, I would be so excited."
+     ]
+    },
+    {
+     "id": "cond-30",
+     "en": "If you finish early, you can go home.",
+     "fr": "Si tu finis tôt, tu pourras rentrer chez toi.",
+     "gap": "finish",
+     "wrong": [
+      "will finish",
+      "finished",
+      "finishes"
+     ],
+     "rule": 0,
+     "hint": "finish",
+     "orders": [
+      "You can go home if you finish early."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "passive",
+   "title": "Le passif",
+   "rule": [
+    "Passif : be + participe passé. On parle de ce qui subit l'action (The tree was cut down).",
+    "Le temps se voit sur be : is / are (présent), was / were (prétérit), will be (futur).",
+    "Celui qui fait l'action vient après by (painted by my grandmother). Souvent, on ne le dit pas."
+   ],
+   "items": [
+    {
+     "id": "pass-01",
+     "en": "English is spoken in many countries.",
+     "fr": "L'anglais est parlé dans beaucoup de pays.",
+     "gap": "spoken",
+     "wrong": [
+      "spoke",
+      "speak",
+      "speaked"
+     ],
+     "rule": 0,
+     "hint": "speak"
+    },
+    {
+     "id": "pass-02",
+     "en": "This forest was planted a hundred years ago.",
+     "fr": "Cette forêt a été plantée il y a cent ans.",
+     "gap": "was planted",
+     "wrong": [
+      "is planted",
+      "was plant",
+      "planted"
+     ],
+     "rule": 1,
+     "hint": "plant"
+    },
+    {
+     "id": "pass-03",
+     "en": "Christmas is celebrated on 25 December.",
+     "fr": "Noël est fêté le 25 décembre.",
+     "gap": "is celebrated",
+     "wrong": [
+      "celebrates",
+      "is celebrate",
+      "was celebrate"
+     ],
+     "rule": 0,
+     "hint": "celebrate"
+    },
+    {
+     "id": "pass-04",
+     "en": "The windows were broken by the storm.",
+     "fr": "Les fenêtres ont été cassées par la tempête.",
+     "gap": "were broken",
+     "wrong": [
+      "was broken",
+      "were broke",
+      "broke"
+     ],
+     "rule": 1,
+     "hint": "break"
+    },
+    {
+     "id": "pass-05",
+     "en": "This cake was made by my grandmother.",
+     "fr": "Ce gâteau a été fait par ma grand-mère.",
+     "gap": "by",
+     "wrong": [
+      "of",
+      "from",
+      "to"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "pass-06",
+     "en": "Plastic bottles can be recycled.",
+     "fr": "Les bouteilles en plastique peuvent être recyclées.",
+     "gap": "be recycled",
+     "wrong": [
+      "recycled",
+      "be recycle",
+      "being recycled"
+     ],
+     "rule": 0,
+     "hint": "recycle",
+     "tip": "Après un modal : be + participe passé (can be recycled)."
+    },
+    {
+     "id": "pass-07",
+     "en": "The rubbish is collected every Monday.",
+     "fr": "Les poubelles sont ramassées tous les lundis.",
+     "gap": "collected",
+     "wrong": [
+      "collect",
+      "collecting",
+      "collects"
+     ],
+     "rule": 0,
+     "hint": "collect"
+    },
+    {
+     "id": "pass-08",
+     "en": "Fireworks were set off at midnight.",
+     "fr": "Des feux d'artifice ont été tirés à minuit.",
+     "gap": "were",
+     "wrong": [
+      "was",
+      "did",
+      "be"
+     ],
+     "rule": 1,
+     "orders": [
+      "At midnight, fireworks were set off."
+     ]
+    },
+    {
+     "id": "pass-09",
+     "en": "The pyramids were built thousands of years ago.",
+     "fr": "Les pyramides ont été construites il y a des milliers d'années.",
+     "gap": "built",
+     "wrong": [
+      "build",
+      "builded",
+      "building"
+     ],
+     "rule": 0,
+     "hint": "build",
+     "orders": [
+      "Thousands of years ago, the pyramids were built."
+     ]
+    },
+    {
+     "id": "pass-10",
+     "en": "Many animals are threatened by pollution.",
+     "fr": "Beaucoup d'animaux sont menacés par la pollution.",
+     "gap": "are threatened",
+     "wrong": [
+      "threaten",
+      "is threatened",
+      "are threaten"
+     ],
+     "rule": 1,
+     "hint": "threaten"
+    },
+    {
+     "id": "pass-11",
+     "en": "Was this photo taken in Scotland?",
+     "fr": "Est-ce que cette photo a été prise en Écosse ?",
+     "gap": "taken",
+     "wrong": [
+      "took",
+      "take",
+      "taked"
+     ],
+     "rule": 0,
+     "hint": "take"
+    },
+    {
+     "id": "pass-12",
+     "en": "A new school will be built next year.",
+     "fr": "Une nouvelle école sera construite l'année prochaine.",
+     "gap": "will be built",
+     "wrong": [
+      "will built",
+      "was built",
+      "will be build"
+     ],
+     "rule": 1,
+     "hint": "build"
+    },
+    {
+     "id": "pass-13",
+     "en": "Pumpkins are carved for Halloween.",
+     "fr": "On sculpte des citrouilles pour Halloween.",
+     "gap": "carved",
+     "wrong": [
+      "carve",
+      "carving",
+      "carves"
+     ],
+     "rule": 0,
+     "hint": "carve",
+     "tip": "Le français dit souvent « on » : on sculpte des citrouilles → pumpkins are carved."
+    },
+    {
+     "id": "pass-14",
+     "en": "The song was written by a fifteen-year-old girl.",
+     "fr": "La chanson a été écrite par une fille de quinze ans.",
+     "gap": "written",
+     "wrong": [
+      "wrote",
+      "writed",
+      "write"
+     ],
+     "rule": 0,
+     "hint": "write"
+    },
+    {
+     "id": "pass-15",
+     "en": "Thousands of trees are cut down every year.",
+     "fr": "Des milliers d'arbres sont abattus chaque année.",
+     "gap": "are cut down",
+     "wrong": [
+      "are cutted down",
+      "cut down",
+      "is cut down"
+     ],
+     "rule": 1,
+     "hint": "cut down"
+    },
+    {
+     "id": "pass-16",
+     "en": "Presents are opened on Christmas morning.",
+     "fr": "Les cadeaux sont ouverts le matin de Noël.",
+     "gap": "opened",
+     "wrong": [
+      "opening",
+      "opens",
+      "openned"
+     ],
+     "rule": 0,
+     "hint": "open"
+    },
+    {
+     "id": "pass-17",
+     "en": "Was the castle destroyed during the war?",
+     "fr": "Est-ce que le château a été détruit pendant la guerre ?",
+     "gap": "Was",
+     "wrong": [
+      "Did",
+      "Has",
+      "Is"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "pass-18",
+     "en": "Our house was damaged by the flood.",
+     "fr": "Notre maison a été abîmée par l'inondation.",
+     "gap": "damaged",
+     "wrong": [
+      "damage",
+      "damaging",
+      "damages"
+     ],
+     "rule": 0,
+     "hint": "damage"
+    },
+    {
+     "id": "pass-19",
+     "en": "Glass bottles are made from sand.",
+     "fr": "Les bouteilles en verre sont fabriquées à partir de sable.",
+     "gap": "are made",
+     "wrong": [
+      "make",
+      "are make",
+      "is made"
+     ],
+     "rule": 1,
+     "hint": "make"
+    },
+    {
+     "id": "pass-20",
+     "en": "The dog was found by a little girl.",
+     "fr": "Le chien a été retrouvé par une petite fille.",
+     "gap": "found",
+     "wrong": [
+      "find",
+      "finded",
+      "founded"
+     ],
+     "rule": 0,
+     "hint": "find"
+    },
+    {
+     "id": "pass-21",
+     "en": "Where were these photos taken?",
+     "fr": "Où ces photos ont-elles été prises ?",
+     "gap": "were",
+     "wrong": [
+      "was",
+      "did",
+      "have"
+     ],
+     "rule": 1
+    },
+    {
+     "id": "pass-22",
+     "en": "Turkey is usually eaten at Christmas.",
+     "fr": "En général, on mange de la dinde à Noël.",
+     "gap": "eaten",
+     "wrong": [
+      "ate",
+      "eat",
+      "eated"
+     ],
+     "rule": 0,
+     "hint": "eat"
+    },
+    {
+     "id": "pass-23",
+     "en": "Dinner will be served at eight.",
+     "fr": "Le dîner sera servi à huit heures.",
+     "gap": "will be served",
+     "wrong": [
+      "will served",
+      "will be serve",
+      "will serving"
+     ],
+     "rule": 1,
+     "hint": "serve"
+    },
+    {
+     "id": "pass-24",
+     "en": "The mountains are covered with snow.",
+     "fr": "Les montagnes sont couvertes de neige.",
+     "gap": "covered",
+     "wrong": [
+      "cover",
+      "covering",
+      "covers"
+     ],
+     "rule": 0,
+     "hint": "cover"
+    },
+    {
+     "id": "pass-25",
+     "en": "Was the fire started by a cigarette?",
+     "fr": "Est-ce que l'incendie a été provoqué par une cigarette ?",
+     "gap": "by",
+     "wrong": [
+      "of",
+      "for",
+      "to"
+     ],
+     "rule": 2
+    },
+    {
+     "id": "pass-26",
+     "en": "The tickets were sold in ten minutes.",
+     "fr": "Les billets ont été vendus en dix minutes.",
+     "gap": "sold",
+     "wrong": [
+      "selled",
+      "sell",
+      "sale"
+     ],
+     "rule": 0,
+     "hint": "sell"
+    },
+    {
+     "id": "pass-27",
+     "en": "This bridge was designed by a famous architect.",
+     "fr": "Ce pont a été conçu par un architecte célèbre.",
+     "gap": "was designed",
+     "wrong": [
+      "designed",
+      "is design",
+      "was design"
+     ],
+     "rule": 1,
+     "hint": "design"
+    },
+    {
+     "id": "pass-28",
+     "en": "Eggs are hidden in the garden at Easter.",
+     "fr": "On cache des œufs dans le jardin à Pâques.",
+     "gap": "hidden",
+     "wrong": [
+      "hid",
+      "hide",
+      "hided"
+     ],
+     "rule": 0,
+     "hint": "hide",
+     "orders": [
+      "At Easter, eggs are hidden in the garden."
+     ]
+    },
+    {
+     "id": "pass-29",
+     "en": "Rubbish shouldn't be left on the beach.",
+     "fr": "Il ne faut pas laisser de déchets sur la plage.",
+     "gap": "be left",
+     "wrong": [
+      "left",
+      "be leave",
+      "being left"
+     ],
+     "rule": 0,
+     "hint": "leave"
+    },
+    {
+     "id": "pass-30",
+     "en": "The cards were sent by our cousins in Canada.",
+     "fr": "Les cartes ont été envoyées par nos cousins au Canada.",
+     "gap": "were sent",
+     "wrong": [
+      "was sent",
+      "were send",
+      "sent"
+     ],
+     "rule": 1,
+     "hint": "send"
+    }
+   ]
   }
  ]
 }

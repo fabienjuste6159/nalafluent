@@ -214,8 +214,8 @@
     const G = flattenGrammar(grammar);
     const Gi = (id) => G.find((g) => g.id === id);
     const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    check('Grammaire : un chapitre par niveau, dans l\'ordre des niveaux (identifiants de levels.json)',
-      grammar.chapters.length >= 1 && grammar.chapters.every((c, i) => c.id === levels[i].grammar && c.title));
+    check('Grammaire : un chapitre pour chacun des 10 niveaux, dans l\'ordre (identifiants de levels.json)',
+      grammar.chapters.length === levels.length && grammar.chapters.every((c, i) => c.id === levels[i].grammar && c.title));
     check('Grammaire : 30 phrases par chapitre, un rappel de 3 lignes au plus (100 signes par ligne)',
       grammar.chapters.every((c) => c.items.length === 30 && c.rule.length >= 1 && c.rule.length <= 3 && c.rule.every((r) => r.length <= 100)));
     check('Grammaire : identifiants uniques', new Set(G.map((g) => g.id)).size === G.length);
@@ -248,6 +248,10 @@
       checkGap("doesn't", p03) && checkGap('does not', p03) && checkGap('Does not.', p03) && checkGap('doesn’t', p03) && !checkGap("don't", p03) && !checkGap('', p03));
     check('Trou : « Why do not you… » refusé (forme longue seulement là où elle est juste)', !checkGap('do not', Gi('ques-23')) && checkGap("don't", Gi('ques-23')));
     check('Trou : Which et What acceptés pour « Quelle matière… »', checkGap('which', Gi('ques-05')) && checkGap('What', Gi('ques-05')));
+    check('Trou : cannot et can not pour can\'t, I will pour I\'ll, Why did not you refusé',
+      checkGap('cannot', Gi('mod-01')) && checkGap('can not', Gi('mod-01')) && checkGap('I will', Gi('fut-03')) && checkGap("didn't", Gi('past-30')) && !checkGap('did not', Gi('past-30')));
+    check('Étiquettes : jours, fêtes et villes gardent leur majuscule (Christmas, New York)',
+      tiles(Gi('pass-03').en)[0] === 'Christmas' && tiles(Gi('fut-10').en).join(' ') === "she's going to fly to New York on Friday" && tiles(Gi('pass-22').en)[0] === 'turkey');
     const p01 = Gi('pres-01');
     check('Étiquettes : sans ponctuation, minuscule au début, I, Tom et TV gardent leur majuscule',
       tiles(Gi('pres-02').en).join(' ') === 'look the baby is sleeping in the bedroom' && tiles(Gi('pres-05').en)[1] === 'Tom'
@@ -259,6 +263,12 @@
     check('Ordre : l\'autre ordre juste accepté (They\'re playing cards, they aren\'t watching TV)',
       checkOrder("they're playing cards they aren't watching TV".split(' '), Gi('pres-28')) && !checkOrder(['TV'], Gi('pres-28')));
     check('Ordre : pas de complément de temps déplacé dans une question', frontedTime(Gi('ques-22').en) === null);
+    check('Ordre : yesterday, last Saturday, two days ago, a hundred years ago aussi devant',
+      frontedTime(Gi('past-01').en) === 'yesterday It rained all day.' && frontedTime(Gi('past-05').en) === 'last Saturday My sister bought a red dress.'
+      && checkOrder('two days ago I lost my phone'.split(' '), Gi('pp-18')) && frontedTime(Gi('pass-02').en) === 'a hundred years ago This forest was planted.');
+    check('Ordre : pas de complément déplacé quand il dépend du mot d\'avant (than last year, since last week, until now)',
+      frontedTime(Gi('comp-09').en) === null && frontedTime('I have lived here since last week.') === null && frontedTime('We waited until now.') === null
+      && frontedTime(Gi('pp-21').en) === null);
     const ts = tileSet(p01, { trap: true }), ts0 = tileSet(p01);
     check('Étiquettes : toutes les bonnes, plus une forme fausse en piège en révision',
       ts0.slice().sort().join() === tiles(p01.en).slice().sort().join() && ts.length === ts0.length + 1 && ts.filter((t) => !tiles(p01.en).includes(t)).every((t) => p01.wrong.includes(t)));
@@ -311,8 +321,8 @@
     assignLevels(levels, VL, WL, GG);
     const GL = (en) => WL.find((w) => w.en === en).gl;
     check('Niveaux : kitchen au niveau 1 (maison), pencil case au niveau 2 (école)', GL('kitchen') === 1 && GL('pencil case') === 2);
-    check('Niveaux : le présent au niveau 1, les questions au 2, les quantités au 3',
-      GG.filter((g) => g.chapter === 'present').every((g) => g.gl === 1) && GG.filter((g) => g.chapter === 'questions').every((g) => g.gl === 2) && GG.filter((g) => g.chapter === 'quantifiers').every((g) => g.gl === 3));
+    check('Niveaux : le présent au niveau 1, les questions au 2… le passif au 10, 30 phrases par niveau',
+      levels.every((l) => GG.filter((g) => g.chapter === l.grammar).every((g) => g.gl === l.n) && GG.filter((g) => g.gl === l.n).length === 30));
     const q1 = pickDaily(dailyPools(VL, WL, GG), empty(), d, { rank: rankFor(1) });
     check('Niveau 1, première séance : 3 verbes, 4 phrases, 3 mots, tous du niveau 1', q1.length === 10 && count(q1, 'verb') === 3 && count(q1, 'gram') === 4 && q1.every((x) => x.item.gl === 1 && x.kind === 'new'));
     check('Niveau 1 : les phrases arrivent règle par règle (d\'abord le présent simple)', q1.filter((x) => x.mod === 'gram').every((x) => x.item.rule === 0));
@@ -335,7 +345,10 @@
     const boss = pickBoss(1, VL, WL, GG);
     check('Défi du niveau : 15 questions différentes, 4 verbes, 5 phrases et 6 mots, tous du niveau', boss.length === 15 && new Set(boss.map((x) => x.item)).size === 15
       && count(boss, 'verb') === 4 && count(boss, 'gram') === 5 && count(boss, 'word') === 6 && boss.every((x) => x.item.gl === 1 && x.kind === 'review'));
-    const boss4 = pickBoss(4, VL, WL, GG);
+    const boss10 = pickBoss(10, VL, WL, GG);
+    check('Défi du niveau 10 : 4 verbes, 5 phrases du passif et 6 mots', boss10.length === 15 && count(boss10, 'verb') === 4 && count(boss10, 'gram') === 5
+      && count(boss10, 'word') === 6 && boss10.every((x) => x.item.gl === 10));
+    const boss4 = pickBoss(4, VL, WL, GG.filter((g) => g.gl !== 4));
     check('Défi d\'un niveau sans sa grammaire : 5 verbes et 10 mots', boss4.length === 15 && count(boss4, 'verb') === 5 && count(boss4, 'word') === 10);
     check('Défi du niveau : 12 bonnes réponses sur 15 pour passer', bossPass(15) === 12);
     const up = { level: 9 }; levelUp(up, 10); const up2 = { level: 10 }; levelUp(up2, 10);

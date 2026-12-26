@@ -73,7 +73,7 @@ L'application est un site statique en HTML, CSS et JavaScript, sans framework et
     ├── challenges.json
     ├── vocab.json         (v2 : 13 thèmes, 555 mots, relus)
     ├── levels.json        les 10 niveaux : verbes, thèmes, chapitre de grammaire
-    └── grammar.json       (v3 : chapitres des niveaux 1 à 3, 90 phrases relues)
+    └── grammar.json       (v3 : les 10 chapitres, 300 phrases relues)
 ```
 
 **Points spécifiques à l'iPhone :**
@@ -161,7 +161,7 @@ L'essentiel des progrès se fait en dehors de l'appli, en écoutant et en lisant
 
 **Que des exercices**, comme le reste : pas de leçon à lire. Chaque chapitre a un rappel de 3 lignes, mais l'élève n'en voit qu'une à la fois : la ligne utile à la phrase, ou une remarque propre à la phrase (`tip`).
 
-- **Un chapitre par niveau**, dans `data/grammar.json`, 30 phrases chacun. Fait : le présent (niveau 1), les questions (niveau 2), les quantités (niveau 3). Les phrases parlent des thèmes du niveau (la maison et la famille au niveau 1…).
+- **Un chapitre par niveau**, dans `data/grammar.json`, 30 phrases chacun. Les 10 chapitres sont faits : le présent, les questions, les quantités, le passé, le futur, comparer, pouvoir et devoir, le present perfect, si… et *would*, le passif. Les phrases parlent des thèmes du niveau (la maison et la famille au niveau 1, la météo et les vêtements au niveau 4…).
 - **Dans la séance du jour** : 4 places sur 10 (voir Version 2), au plus 3 phrases nouvelles. Dans un niveau, les phrases arrivent règle par règle (d'abord la ligne 1 du rappel).
 - **Quatre types d'exercices** :
     1. Phrase à trou : la phrase anglaise avec un blanc et sa traduction, 4 propositions
@@ -171,8 +171,8 @@ L'essentiel des progrès se fait en dehors de l'appli, en écoutant et en lisant
 - **Une phrase nouvelle** est toujours posée en phrase à trou, avec sa ligne de rappel au-dessus des propositions.
 - **Correction** : la phrase entière et sa traduction, dites par Nala. Après une erreur, la ligne de rappel s'affiche dessous. Le trou se remplit avec la bonne réponse.
 - **Étiquettes** : sans ponctuation, première lettre en minuscule pour ne pas trahir le premier mot, sauf *I* et les noms propres de `KEEP_CAPS` (`js/modules/grammar.js`, à compléter quand une phrase contient un nouveau nom propre : vérifié dans `tests.html`). Une phrase de plus de 10 mots n'est pas proposée en étiquettes.
-- **Ordres acceptés** : la phrase, ses autres ordres justes donnés dans `orders`, et la phrase avec son complément de temps devant (*Every day my sister plays the piano*, liste `TIME_PHRASES`). Pas pour les questions.
-- **Tolérance de saisie** : ignorer majuscules, espaces en trop et point final. Les formes longues (*does not* pour *doesn't*) sont ajoutées par le générateur, sauf là où elles seraient fausses (*Why do not you…*). Les autres bonnes réponses sont dans `alt` (*What* pour *Which*).
+- **Ordres acceptés** : la phrase, ses autres ordres justes donnés dans `orders`, et la phrase avec son complément de temps devant (*Every day my sister plays the piano*, *Two days ago I lost my phone* : motif `TIME_END`, qui reconnaît *every*, *last*, *next* ou *this* + un moment, *on Saturday*, *yesterday*, *tomorrow*, *… ago*, etc.). Pas pour les questions, ni quand le complément dépend du mot d'avant (*since last week*, *than last year*).
+- **Tolérance de saisie** : ignorer majuscules, espaces en trop et point final. Les formes longues (*does not* pour *doesn't*, *cannot* pour *can't*, *I will* pour *I'll*) sont ajoutées par le générateur, sauf là où elles seraient fausses (*Why do not you…*). Les autres bonnes réponses sont dans `alt` (*What* pour *Which*).
 - **Écoute** : pas pour une phrase marquée `"listen": false` (*Shh!*, mal lu par la voix).
 - **Progrès** : phrases maîtrisées sur le total. Sauvegarde dans `gram` (même format de fiche que `verbs`).
 
@@ -187,7 +187,7 @@ Format dans `data/grammar.json` :
 
 `id` : stable, il sert de clé de sauvegarde, ne jamais le changer ni le réutiliser. `id` du chapitre : celui du champ `grammar` de `levels.json`. `gap` : le morceau à trouver, présent une seule fois dans la phrase. `wrong` : 3 pièges, des erreurs réalistes et jamais une autre bonne réponse dans le contexte (la traduction est affichée). `rule` : numéro de la ligne du rappel (0 à 2). Facultatifs : `hint` (verbe entre parenthèses pour la saisie), `alt`, `tip`, `orders`, `listen`.
 
-**Générateur :** les phrases sont écrites dans un script Python (dans le bloc-notes de session de Claude Code, pas dans le dépôt) qui vérifie tout avant d'écrire le JSON : trou présent une seule fois, 3 pièges différents, aucun piège égal à une bonne réponse, 12 mots au plus, rappel de 3 lignes de 100 signes au plus, majuscules au milieu d'une phrase limitées aux noms propres connus, autres ordres avec les mêmes mots, orthographe anglaise et française (correcteur `pyspellchecker`). `tests.html` refait ces vérifications sur le fichier en ligne.
+**Générateur :** les phrases sont écrites dans un script Python (dans le bloc-notes de session de Claude Code, pas dans le dépôt) qui vérifie tout avant d'écrire le JSON : trou présent une seule fois, 3 pièges différents, aucun piège égal à une bonne réponse, 12 mots au plus, rappel de 3 lignes de 100 signes au plus, majuscules au milieu d'une phrase limitées aux noms propres connus, autres ordres avec les mêmes mots, orthographe anglaise et française (correcteur `pyspellchecker`). Les noms propres connus sont ceux de `KEEP_CAPS`, lus dans `js/modules/grammar.js`. `tests.html` refait ces vérifications sur le fichier en ligne. Le bloc-notes peut être effacé : `data/grammar.json` fait foi, et une petite correction peut s'y faire directement, `tests.html` revérifie tout.
 
 ### Niveaux (décembre 2026)
 
@@ -210,14 +210,14 @@ Format dans `data/grammar.json` :
 
 - **Séance du jour** : les nouveautés viennent du niveau en cours (`rankFor` dans `js/levels.js`) : d'abord l'essentiel du niveau, puis l'essentiel des niveaux d'avant pas encore vu (niveau sauté, contenu ajouté depuis), puis les mots « pour aller plus loin ». Jamais de nouveauté d'un niveau pas encore atteint. Les révisions portent sur tout ce qui a été vu.
 - **L'essentiel d'un niveau** : ses verbes, les 30 phrases de son chapitre de grammaire et les mots de niveau 1 de ses thèmes.
-- **Défi du niveau** : 15 questions sur l'essentiel du niveau (4 verbes, 5 phrases, 6 mots ; 5 verbes et 10 mots tant que le niveau n'a pas sa grammaire), 12 bonnes réponses pour passer au niveau suivant, +100 points. Nala le propose en bouton principal quand tout l'essentiel du niveau a été vu et que 80 % est su (bonne réponse à la dernière question). Il reste possible avant, par le lien « Déjà facile ? Tente le défi du niveau » : un bon élève saute les niveaux qu'il connaît déjà, sans test de départ. Raté : aucune pénalité, on retente quand on veut.
+- **Défi du niveau** : 15 questions sur l'essentiel du niveau (4 verbes, 5 phrases, 6 mots ; 5 verbes et 10 mots pour un niveau qui n'aurait pas de grammaire), 12 bonnes réponses pour passer au niveau suivant, +100 points. Nala le propose en bouton principal quand tout l'essentiel du niveau a été vu et que 80 % est su (bonne réponse à la dernière question). Il reste possible avant, par le lien « Déjà facile ? Tente le défi du niveau » : un bon élève saute les niveaux qu'il connaît déjà, sans test de départ. Raté : aucune pénalité, on retente quand on veut.
 - **Accueil** : la carte du niveau (numéro, A1 / A2 / B1, nom, barre de ce qui est su, série, points, maîtrisés), puis le bouton principal, toujours visible sans faire défiler, même sur un petit iPhone.
 - **Progrès** : le parcours des 10 niveaux (réussi, en cours avec son pourcentage, à venir).
 - **Sauvegarde** : `level` (1 à 10) et `finished` (vrai après le défi du niveau 10).
 
 **Étapes suivantes, dans l'ordre :**
 
-1. **Grammaire et phrases** : fait pour les niveaux 1 à 3 (voir Version 3). Reste à écrire les chapitres des niveaux 4 à 10, 30 phrases chacun, avec le générateur et ses vérifications.
+1. **Grammaire et phrases** : fait, les 10 chapitres (voir Version 3).
 2. **Parler** : répéter une phrase de Nala, répondre à une question. Au micro si le téléphone le permet (`SpeechRecognition` : bien sur Android avec Chrome, moins sûr sur iPhone, surtout dans l'appli installée ; internet nécessaire ; la voix passe par Google ou Apple, donc micro coupé par défaut et une phrase d'explication avant la première utilisation). Sinon, l'élève dit la phrase à voix haute, écoute Nala et se note lui-même.
 3. **Les 7 nouveaux thèmes** marqués d'une étoile, déjà placés dans `levels.json` (identifiants : quotidien, courses, meteo, pays, animaux, loisirs, fetes).
 
@@ -226,7 +226,7 @@ Format dans `data/grammar.json` :
 | Version | Module | Contenu |
 |---|---|---|
 | v2 | Vocabulaire | Fait (décembre 2026) : 13 thèmes en exercices, mélangés aux verbes dans la séance du jour, en répétition espacée |
-| v3 | Grammaire et phrases | En cours (décembre 2026) : moteur fait, chapitres des niveaux 1 à 3 en ligne (voir Version 3), niveaux 4 à 10 à écrire |
+| v3 | Grammaire et phrases | Fait (décembre 2026) : un chapitre de 30 phrases par niveau, 300 phrases en exercices (voir Version 3) |
 | v4 | Oral | Dans les niveaux : l'avatar dit une phrase ou pose une question, l'élève répond au micro si le navigateur le permet, sinon il lit sa réponse à voix haute et s'auto-évalue |
 | v5 | Récompenses | Tenues et accessoires de l'avatar débloqués avec les points, badges |
 | v6 | Espace parent | Résumé de la semaine, protégé par un code simple, sans envoi de données |

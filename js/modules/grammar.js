@@ -11,12 +11,19 @@ export const MAX_TILES = 10;
 // Mots qui gardent leur majuscule en début de phrase quand on en fait des étiquettes
 // (sinon tout commence par une minuscule, pour ne pas trahir le premier mot).
 // En ajoutant des phrases, compléter avec les noms propres (vérifié dans tests.html).
-export const KEEP_CAPS = ['I', 'Tom', 'Lucy', 'Nala', 'Mum', 'Dad', 'English', 'TV', 'T-shirt', 'Sundays'];
-// Une phrase qui finit par l'un de ces compléments de temps est aussi juste avec le complément devant
-// (« Every day my sister plays the piano. »).
-export const TIME_PHRASES = ['every day', 'every morning', 'every night', 'every evening', 'every week', 'every weekend',
-  'on Sundays', 'on Saturdays', 'at the moment', 'right now', 'now', 'today', 'tonight', 'this week',
-  'in the morning', 'in the evening', 'after school', 'after dinner', 'at night', 'at the weekend'];
+export const KEEP_CAPS = ['I', 'Tom', 'Lucy', 'Nala', 'Mum', 'Dad', 'TV', 'T-shirt',
+  'English', 'Spanish', 'London', 'Paris', 'New', 'York', 'Scotland', 'England', 'France', 'Spain', 'Italy', 'Greece', 'Japan', 'Canada',
+  'Monday', 'Friday', 'Saturday', 'Sundays', 'July', 'December', 'Christmas', 'Easter', 'Halloween'];
+// Une phrase qui finit par un complément de temps est aussi juste avec le complément devant
+// (« Every day my sister plays the piano. », « Last summer we went to Spain. »).
+const DAYS = 'Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday';
+const TIME_WORDS = `day|morning|afternoon|evening|night|week|weekend|month|year|summer|winter|spring|autumn|time|${DAYS}`;
+export const TIME_END = new RegExp('\\s((?:every|last|next|this) (?:' + TIME_WORDS + ')|on (?:' + DAYS + ')s?'
+  + '|(?:yesterday|tomorrow)(?: (?:morning|afternoon|evening))?|today|tonight|right now|now|at the moment|at night|at the weekend'
+  + '|in the (?:morning|afternoon|evening)|after (?:school|dinner|lunch)'
+  + '|(?:a|an|one|two|three|four|five|six|seven|eight|nine|ten|a few|\\d+)(?: hundred)? (?:minutes?|hours?|days?|weeks?|months?|years?) ago)$', 'i');
+// Pas quand le complément dépend d'un mot devant (« since last week », « until now »).
+const TIME_LINKED = ['since', 'until', 'till', 'before', 'after', 'from', 'for', 'of', 'by', 'than', 'during', 'to', 'about'];
 
 // Phrases de data/grammar.json à plat, avec leur chapitre (chapter = identifiant de levels.json),
 // le titre du chapitre et le rappel à afficher (tip : celui de la phrase, sinon la ligne de règle indiquée par rule).
@@ -65,8 +72,11 @@ export function frontedTime(en) {
   const s = en.trim();
   if (/\?$/.test(s) || /[.!?]\s/.test(s)) return null;
   const body = s.replace(/[.!]$/, '');
-  const p = TIME_PHRASES.find((t) => body.toLowerCase().endsWith(' ' + t.toLowerCase()));
-  return p ? `${body.slice(body.length - p.length)} ${body.slice(0, body.length - p.length - 1)}.` : null;
+  const m = TIME_END.exec(body);
+  if (!m) return null;
+  const rest = body.slice(0, m.index);
+  if (TIME_LINKED.includes(rest.split(' ').pop().toLowerCase())) return null;
+  return `${m[1]} ${rest}.`;
 }
 // Phrase remise en ordre : la phrase, ses autres ordres justes (orders) ou le complément de temps devant.
 export function checkOrder(words, g) {
