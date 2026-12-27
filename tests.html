@@ -158,7 +158,7 @@
     // Vocabulaire (v2) : contenu
     const vocab = await fetch('data/vocab.json').then((r) => r.json());
     const words = vocab.themes.flatMap((t) => t.words.map((w) => ({ ...w, theme: t.id })));
-    check('Vocabulaire : 13 thèmes de 30 à 50 mots', vocab.themes.length === 13 && vocab.themes.every((t) => t.id && t.name && t.words.length >= 30 && t.words.length <= 50));
+    check('Vocabulaire : 20 thèmes de 30 à 50 mots', vocab.themes.length === 20 && vocab.themes.every((t) => t.id && t.name && t.words.length >= 30 && t.words.length <= 50));
     const keys = words.map((w) => w.en.toLowerCase());
     check('Vocabulaire : aucun mot anglais en double', new Set(keys).size === keys.length);
     const okWord = (w) => [w.en, w.fr, w.example].every((x) => typeof x === 'string' && x === x.trim() && x && !x.includes('  '))
@@ -182,13 +182,15 @@
     // Vocabulaire : exercices (que des questions, pas de liste)
     const W = flattenVocab(vocab);
     const Wd = (en) => W.find((w) => w.en === en);
-    check('Mots à plat : 555 mots, chacun avec son thème', W.length === words.length && W.every((w) => Number.isInteger(w.theme) && w.themeName));
+    check('Mots à plat : 869 mots, chacun avec son thème', W.length === 869 && W.length === words.length && W.every((w) => Number.isInteger(w.theme) && w.themeName));
     check('Saisie : « The Kitchen » accepté pour kitchen', checkWord(' The Kitchen ', Wd('kitchen')));
     check('Saisie : forme américaine acceptée (apartment)', checkWord('apartment', Wd('flat')));
     check('Saisie : « cook » et « to cook » acceptés', checkWord('cook', Wd('to cook')) && checkWord('to cook', Wd('to cook')));
     check('Saisie : tiret, apostrophe, espaces ignorés (half brother, chemists, t-shirt)',
       checkWord('half brother', Wd('half-brother')) && checkWord('chemists', Wd("chemist's")) && checkWord('t-shirt', Wd('T-shirt')));
     check('Saisie : « short » refusé pour « le short », « glass » pour « les lunettes »', !checkWord('short', Wd('shorts')) && !checkWord('glass', Wd('glasses')));
+    check('Saisie : ! et ? ignorés (« Happy birthday! »), « Happy » seul refusé', checkWord('Happy birthday!', Wd('Happy birthday')) && checkWord('trick or treat?', Wd('trick or treat')) && !checkWord('Happy', Wd('Happy birthday')));
+    check('Saisie : formes acceptées des nouveaux thèmes (UK, autumn / fall, Santa)', checkWord('UK', Wd('the United Kingdom')) && checkWord('united kingdom', Wd('the United Kingdom')) && checkWord('fall', Wd('autumn')) && checkWord('santa', Wd('Father Christmas')));
     check('Saisie : faute de frappe et champ vide refusés', !checkWord('kitchn', Wd('kitchen')) && !checkWord('  ', Wd('kitchen')) && !checkWord('the', Wd('kitchen')));
     let optOk = true, kindOk = true;
     for (const w of W) for (const dir of ['fr', 'en']) {
@@ -198,10 +200,10 @@
       const kinds = o.map((x) => wordKind(W.find((y) => y[dir] === x)));
       if (kinds.some((k) => k !== wordKind(w))) { kindOk = false; console.log('nature', w.en, dir, o); }
     }
-    check('QCM de mots : 4 propositions, une seule bonne, pour les 555 mots dans les 2 sens', optOk);
+    check('QCM de mots : 4 propositions, une seule bonne, pour les 869 mots dans les 2 sens', optOk);
     check('QCM de mots : les pièges ont la même nature (verbe, nom…), pour ne pas trahir la réponse', kindOk);
     check('Écoute : pas de mot qui sonne comme un autre (board / bored), pas de sigle (CV)',
-      !wordListenable(Wd('board')) && !wordListenable(Wd('bored')) && !wordListenable(Wd('CV')) && wordListenable(Wd('kitchen')));
+      !wordListenable(Wd('board')) && !wordListenable(Wd('bored')) && !wordListenable(Wd('CV')) && !wordListenable(Wd('Wales')) && wordListenable(Wd('kitchen')) && wordListenable(Wd('whale')));
     const newQ = W.map((item) => wordQuestion({ item, kind: 'new', mod: 'word' }, W));
     check('Mot nouveau : toujours « Que veut dire… ? », on le voit et on l\'entend', newQ.every((q) => q.type === 'meaning'));
     const revQ = W.map((item) => wordQuestion({ item, kind: 'review', mod: 'word' }, W, { canListen: false }));
@@ -340,10 +342,13 @@
     check('Niveaux : les 91 verbes, chacun dans un seul niveau', lvVerbs.length === 91 && new Set(lvVerbs).size === 91 && verbs.every((v) => lvVerbs.includes(v.base)));
     check('Niveaux : les verbes essentiels d\'abord (niveaux 1 à 5)', verbs.every((v) => (v.level === 1) === (levels.findIndex((l) => l.verbs.includes(v.base)) < 5)));
     check('Niveaux : chaque thème de vocabulaire dans un seul niveau', vocab.themes.every((t) => lvThemes.filter((x) => x === t.id).length === 1) && new Set(lvThemes).size === lvThemes.length);
+    check('Niveaux : chaque thème de levels.json existe dans le vocabulaire (deux par niveau)', levels.every((l) => l.themes.length === 2 && l.themes.every((id) => vocab.themes.some((t) => t.id === id))));
     const VL = verbs.map((v) => ({ ...v })), WL = flattenVocab(vocab), GG = flattenGrammar(grammar);
     assignLevels(levels, VL, WL, GG);
     const GL = (en) => WL.find((w) => w.en === en).gl;
     check('Niveaux : kitchen au niveau 1 (maison), pencil case au niveau 2 (école)', GL('kitchen') === 1 && GL('pencil case') === 2);
+    check('Niveaux : les nouveaux thèmes à leur place (to wake up 2, price 3, sunny 4, Spain 5, rabbit 6, hobby 8, pumpkin 10)',
+      GL('to wake up') === 2 && GL('price') === 3 && GL('sunny') === 4 && GL('Spain') === 5 && GL('rabbit') === 6 && GL('hobby') === 8 && GL('pumpkin') === 10);
     check('Niveaux : le présent au niveau 1, les questions au 2… le passif au 10, 30 phrases par niveau',
       levels.every((l) => GG.filter((g) => g.chapter === l.grammar).every((g) => g.gl === l.n) && GG.filter((g) => g.gl === l.n).length === 30));
     const q1 = pickDaily(dailyPools(VL, WL, GG), empty(), d, { rank: rankFor(1) });

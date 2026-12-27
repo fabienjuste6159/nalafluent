@@ -71,7 +71,7 @@ L'application est un site statique en HTML, CSS et JavaScript, sans framework et
 └── data/
     ├── verbs.json
     ├── challenges.json
-    ├── vocab.json         (v2 : 13 thèmes, 555 mots, relus)
+    ├── vocab.json         (v2 : 20 thèmes, 869 mots, relus)
     ├── levels.json        les 10 niveaux : verbes, thèmes, chapitre de grammaire
     └── grammar.json       (v3 : les 10 chapitres, 300 phrases relues)
 ```
@@ -152,10 +152,11 @@ L'essentiel des progrès se fait en dehors de l'appli, en écoutant et en lisant
     4. Saisie : « Écris *la cuisine* en anglais »
 - **Un mot nouveau** est toujours posé en « Que veut dire… ? » : on le voit et on l'entend avant de devoir l'écrire.
 - **Pièges** : des mots du même thème et de même nature (un verbe parmi des verbes, un nom parmi des noms), jamais une autre bonne réponse.
-- **Tolérance de saisie** : ignorer majuscules, espaces en trop, tirets, points et apostrophes, accepter l'article ou « to » au début (*the kitchen*, *to cook*) et les formes de `alt`. Pas de tolérance singulier / pluriel : *short* pour « le short » est justement l'erreur à corriger.
-- **Écoute** : pas de sigle (*CV*, *PE*) ni de mot qui se prononce comme un autre mot de la liste (*board* / *bored* : liste `HOMOPHONES` dans `js/modules/vocab.js`, à compléter quand on ajoute des mots).
+- **Mots longs** : quand un mot est plus large qu'un bouton (*cyberharcèlement*, *remboursement*), les 4 propositions passent ensemble en plus petit, jusqu'aux trois quarts (`fitOptions` dans `js/modules/vocab.js`). Au-delà, le mot se coupe avec un tiret (`hyphens: auto`). Un « (e) » peut passer à la ligne seul.
+- **Tolérance de saisie** : ignorer majuscules, espaces en trop, tirets, points, points d'exclamation et d'interrogation et apostrophes (*Happy birthday!*), accepter l'article ou « to » au début (*the kitchen*, *to cook*) et les formes de `alt`. Pas de tolérance singulier / pluriel : *short* pour « le short » est justement l'erreur à corriger.
+- **Écoute** : pas de sigle (*CV*, *PE*) ni de mot qui se prononce comme un autre mot de la liste (*board* / *bored*, *Wales* / *whales* : liste `HOMOPHONES` dans `js/modules/vocab.js`, à compléter quand on ajoute des mots). Avec la voix américaine, *ant* et *aunt* se prononcent pareil : c'est pour ça que *ant* n'est pas dans la liste.
 - **Correction** : Nala dit le mot puis la phrase d'exemple. La remarque du mot (`note`, faux amis) s'affiche dessous.
-- **Progression** : mots maîtrisés sur 555 et thème en cours. Sur l'accueil, « maîtrisés » compte les verbes, les mots et (depuis la v3) les phrases. Les mots sont sauvegardés dans `vocab` (même format de fiche que `verbs`).
+- **Progression** : mots maîtrisés sur le total (869) et thème en cours. Sur l'accueil, « maîtrisés » compte les verbes, les mots et (depuis la v3) les phrases. Les mots sont sauvegardés dans `vocab` (même format de fiche que `verbs`).
 
 ### Version 3 : grammaire et phrases (décembre 2026)
 
@@ -209,18 +210,18 @@ Format dans `data/grammar.json` :
 
 10 niveaux, de A1 à B1, dans `data/levels.json`. Chaque niveau réunit un chapitre de grammaire, deux thèmes de vocabulaire et des verbes irréguliers (les 52 essentiels sur les niveaux 1 à 5, les 39 autres sur les niveaux 6 à 10).
 
-| Niveau | Grammaire | Thèmes (* : à écrire) |
+| Niveau | Grammaire | Thèmes |
 |---|---|---|
 | 1 · A1 | Le présent | La maison, la famille |
-| 2 · A1 | Les questions | L'école, la journée type* |
-| 3 · A1 | Les quantités (*some, any, much, many*) | La nourriture, les courses et l'argent* |
-| 4 · A2 | Le passé (prétérit) | Les vêtements, la météo et les saisons* |
-| 5 · A2 | Le futur | Les voyages, les pays et nationalités* |
-| 6 · A2 | Comparer | Le sport, les animaux* |
+| 2 · A1 | Les questions | L'école, la journée type |
+| 3 · A1 | Les quantités (*some, any, much, many*) | La nourriture, les courses et l'argent |
+| 4 · A2 | Le passé (prétérit) | Les vêtements, la météo et les saisons |
+| 5 · A2 | Le futur | Les voyages, les pays et nationalités |
+| 6 · A2 | Comparer | Le sport, les animaux |
 | 7 · A2 | Pouvoir et devoir (modaux) | Le corps et la santé, la ville |
-| 8 · A2+ | Le present perfect | Les médias, les loisirs* |
+| 8 · A2+ | Le present perfect | Les médias, les loisirs |
 | 9 · A2+ | Si… et *would* | Les émotions, les métiers |
-| 10 · B1 | Le passif | La nature, les fêtes et traditions* |
+| 10 · B1 | Le passif | La nature, les fêtes et traditions |
 
 - **Séance du jour** : les nouveautés viennent du niveau en cours (`rankFor` dans `js/levels.js`) : d'abord l'essentiel du niveau, puis l'essentiel des niveaux d'avant pas encore vu (niveau sauté, contenu ajouté depuis), puis les mots « pour aller plus loin ». Jamais de nouveauté d'un niveau pas encore atteint. Les révisions portent sur tout ce qui a été vu.
 - **L'essentiel d'un niveau** : ses verbes, les 30 phrases de son chapitre de grammaire et les mots de niveau 1 de ses thèmes.
@@ -233,13 +234,13 @@ Format dans `data/grammar.json` :
 
 1. **Grammaire et phrases** : fait, les 10 chapitres (voir Version 3).
 2. **Parler** : fait, l'exercice « Dis-le en anglais » (voir Version 4).
-3. **Les 7 nouveaux thèmes** marqués d'une étoile, déjà placés dans `levels.json` (identifiants : quotidien, courses, meteo, pays, animaux, loisirs, fetes).
+3. **Les 7 nouveaux thèmes** : fait, 314 mots (la journée type, les courses et l'argent, la météo et les saisons, les pays et nationalités, les animaux, les loisirs, les fêtes et traditions). Ils sont à la fin de `data/vocab.json`, pour ne pas changer le numéro des 13 premiers thèmes.
 
 ### Versions suivantes
 
 | Version | Module | Contenu |
 |---|---|---|
-| v2 | Vocabulaire | Fait (décembre 2026) : 13 thèmes en exercices, mélangés aux verbes dans la séance du jour, en répétition espacée |
+| v2 | Vocabulaire | Fait (décembre 2026) : 20 thèmes, 869 mots en exercices, mélangés aux verbes dans la séance du jour, en répétition espacée |
 | v3 | Grammaire et phrases | Fait (décembre 2026) : un chapitre de 30 phrases par niveau, 300 phrases en exercices (voir Version 3) |
 | v4 | Oral | Fait (décembre 2026) : « Dis-le en anglais » dans la séance du jour, au micro si un parent l'active, sinon l'élève se note lui-même (voir Version 4). Reste : répondre à une question de Nala |
 | v5 | Récompenses | Tenues et accessoires de l'avatar débloqués avec les points, badges |
@@ -328,7 +329,9 @@ Chaque chapitre contient un rappel de la règle en 3 lignes maximum, en françai
 ] } ] }
 ```
 
-`alt` (facultatif) : autres réponses acceptées quand l'élève écrit, par exemple la forme américaine. `note` (facultatif) : une remarque courte en français, par exemple un faux ami. Anglais britannique comme au collège. L'exemple contient le mot et fait 12 mots au plus (vérifié dans `tests.html`). Thèmes : la maison, l'école, la famille, le sport, le corps et la santé, la nourriture, les vêtements, les métiers, les voyages et transports, la ville, la nature et l'environnement, les émotions et le caractère, les médias et la technologie.
+`alt` (facultatif) : autres réponses acceptées quand l'élève écrit, par exemple la forme américaine. `note` (facultatif) : une remarque courte en français, par exemple un faux ami. Anglais britannique comme au collège. L'exemple contient le mot et fait 12 mots au plus (vérifié dans `tests.html`). Thèmes : la maison, l'école, la famille, le sport, le corps et la santé, la nourriture, les vêtements, les métiers, les voyages et transports, la ville, la nature et l'environnement, les émotions et le caractère, les médias et la technologie, puis (décembre 2026) la journée type, les courses et l'argent, la météo et les saisons, les pays et nationalités, les animaux, les loisirs, les fêtes et traditions. Un mot anglais n'apparaît qu'une fois dans tout le fichier : *rain*, *snow* ou *cat* sont dans « La nature », la météo et les animaux ne les répètent pas.
+
+**Générateur :** comme pour la grammaire, les mots sont écrits dans un script Python du bloc-notes de session, qui refait avant d'écrire le JSON les vérifications de `tests.html` (doublons, traductions en double, exemples) et passe le correcteur `pyspellchecker`. `data/vocab.json` fait foi : une petite correction peut s'y faire directement. Un nouveau thème s'ajoute à la fin du fichier et dans `levels.json`.
 
 **Qualité :** une erreur dans une liste de mots s'apprend aussi bien qu'une bonne réponse. Depuis décembre 2026, à la demande du propriétaire, c'est Claude Code qui relit le contenu qu'il génère avant mise en ligne : orthographe (correcteur anglais et français), sens et niveau de chaque mot, exemples, doublons, plus les tests de `tests.html`. Il signale les doutes au propriétaire au lieu de trancher seul.
 

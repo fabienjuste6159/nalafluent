@@ -32,6 +32,7 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 - [ ] Après un mot, Nala dit le mot puis sa phrase d'exemple.
 - [ ] Le lendemain : un verbe ou un mot raté la veille revient dans la séance.
 - [ ] Onglet Progrès : les mots et les phrases maîtrisés s'affichent.
+- [ ] Propositions avec un mot long (*reconnaissant(e)*, *remboursement*, *cyberharcèlement*) : le texte reste dans son bouton, en un peu plus petit, ou coupé avec un tiret, jamais n'importe où.
 
 **Phrases (grammaire)**
 
@@ -85,13 +86,15 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 - Les 3 défis de la semaine ajoutés (film, carnet, 3 vidéos) : clairs, faisables, points cohérents avec les autres.
 - Les liens de l'écran Idées : ce sont des recherches YouTube (BBC Learning English, Easy English), pas des chaînes précises, donc rien qui puisse disparaître ou changer de propriétaire.
 - Les 91 verbes de `data/verbs.json` : identiques à l'annexe de `CLAUDE.md`, doubles formes comprises.
-- Le vocabulaire (`data/vocab.json`, 13 thèmes, 555 mots) : orthographe anglaise et française, traductions, niveau, exemples courts et justes, anglais britannique, pas deux mots avec la même traduction.
+- Le vocabulaire (`data/vocab.json`, 20 thèmes, 869 mots) : orthographe anglaise et française, traductions, niveau, exemples courts et justes, anglais britannique, pas deux mots avec la même traduction. Les 7 thèmes ajoutés en décembre 2026 (journée type, courses et argent, météo et saisons, pays et nationalités, animaux, loisirs, fêtes et traditions) sont les plus récents.
+- Écoute de *Eid* (l'Aïd) : la voix du téléphone doit dire « ide » ou « id », pas épeler les lettres.
 - La grammaire des 10 niveaux (`data/grammar.json`, 300 phrases) : phrases justes et naturelles, anglais britannique, traductions, pièges qui sont de vraies fautes d'élève (*goed*, *Does he has*, *too much people*, *more fast*, *If I will*) mais jamais une autre bonne réponse, rappels exacts, orthographe vérifiée au correcteur.
 
 ## Déjà vérifié automatiquement (décembre 2026)
 
-- 125 tests dans `tests.html` : tolérance de saisie (verbes, mots et phrases), phrase dite au micro (formes du micro, petite erreur tolérée, faute de grammaire refusée), QCM sur les 91 verbes, les 555 mots et les 300 phrases, phrases remises en ordre (autres ordres justes, étiquette piège), boîtes de Leitner, séance mélangée verbes, phrases et mots, niveaux et défi du niveau, série, export / import, défis, caresse de Nala, choix de la voix, contenu du vocabulaire et de la grammaire.
+- 129 tests dans `tests.html` : tolérance de saisie (verbes, mots et phrases, *Happy birthday!* avec son point d'exclamation), phrase dite au micro (formes du micro, petite erreur tolérée, faute de grammaire refusée), QCM sur les 91 verbes, les 869 mots et les 300 phrases, phrases remises en ordre (autres ordres justes, étiquette piège), boîtes de Leitner, séance mélangée verbes, phrases et mots, niveaux et défi du niveau, série, export / import, défis, caresse de Nala, choix de la voix, contenu du vocabulaire et de la grammaire.
 - 7 séances jouées de bout en bout dans le navigateur, avec les 4 types de questions sur les mots, à 375 et 320 px, en thème clair et sombre.
+- Les 869 mots affichés un à un dans les 4 types de questions, à 320 px sombre et 375 px clair : pas de défilement horizontal, aucun texte qui sort d'un bouton, la question et ses propositions tiennent dans l'écran. Un seul mot reste coupé avec un tiret à 320 px (*cyberharcè-lement*).
 - 12 séances et un défi joués avec la grammaire : les 4 types d'exercices de phrases (trou, saisie, étiquettes, écoute), bonnes et mauvaises réponses, à 375 px en clair et 320 px en sombre.
 - Les 210 phrases des niveaux 4 à 10 affichées une à une en trou, saisie et étiquettes à 320 px : rien ne dépasse. 2 séances jouées à chacun de ces niveaux.
 - « Dis-le en anglais » joué avec un micro simulé, à 375 px clair et 320 px sombre : sans micro (Oui, Pas tout à fait), phrase reconnue, phrase pas reconnue, silence, micro bloqué, séance quittée pendant l'écoute (rien n'est compté), « Je ne peux pas parler maintenant », réglages du micro (explication, refus, confirmation, test). 4 défis du niveau joués : aucune question à voix haute.

@@ -18,10 +18,10 @@ export function wordKind(w) {
   return 'other';
 }
 
-// Saisie : ignore majuscules, espaces en trop, tirets, points et apostrophes,
+// Saisie : ignore majuscules, espaces en trop, tirets, points, ! ? et apostrophes (« Happy birthday! »),
 // et l'article ou le « to » du début (« the kitchen », « to cook »).
 export function normWord(s) {
-  return String(s ?? '').toLowerCase().replace(/[’`'.]/g, '').replace(/-/g, ' ')
+  return String(s ?? '').toLowerCase().replace(/[’`'.!?]/g, '').replace(/-/g, ' ')
     .replace(/\s+/g, ' ').trim().replace(/^(to|the|a|an) /, '');
 }
 // Accepte le mot et ses autres formes (alt : américain, synonymes).
@@ -54,8 +54,8 @@ export function wordOptions(w, words, dir, rand = Math.random) {
 }
 
 // Écoute : pas de sigles (la voix les lit mal) ni de mots qui se prononcent comme un autre mot de la liste.
-// En ajoutant des mots, compléter HOMOPHONES si besoin (board / bored, son / sun…).
-export const HOMOPHONES = ['board', 'bored', 'son', 'sun', 'flour', 'flower'];
+// En ajoutant des mots, compléter HOMOPHONES si besoin (board / bored, son / sun, Wales / whales…).
+export const HOMOPHONES = ['board', 'bored', 'son', 'sun', 'flour', 'flower', 'Wales'];
 export function wordListenable(w) {
   return !HOMOPHONES.includes(w.en) && w.en !== w.en.toUpperCase();
 }
@@ -84,17 +84,41 @@ export function wordAnswer(w) {
 
 // ---------- Écrans ----------
 
+// Un mot plus large qu'un bouton (cyberharcèlement, remboursement) : les 4 propositions passent ensemble
+// en plus petit, jusqu'aux trois quarts, pour ne pas couper le mot. Au-delà, la césure du CSS prend le relais.
+let measure = null;
+export function fitOptions(card) {
+  const btns = [...card.querySelectorAll('.option')];
+  if (!btns.length || !btns[0].clientWidth) return;
+  btns.forEach((b) => { b.style.fontSize = ''; });
+  const cs = getComputedStyle(btns[0]);
+  const inner = btns[0].clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  measure = measure || document.createElement('canvas').getContext('2d');
+  if (!measure) return;
+  measure.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  // Les coupures déjà possibles comptent : après un tiret, avant « (e) ».
+  const tokens = btns.flatMap((b) => b.textContent.replace(/-/g, '- ').replace(/([a-zà-ÿœ])\(/gi, '$1 (').split(/\s+/));
+  const widest = Math.max(...tokens.map((t) => measure.measureText(t).width));
+  const room = inner - 2; // un peu de marge : le navigateur arrondit autrement que le canvas
+  if (widest <= room) return;
+  const size = parseFloat(cs.fontSize) * Math.max(0.75, room / widest);
+  btns.forEach((b) => { b.style.fontSize = `${size.toFixed(1)}px`; });
+}
+
 // Affiche une question sur un mot dans card, puis appelle done(bonne réponse ?).
 export function renderWord(card, q, nala, done) {
   const w = q.item;
   const theme = `<p class="q-theme">${esc(w.themeName || '')}</p>`;
-  const options = (lang) => `<div class="options">${q.options.map((o) => `<button class="option" data-o="${esc(o)}"${lang ? ` lang="${lang}"` : ''}>${esc(o)}</button>`).join('')}</div>`;
+  // <wbr> avant « (e) » : la fin peut passer à la ligne, et le mot se coupe proprement (reconnais-sant (e)).
+  const label = (o) => esc(o).replace(/([a-zà-ÿœ])\(/gi, '$1<wbr>(');
+  const options = (lang) => `<div class="options">${q.options.map((o) => `<button class="option" data-o="${esc(o)}"${lang ? ` lang="${lang}"` : ''}>${label(o)}</button>`).join('')}</div>`;
 
   if (q.type === 'meaning') {
     card.innerHTML = `${theme}
       <p class="q-label">Que veut dire</p>
       <p class="q-word" lang="en">${esc(w.en)}</p>
       ${options('')}`;
+    fitOptions(card);
     nala.say(w.en, `Que veut dire « ${w.en} » ?`);
     onOption(card, (o) => o === w.fr, done);
   } else if (q.type === 'english') {
@@ -102,6 +126,7 @@ export function renderWord(card, q, nala, done) {
       <p class="q-label">Comment dit-on en anglais</p>
       <p class="q-word">${esc(w.fr)}</p>
       ${options('en')}`;
+    fitOptions(card);
     nala.say('How do you say it in English?', `Comment dit-on « ${w.fr} » en anglais ?`);
     onOption(card, (o) => o === w.en, done);
   } else if (q.type === 'listen') {
@@ -109,6 +134,7 @@ export function renderWord(card, q, nala, done) {
       <p class="q-label">Quel mot entends-tu ?</p>
       <button class="link-button replay" type="button">Réécouter</button>
       ${options('')}`;
+    fitOptions(card);
     const play = () => { nala.listen(false); nala.say(w.en, 'Écoute bien…'); };
     play();
     card.querySelector('.replay').addEventListener('click', play);
