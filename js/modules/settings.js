@@ -1,10 +1,12 @@
-// Écran Réglages : prénom, voix, vitesse, son, installation, changement de téléphone, à propos.
-import { speak, hasVoice, voiceInfo, lastSpeech } from '../speech.js';
+// Écran Réglages : prénom, voix, vitesse, son, parler (micro), installation, changement de téléphone, à propos.
+import { speak, hasVoice, voiceInfo, lastSpeech, canRecognize, listenOnce, lastListen, micMessage } from '../speech.js';
 import { exportCode, importCode } from '../storage.js';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const VOICES = [['en-GB', 'Britannique'], ['en-US', 'Américaine']];
 const RATES = [[0.75, 'Lente'], [0.9, 'Normale'], [1.05, 'Rapide']];
+// Phrase d'explication avant d'activer le micro (demandée dans le cahier des charges).
+export const MIC_WARNING = 'Pour vérifier la phrase dite, le téléphone envoie la voix à Google ou à Apple, qui la transforment en texte. Il faut internet.';
 
 // ctx : { state, save, onRestore(newState), onChange() }
 export function createSettings(ctx) {
@@ -12,6 +14,7 @@ export function createSettings(ctx) {
   let installPrompt = null;
   let pendingImport = null;
   let message = { save: '', restore: '' };
+  let micNote = '';
 
   // Android (Chrome) : le navigateur propose l'installation, on la garde pour le bouton.
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; if (!root.closest('[hidden]')) render(); });
@@ -29,6 +32,31 @@ export function createSettings(ctx) {
     if (installPrompt) return '<p>Installe NalaFluent pour l\'ouvrir comme une vraie appli, même sans connexion.</p><button class="big-button" data-act="install">Installer NalaFluent</button>';
     if (ios) return '<p>Dans Safari, touche <b>Partager</b>, puis <b>Sur l\'écran d\'accueil</b>. Sinon, l\'iPhone peut effacer ta progression après quelques jours sans visite.</p>';
     return '<p>Dans le menu du navigateur, choisis <b>Installer l\'application</b> ou <b>Ajouter à l\'écran d\'accueil</b>.</p>';
+  }
+
+  // Parler : exercices à voix haute (activés par défaut) et micro (coupé par défaut, pour un parent).
+  function speakHTML(s) {
+    const on = s.speak !== false;
+    const micOn = s.mic === true;
+    const mic = !canRecognize()
+      ? '<p class="hint">Ce navigateur ne permet pas le micro : l\'élève dit la phrase à voix haute, écoute Nala et se note lui-même.</p>'
+      : `<div class="row">
+          <span>Micro (pour un parent)</span>
+          <button class="switch" data-act="mic" role="switch" aria-checked="${micOn}"><i></i><span class="sr">Micro</span></button>
+        </div>
+        <p class="hint">${esc(MIC_WARNING)} Sans micro, l'élève se note lui-même.</p>
+        ${micOn ? '<button class="link-button" data-act="mic-test">Tester le micro</button>' : ''}
+        ${micNote ? `<p class="hint" id="mic-status">${esc(micNote)}</p>`
+          : micOn && lastListen.error ? `<p class="note">${esc(micMessage(lastListen.error))}</p>` : ''}`;
+    return `<section class="panel">
+        <h3>Parler</h3>
+        <div class="row">
+          <span>Exercices à voix haute</span>
+          <button class="switch" data-act="speak" role="switch" aria-checked="${on}"><i></i><span class="sr">Exercices à voix haute</span></button>
+        </div>
+        <p class="hint">Nala donne une phrase en français, l'élève la dit en anglais.</p>
+        ${on ? mic : ''}
+      </section>`;
   }
 
   function render() {
@@ -61,6 +89,8 @@ export function createSettings(ctx) {
         <p class="hint" id="voice-status">${esc(voiceLine)}</p>
       </section>
 
+      ${speakHTML(s)}
+
       <section class="panel">
         <h3>Installer l'appli</h3>
         ${installHTML()}
@@ -84,6 +114,7 @@ export function createSettings(ctx) {
       <section class="panel about">
         <h3>À propos</h3>
         <p>NalaFluent ne collecte aucune donnée. Pas de compte, pas de publicité, rien n'est envoyé sur internet : ta progression reste sur ce téléphone.</p>
+        <p>Seule exception, si un parent active le micro : pendant un exercice à voix haute, la voix passe par Google ou Apple pour être transformée en texte. L'appli ne garde rien.</p>
         <p>La voix de Nala vient de ton téléphone. Les liens de l'écran Idées s'ouvrent dans ton navigateur, en dehors de l'appli.</p>
       </section>`;
   }
@@ -109,6 +140,27 @@ export function createSettings(ctx) {
     }
     const act = btn.dataset.act;
     if (act === 'sound') { s.sound = s.sound === false; ctx.save(); render(); }
+    if (act === 'speak') { s.speak = s.speak === false; ctx.save(); render(); }
+    if (act === 'mic') {
+      // Le micro ne s'allume qu'après la phrase d'explication.
+      if (s.mic !== true && !window.confirm(`${MIC_WARNING} Activer le micro ?`)) return;
+      s.mic = s.mic !== true;
+      micNote = s.mic ? 'Micro activé. Touche « Tester le micro » : le téléphone va demander l\'autorisation.' : '';
+      ctx.save();
+      render();
+    }
+    if (act === 'mic-test') {
+      micNote = 'Dis « Hello Nala »…';
+      render();
+      try {
+        const heard = await listenOnce({ lang: s.voice });
+        lastListen.blocked = false;
+        micNote = `Le micro marche. Nala a entendu : « ${heard[0]} ».`;
+      } catch (code) {
+        micNote = code === 'no-speech' || code === 'aborted' ? 'Nala n\'a rien entendu. Réessaie en parlant près du téléphone.' : micMessage(code);
+      }
+      if (!root.closest('[hidden]')) render();
+    }
     if (act === 'test') {
       speak('Hello! Can you hear me? This is my English voice.', { lang: s.voice, rate: s.rate });
       const status = () => document.getElementById('voice-status');

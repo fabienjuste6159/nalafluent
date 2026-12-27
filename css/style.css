@@ -157,6 +157,27 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
 .type-form input.good { border-color: var(--good); background: var(--good-bg); }
 .type-form input.bad { border-color: var(--soft-bad); background: var(--soft-bad-bg); }
 .type-form .big-button { margin-top: 6px; }
+/* Parler : la phrase à dire, le micro, l'auto-évaluation */
+.q-say { margin: 0; font-size: 1.25rem; font-weight: 800; line-height: 1.4; max-width: 100%; overflow-wrap: break-word; }
+.speak-zone { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 4px 0; }
+.speak-status { margin: 0; color: var(--muted); font-weight: 600; max-width: 300px; }
+.mic-button {
+  position: relative; width: 84px; height: 84px; border: 0; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: #fff; box-shadow: 0 6px 0 #b3166a; cursor: pointer; transition: transform 0.08s;
+}
+.mic-button:active { transform: translateY(4px); box-shadow: 0 2px 0 #b3166a; }
+.mic-button svg { width: 42px; height: 42px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.mic-button rect { fill: currentColor; stroke: none; }
+.mic-button.on { background: var(--main); box-shadow: 0 6px 0 var(--main-dark); }
+.mic-button.on::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 4px solid var(--accent); animation: mic-ring 1.1s ease-out infinite; }
+@keyframes mic-ring { from { transform: scale(0.92); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
+.speak-links { display: flex; flex-wrap: wrap; justify-content: center; }
+.self-check { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 12px; border-top: 2px dashed var(--line); }
+.heard { margin: 0; color: var(--muted); font-style: italic; overflow-wrap: break-word; max-width: 100%; }
+.self-grade { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 4px; }
+.big-button.soft { background: var(--card); color: var(--text); border: 2px solid var(--line); box-shadow: 0 6px 0 var(--line); }
+.big-button.soft:active:not(:disabled) { box-shadow: 0 2px 0 var(--line); }
+
 .feedback { width: 100%; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 6px; text-align: center; }
 .feedback.good { background: var(--good-bg); }
 .feedback.bad { background: var(--soft-bad-bg); }

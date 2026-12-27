@@ -3,6 +3,7 @@
 import { shuffle } from '../srs.js';
 import { esc, FIELD_ATTRS, onOption } from './verbs.js';
 import { frenchSpaces } from '../avatar.js';
+import { listenOnce, stopListening, micMessage } from '../speech.js';
 
 // ---------- Logique, sans écran (testée dans tests.html) ----------
 
@@ -100,15 +101,81 @@ export function tileSet(g, { trap = false, rand = Math.random } = {}) {
   return mixed;
 }
 
+// ---------- Parler : comparer ce que le micro a entendu à la phrase ----------
+// Le micro écrit à sa façon (I will pour I'll, 8:00 pour eight o'clock, favorite pour favourite) :
+// on ramène les deux textes à une même forme de mots avant de comparer.
+const US_SPELL = { apologise: 'apologize', cancelled: 'canceled', favourite: 'favorite', maths: 'math', mum: 'mom', colour: 'color',
+  neighbour: 'neighbor', centre: 'center', theatre: 'theater', grey: 'gray', travelling: 'traveling', practise: 'practice',
+  realise: 'realize', programme: 'program', tshirt: 't shirt', okay: 'ok' };
+const UNITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+  'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const ORDINALS = { first: '1', second: '2', third: '3' };
+export function speechWords(text) {
+  const t = (' ' + String(text ?? '').toLowerCase().replace(/[’`]/g, "'") + ' ')
+    .replace(/(\d{1,2}):00\b/g, '$1 oclock').replace(/o'clock/g, 'oclock').replace(/(\d+)(st|nd|rd|th)\b/g, '$1')
+    .replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\s-](one|two|three|four|five|six|seven|eight|nine)\b/g,
+      (m, a, b) => String(TENS[a] + UNITS.indexOf(b)))
+    .replace(/\b(a|one) hundred\b/g, 'hundred')
+    .replace(/\b(can't|cannot)\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/\bshan't\b/g, 'shall not').replace(/\blet's\b/g, 'let us')
+    .replace(/n't\b/g, ' not').replace(/'m\b/g, ' am').replace(/'re\b/g, ' are').replace(/'ll\b/g, ' will')
+    .replace(/'ve\b/g, ' have').replace(/'d\b/g, ' would').replace(/'s\b/g, ' is')
+    .replace(/[^a-z0-9' ]+/g, ' ').replace(/'/g, '');
+  const out = [];
+  for (const w of t.split(/\s+/)) {
+    if (!w) continue;
+    const x = US_SPELL[w] || w;
+    const n = UNITS.indexOf(x);
+    out.push(...(n >= 0 ? String(n) : TENS[x] ? String(TENS[x]) : x === 'hundred' ? '100' : ORDINALS[x] || x).split(' '));
+  }
+  return out;
+}
+// Mots en commun dans le même ordre (plus longue sous-suite commune).
+function common(a, b) {
+  let prev = new Array(b.length + 1).fill(0);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [0];
+    for (let j = 1; j <= b.length; j++) row[j] = a[i - 1] === b[j - 1] ? prev[j - 1] + 1 : Math.max(prev[j], row[j - 1]);
+    prev = row;
+  }
+  return prev[b.length];
+}
+const hasRun = (words, part) => part.length > 0 && words.some((_, i) => part.every((p, k) => words[i + k] === p));
+// Erreurs tolérées (un petit mot mal entendu) : aucune jusqu'à 3 mots, 1 jusqu'à 7, 2 au-delà.
+export const speechTolerance = (n) => (n <= 3 ? 0 : n <= 7 ? 1 : 2);
+// heard : les transcriptions du micro, la plus probable d'abord. Juste si l'une d'elles redonne la phrase
+// (ou un autre ordre accepté) à la tolérance près, avec le morceau à trouver (gap, ou une forme de alt) tel quel.
+export function speechMatch(heard, g) {
+  const list = (Array.isArray(heard) ? heard : [heard]).filter((h) => String(h || '').trim());
+  if (!list.length) return { ok: false, heard: '' };
+  const targets = [g.en, ...(g.orders || []), frontedTime(g.en)].filter(Boolean).map(speechWords);
+  const gaps = [g.gap, ...(g.alt || [])].map(speechWords);
+  let best = { ok: false, heard: list[0], errors: Infinity };
+  for (const h of list) {
+    const w = speechWords(h);
+    const errors = Math.min(...targets.map((t) => Math.max(t.length, w.length) - common(t, w)));
+    const ok = errors <= speechTolerance(targets[0].length) && gaps.some((p) => hasRun(w, p));
+    if (ok) return { ok: true, heard: h };
+    if (errors < best.errors) best = { ok: false, heard: h, errors };
+  }
+  return { ok: false, heard: best.heard };
+}
+// Pas d'exercice à voix haute pour une phrase que la voix lit mal (listen: false, comme Shh!).
+export const speakable = (g) => g.listen !== false;
+// Part des révisions posées à voix haute, quand les exercices à voix haute sont activés (Réglages).
+export const SPEAK_SHARE = 0.25;
+
 // Types de questions :
 // gap    : phrase à trou et sa traduction → 4 propositions
 // type   : phrase à trou et sa traduction → écrire ce qui manque (le verbe à conjuguer entre parenthèses)
 // order  : la traduction → remettre les mots anglais dans l'ordre, avec une étiquette piège
 // listen : Nala dit la phrase sans l'écrire → remettre les mots dans l'ordre
+// speak  : la traduction → la dire en anglais (au micro, ou à voix haute puis l'élève se note)
 // Une phrase nouvelle se découvre toujours par « gap », avec le rappel de la règle.
-export function gramQuestion(x, { canListen = true, rand = Math.random } = {}) {
+export function gramQuestion(x, { canListen = true, canSpeak = false, rand = Math.random } = {}) {
   const g = x.item;
   if (x.kind === 'new') return { ...x, type: 'gap', options: gapOptions(g, rand) };
+  if (canSpeak && speakable(g) && rand() < SPEAK_SHARE) return { ...x, type: 'speak' };
   const r = rand();
   const ord = orderable(g);
   if (canListen && r < 0.2 && ord && g.listen !== false) return { ...x, type: 'listen', tiles: tileSet(g, { rand }) };
@@ -127,11 +194,13 @@ export function gramAnswer(g, { ok = true, kind = 'review' } = {}) {
 
 const fr = (t) => esc(frenchSpaces(t));
 
-// Affiche une question de grammaire dans card, puis appelle done(bonne réponse ?, remarque).
-export function renderGram(card, q, nala, done) {
+// Affiche une question de grammaire dans card, puis appelle done(bonne réponse ?, remarque, options).
+// hooks (exercice à voix haute) : mic (micro activé et utilisable), lang (voix de Nala), noSpeak() (« je ne peux pas parler »).
+export function renderGram(card, q, nala, done, hooks = {}) {
   const g = q.item;
   const head = `<p class="q-theme">${esc(g.title || '')}</p>`;
   if (q.type === 'order' || q.type === 'listen') return showTiles(card, q, nala, done, head);
+  if (q.type === 'speak') return showSpeak(card, q, nala, done, head, hooks);
   const [before, after] = gapParts(g);
   const hint = q.type === 'type' && g.hint ? ` <span class="q-hint">(${esc(g.hint)})</span>` : '';
   const sentence = `<p class="q-sentence" lang="en">${esc(before)}<span class="gap-wrap"><span class="blank" aria-label="mot manquant"></span>${hint}</span>${esc(after)}</p>
@@ -205,5 +274,92 @@ function showTiles(card, q, nala, done, head) {
     check.remove();
     card.querySelector('.replay')?.remove();
     done(ok);
+  });
+}
+
+// Dire la phrase en anglais. Avec le micro : juste si Nala reconnaît la phrase, sinon l'élève compare lui-même.
+// Sans micro : l'élève la dit à voix haute, écoute Nala, puis se note (« Oui » ou « Pas tout à fait »).
+const MIC_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg>';
+function showSpeak(card, q, nala, done, head, hooks) {
+  const g = q.item;
+  const mic = !!hooks.mic;
+  const noMicText = 'Dis la phrase à voix haute, puis écoute la réponse.';
+  card.innerHTML = `${head}
+    <p class="q-label">Dis-le en anglais</p>
+    <p class="q-say">${fr(g.fr)}</p>
+    <div class="speak-zone">
+      ${mic ? `<button class="mic-button" type="button" aria-label="Parler">${MIC_ICON}</button>` : ''}
+      <p class="speak-status" aria-live="polite">${fr(mic ? 'Touche le micro, puis dis la phrase.' : noMicText)}</p>
+    </div>
+    <button class="big-button reveal" type="button"${mic ? ' hidden' : ''}>Écouter la réponse</button>
+    <div class="speak-links">
+      ${mic ? '<button class="link-button show-answer" type="button">Voir la réponse</button>' : ''}
+      <button class="link-button no-speak" type="button">Je ne peux pas parler maintenant</button>
+    </div>`;
+  nala.say('Say it in English!', 'Dis-le en anglais.');
+  const status = (t) => { const el = card.querySelector('.speak-status'); if (el) el.textContent = frenchSpaces(t); };
+  const clear = () => { stopListening({ discard: true }); nala.listen(false); card.querySelectorAll('.speak-zone, .reveal, .speak-links').forEach((el) => el.remove()); };
+
+  // La réponse dite par Nala, et l'élève se note lui-même.
+  function reveal(heard = '') {
+    clear();
+    const box = document.createElement('div');
+    box.className = 'self-check';
+    box.innerHTML = `${heard ? `<p class="heard">${fr('Nala a entendu :')} «\u00a0<span lang="en">${esc(heard)}</span>\u00a0»</p>` : ''}
+      <p class="q-sentence" lang="en">${esc(g.en)}</p>
+      <button class="link-button replay" type="button">Réécouter</button>
+      <p class="q-label">${fr('Tu l\'avais bien dit ?')}</p>
+      <div class="self-grade">
+        <button class="big-button yes" type="button">Oui</button>
+        <button class="big-button soft no" type="button">Pas tout à fait</button>
+      </div>`;
+    card.append(box);
+    nala.say(g.en);
+    box.querySelector('.replay').addEventListener('click', () => nala.say(g.en));
+    box.querySelector('.self-grade').addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      box.remove();
+      done(b.classList.contains('yes'), '', { selfCheck: true });
+    });
+  }
+  card.querySelector('.reveal').addEventListener('click', () => reveal());
+  card.querySelector('.show-answer')?.addEventListener('click', () => reveal());
+  card.querySelector('.no-speak').addEventListener('click', () => {
+    clear();
+    hooks.noSpeak?.();
+    renderGram(card, { ...q, type: 'gap', options: gapOptions(g) }, nala, done, hooks);
+  });
+
+  const btn = card.querySelector('.mic-button');
+  if (!btn) return;
+  let listening = false;
+  btn.addEventListener('click', async () => {
+    // Deuxième appui : l'écoute s'arrête et le micro rend ce qu'il a entendu.
+    if (listening) { stopListening(); return; }
+    listening = true;
+    btn.classList.add('on');
+    btn.setAttribute('aria-label', 'Arrêter');
+    status('Je t\'écoute…');
+    nala.listen(true);
+    let heard = null, code = '';
+    try { heard = await listenOnce({ lang: hooks.lang || 'en-GB' }); } catch (e) { code = String(e); }
+    if (!card.contains(btn)) return; // question quittée entre-temps
+    listening = false;
+    btn.classList.remove('on');
+    btn.setAttribute('aria-label', 'Parler');
+    nala.listen(false);
+    if (heard) {
+      const m = speechMatch(heard, g);
+      if (m.ok) { clear(); done(true, 'Nala t\'a bien compris !'); } else reveal(m.heard);
+      return;
+    }
+    if (code === 'no-speech' || code === 'aborted') { status('Je n\'ai rien entendu. Touche le micro et parle.'); return; }
+    // Micro bloqué ou absent : on continue sans, l'élève se note lui-même.
+    hooks.micFailed?.(code);
+    btn.remove();
+    card.querySelector('.show-answer')?.remove();
+    card.querySelector('.reveal').hidden = false;
+    status(`${micMessage(code)} ${noMicText}`);
   });
 }

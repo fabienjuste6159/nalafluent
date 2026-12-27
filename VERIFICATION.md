@@ -42,6 +42,15 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 - [ ] Après une erreur, la ligne de rappel s'affiche dans la correction.
 - [ ] Plus loin dans le jeu (par exemple après le défi du niveau 4) : les phrases parlent du passé, de la météo et des vêtements.
 
+**Parler** (une question par séance environ, à partir de la 2e séance : il faut des phrases déjà vues)
+
+- [ ] « Dis-le en anglais » : la phrase en français, « Écouter la réponse ». Nala dit la phrase, puis « Oui » ou « Pas tout à fait ».
+- [ ] « Je ne peux pas parler maintenant » : la question devient une phrase à trou, et plus de « Dis-le en anglais » jusqu'au lendemain.
+- [ ] Réglages, Parler : l'interrupteur « Micro » affiche la phrase d'explication puis demande confirmation. « Tester le micro » : le téléphone demande l'autorisation, puis « Le micro marche. Nala a entendu : … ».
+- [ ] Avec le micro, dans une séance : touche le micro, dis la phrase. Bien dite, c'est juste tout de suite. Mal dite, « Nala a entendu : … » et on se note.
+- [ ] iPhone : le micro dans Safari, puis dans l'appli installée (s'il ne marche pas, un message le dit et l'exercice continue sans micro). Après le micro, la voix de Nala est-elle toujours assez forte ?
+- [ ] Android (Chrome) : le micro.
+
 **Niveaux** (à essayer sur ton téléphone, pas sur celui de l'élève, car le défi change son niveau)
 
 - [ ] Après « Commencer », l'accueil montre « Niveau 1 · Le présent » et le bouton « Séance du jour » sans faire défiler.
@@ -81,10 +90,11 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 
 ## Déjà vérifié automatiquement (décembre 2026)
 
-- 121 tests dans `tests.html` : tolérance de saisie (verbes, mots et phrases), QCM sur les 91 verbes, les 555 mots et les 300 phrases, phrases remises en ordre (autres ordres justes, étiquette piège), boîtes de Leitner, séance mélangée verbes, phrases et mots, niveaux et défi du niveau, série, export / import, défis, caresse de Nala, choix de la voix, contenu du vocabulaire et de la grammaire.
+- 125 tests dans `tests.html` : tolérance de saisie (verbes, mots et phrases), phrase dite au micro (formes du micro, petite erreur tolérée, faute de grammaire refusée), QCM sur les 91 verbes, les 555 mots et les 300 phrases, phrases remises en ordre (autres ordres justes, étiquette piège), boîtes de Leitner, séance mélangée verbes, phrases et mots, niveaux et défi du niveau, série, export / import, défis, caresse de Nala, choix de la voix, contenu du vocabulaire et de la grammaire.
 - 7 séances jouées de bout en bout dans le navigateur, avec les 4 types de questions sur les mots, à 375 et 320 px, en thème clair et sombre.
 - 12 séances et un défi joués avec la grammaire : les 4 types d'exercices de phrases (trou, saisie, étiquettes, écoute), bonnes et mauvaises réponses, à 375 px en clair et 320 px en sombre.
 - Les 210 phrases des niveaux 4 à 10 affichées une à une en trou, saisie et étiquettes à 320 px : rien ne dépasse. 2 séances jouées à chacun de ces niveaux.
+- « Dis-le en anglais » joué avec un micro simulé, à 375 px clair et 320 px sombre : sans micro (Oui, Pas tout à fait), phrase reconnue, phrase pas reconnue, silence, micro bloqué, séance quittée pendant l'écoute (rien n'est compté), « Je ne peux pas parler maintenant », réglages du micro (explication, refus, confirmation, test). 4 défis du niveau joués : aucune question à voix haute.
 - Niveaux joués dans le navigateur : séance au niveau 1, défi réussi (niveau 2), défi raté, défi proposé quand le niveau est su, parcours dans Progrès.
 - Accueil : bouton principal visible sans défiler de 320 × 568 (iPhone SE) à 414 × 896.
 - Tous les écrans à 375 px et 320 px, en thème clair et sombre : pas de défilement horizontal, zones tactiles d'au moins 44 px, champs en 16 px, contraste du texte suffisant.

@@ -1,7 +1,7 @@
 // NalaFluent : point d'entrée et navigation entre écrans.
 import { createAvatar } from './avatar.js';
 import { load, save, askPersist } from './storage.js';
-import { hasEnglishVoice } from './speech.js';
+import { hasEnglishVoice, canRecognize, stopListening, lastListen } from './speech.js';
 import { todayStr, updateStreak, currentStreak, masteredCount } from './srs.js';
 import { flattenVocab } from './modules/vocab.js';
 import { flattenGrammar } from './modules/grammar.js';
@@ -44,6 +44,7 @@ const depth = () => history.state?.depth || 0;
 function show(name, push = true) {
   const prev = current;
   current = name;
+  if (prev === 'session' && name !== 'session') stopListening({ discard: true });
   for (const s of SCREENS) $('screen-' + s).hidden = s !== name;
   if (SLOTS[name]) $(SLOTS[name]).append($('nala-wrap'));
   const tab = TAB_OF[name];
@@ -121,6 +122,11 @@ const sessionModule = createSession({
   get grams() { return grams; },
   state, save: persist, nala, today,
   canListen: () => state.settings.sound !== false && hasEnglishVoice(),
+  // Exercices à voix haute : activés par défaut, sauf si l'élève a dit « je ne peux pas parler » aujourd'hui.
+  canSpeak: () => state.settings.speak !== false && state.noSpeak !== today(),
+  // Micro : coupé par défaut, un parent l'active dans Réglages. Bloqué ou absent : l'élève se note lui-même.
+  canMic: () => state.settings.mic === true && canRecognize() && !lastListen.blocked,
+  micFailed: () => { lastListen.blocked = true; },
   onFinish: ({ good, total, boss }) => {
     let bonus = FINISH_BONUS;
     let title = good === total ? 'Parfait, sans faute !' : good >= total / 2 ? 'Séance terminée, bravo !' : 'Séance terminée !';

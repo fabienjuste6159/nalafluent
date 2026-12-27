@@ -19,7 +19,7 @@
     import { record, pickSession, pickDaily, dailyPools, addDays, updateStreak, currentStreak, INTERVALS } from './js/srs.js';
     import { checkForm, qcmOptions, listenable, listenQuestion, buildQuestions } from './js/modules/verbs.js';
     import { flattenVocab, checkWord, wordOptions, wordKind, wordListenable, wordQuestion } from './js/modules/vocab.js';
-    import { flattenGrammar, gapParts, checkGap, gapOptions, tiles, checkOrder, tileSet, frontedTime, gramQuestion, gramAnswer, orderable, KEEP_CAPS } from './js/modules/grammar.js';
+    import { flattenGrammar, gapParts, checkGap, gapOptions, tiles, checkOrder, tileSet, frontedTime, gramQuestion, gramAnswer, orderable, KEEP_CAPS, speechWords, speechMatch } from './js/modules/grammar.js';
     import { buildDaily } from './js/modules/session.js';
     import { assignLevels, rankFor, levelContent, levelStatus, pickBoss, bossPass, levelUp } from './js/levels.js';
     import { exportCode, importCode } from './js/storage.js';
@@ -108,7 +108,7 @@
     check('Export puis import : progression identique', back && back.points === 120 && back.verbs.go.box === 3 && back.name === 'Élève');
     check('Import d\'un code invalide refusé', importCode('n\'importe quoi') === null);
     const old = importCode(exportCode({ version: 1, points: 5, settings: { voice: 'en-US' } }));
-    check('Ancien code sans tous les réglages : réglages complétés', old && old.settings.voice === 'en-US' && old.settings.rate === 0.9 && old.settings.sound === true && old.verbs && old.petted === false && old.vocab && !Object.keys(old.vocab).length);
+    check('Ancien code sans tous les réglages : réglages complétés', old && old.settings.voice === 'en-US' && old.settings.rate === 0.9 && old.settings.sound === true && old.settings.speak === true && old.settings.mic === false && old.verbs && old.petted === false && old.vocab && !Object.keys(old.vocab).length);
 
     // Choix de la voix
     const vx = (name, lang, local = true) => ({ name, lang, localService: local });
@@ -282,6 +282,29 @@
     check('Écoute : jamais pour une phrase marquée listen: false (Shh!) ni trop longue', listenGOk);
     check('Correction : le rappel de la règle après une erreur, pas après une bonne réponse ni deux fois pour une phrase nouvelle',
       gramAnswer(p01, { ok: false }).note === p01.tip && !gramAnswer(p01, { ok: false, kind: 'new' }).note && !gramAnswer(p01, { ok: true }).note && gramAnswer(p01).speech === p01.en);
+
+    // Parler : exercice à voix haute et comparaison avec ce que le micro a entendu
+    const gSpeak = G.map((item) => gramQuestion({ item, kind: 'review', mod: 'gram' }, { canListen: false, canSpeak: true }));
+    check('Parler : une partie des révisions à voix haute, jamais sans le réglage, ni pour une phrase nouvelle ou listen: false',
+      gSpeak.some((q) => q.type === 'speak') && !gRev.some((q) => q.type === 'speak')
+      && G.every((item) => gramQuestion({ item, kind: 'new' }, { canSpeak: true, rand: () => 0 }).type === 'gap')
+      && G.filter((g) => g.listen === false).length > 0
+      && G.filter((g) => g.listen === false).every((item) => gramQuestion({ item, kind: 'review' }, { canSpeak: true, rand: () => 0 }).type !== 'speak')
+      && buildDaily(G.slice(0, 40).map((item) => ({ item, kind: 'review', mod: 'gram' })), [], [], { canSpeak: true }).some((q) => q.type === 'speak'));
+    check('Parler : le micro écrit à sa façon (I will, 8:00, 100, favorite, Mom, twenty-five)',
+      speechWords("I'll be there at eight o'clock.").join(' ') === speechWords('I will be there at 8:00').join(' ')
+      && speechWords('A hundred years ago').join(' ') === '100 years ago' && speechWords('My favourite Mum').join(' ') === 'my favorite mom'
+      && speechWords('twenty-five').join(' ') === '25' && speechWords("We can't, it won't").join(' ') === 'we can not it will not');
+    check('Parler : la phrase dite est reconnue, aussi avec le complément devant ou un petit mot mal entendu',
+      speechMatch(['my sister plays the piano every day'], p01).ok && speechMatch(['Every day, my sister plays the piano.'], p01).ok
+      && speechMatch(['my sister plays piano every day'], p01).ok && speechMatch(["Don't worry, I will help you with your suitcase"], Gi('fut-03')).ok
+      && speechMatch(['If I lose my keys my mom will be angry'], Gi('cond-13')).ok && speechMatch(['what were you doing at 8:00'], Gi('past-08')).ok
+      && speechMatch(['this forest was planted 100 years ago'], Gi('pass-02')).ok);
+    const alt2 = speechMatch(['what are you doing at 8', 'what were you doing at 8:00'], Gi('past-08'));
+    check('Parler : la faute de grammaire ou une autre phrase refusées, la 2e proposition du micro essayée',
+      !speechMatch(['my sister play the piano every day'], p01).ok && !speechMatch(['hello Nala'], p01).ok && speechMatch(['hello Nala'], p01).heard === 'hello Nala'
+      && !speechMatch([], p01).ok && !speechMatch([''], p01).ok && alt2.ok && alt2.heard === 'what were you doing at 8:00'
+      && !speechMatch(['what are you doing at 8'], Gi('past-08')).ok);
 
     // Séance du jour : verbes, phrases et mots mélangés
     const empty = () => ({ verbs: {}, vocab: {}, gram: {} });

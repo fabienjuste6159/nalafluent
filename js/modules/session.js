@@ -20,7 +20,8 @@ export function buildDaily(items, verbs, words, opts = {}) {
 }
 const RENDER = { verb: renderVerb, word: renderWord, gram: renderGram };
 
-// ctx : { verbs, words, grams (getters), state, save, nala, today(), canListen(), onFinish({ good, total, boss }) }
+// ctx : { verbs, words, grams (getters), state, save, nala, today(), canListen(), canSpeak(), canMic(), micFailed(code),
+//         onFinish({ good, total, boss }) }
 export function createSession(ctx) {
   const card = document.getElementById('question');
   const bar = document.getElementById('progress-bar');
@@ -32,7 +33,9 @@ export function createSession(ctx) {
     const level = ctx.state.level || 1;
     const items = boss ? pickBoss(level, ctx.verbs, ctx.words, ctx.grams)
       : pickDaily(dailyPools(ctx.verbs, ctx.words, ctx.grams), ctx.state, ctx.today(), { rank: rankFor(level) });
-    session = { questions: buildDaily(items, ctx.verbs, ctx.words, { canListen: ctx.canListen() }), i: 0, good: 0, boss };
+    // Pas d'exercice à voix haute dans le défi du niveau : l'élève s'y noterait lui-même.
+    const canSpeak = !boss && !!ctx.canSpeak?.();
+    session = { questions: buildDaily(items, ctx.verbs, ctx.words, { canListen: ctx.canListen(), canSpeak }), i: 0, good: 0, boss };
     const n = session.questions.length;
     document.getElementById('boss-tag').textContent = boss ? `Défi du niveau ${level} · ${bossPass(n)} sur ${n} pour passer` : '';
     show();
@@ -44,12 +47,21 @@ export function createSession(ctx) {
     bar.style.width = `${(session.i / n) * 100}%`;
     counter.textContent = `${session.i + 1}/${n}`;
     ctx.nala.listen(false);
-    const done = (ok, note) => answer(q, ok, note);
-    RENDER[q.mod](card, q, ctx.nala, done);
+    const done = (ok, note, opts) => answer(q, ok, note, opts);
+    RENDER[q.mod](card, q, ctx.nala, done, { mic: !!ctx.canMic?.(), lang: ctx.state.settings?.voice, noSpeak, micFailed: ctx.micFailed });
+  }
+
+  // « Je ne peux pas parler maintenant » : plus d'exercice à voix haute aujourd'hui.
+  function noSpeak() {
+    ctx.state.noSpeak = ctx.today();
+    ctx.save();
+    session.questions = session.questions.map((x, k) => (k > session.i && x.type === 'speak'
+      ? gramQuestion({ item: x.item, kind: x.kind, mod: x.mod }, { canListen: ctx.canListen() }) : x));
   }
 
   // Correction immédiate : réaction de Nala, bonne réponse dite et affichée, sauvegarde.
-  function answer(q, ok, note = '') {
+  // opts.selfCheck : l'élève s'est noté après avoir écouté Nala, elle ne redit pas la phrase.
+  function answer(q, ok, note = '', opts = {}) {
     const s = ctx.state;
     if (!s[STORES[q.mod]]) s[STORES[q.mod]] = {};
     const store = s[STORES[q.mod]];
@@ -59,7 +71,8 @@ export function createSession(ctx) {
     ctx.save();
     try { navigator.vibrate?.(ok ? 20 : [30, 40, 30]); } catch { /* pas de vibration */ }
     const a = q.mod === 'verb' ? verbAnswer(q.item) : q.mod === 'gram' ? gramAnswer(q.item, { ok, kind: q.kind }) : wordAnswer(q.item);
-    if (ok) ctx.nala.happy(a.speech); else ctx.nala.encourage(a.speech);
+    const speech = opts.selfCheck ? '' : a.speech;
+    if (ok) ctx.nala.happy(speech); else ctx.nala.encourage(speech);
 
     const last = session.i === session.questions.length - 1;
     const lang = a.lang ? ` lang="${a.lang}"` : '';

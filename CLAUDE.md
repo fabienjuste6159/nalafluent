@@ -189,6 +189,20 @@ Format dans `data/grammar.json` :
 
 **Générateur :** les phrases sont écrites dans un script Python (dans le bloc-notes de session de Claude Code, pas dans le dépôt) qui vérifie tout avant d'écrire le JSON : trou présent une seule fois, 3 pièges différents, aucun piège égal à une bonne réponse, 12 mots au plus, rappel de 3 lignes de 100 signes au plus, majuscules au milieu d'une phrase limitées aux noms propres connus, autres ordres avec les mêmes mots, orthographe anglaise et française (correcteur `pyspellchecker`). Les noms propres connus sont ceux de `KEEP_CAPS`, lus dans `js/modules/grammar.js`. `tests.html` refait ces vérifications sur le fichier en ligne. Le bloc-notes peut être effacé : `data/grammar.json` fait foi, et une petite correction peut s'y faire directement, `tests.html` revérifie tout.
 
+### Version 4 : parler (décembre 2026)
+
+**Dis-le en anglais** : un exercice de plus pour les phrases de grammaire. Nala montre la phrase en français, l'élève la dit en anglais.
+
+- **Quand** : environ une révision de phrase sur quatre (`SPEAK_SHARE` dans `js/modules/grammar.js`), soit à peu près une question par séance. Jamais pour une phrase nouvelle, ni pour une phrase marquée `"listen": false`, ni dans le défi du niveau (l'élève s'y noterait lui-même).
+- **Sans micro** (réglage par défaut) : l'élève dit la phrase à voix haute, touche « Écouter la réponse », Nala dit la phrase et l'affiche, puis l'élève se note : « Oui » ou « Pas tout à fait ». Sur l'honneur, comme les défis.
+- **Avec le micro** : un gros bouton micro. Si Nala reconnaît la phrase, c'est juste tout de suite (« Nala t'a bien compris ! »). Sinon, la réponse s'affiche avec « Nala a entendu : « … » », et l'élève se note lui-même : le micro se trompe parfois, l'élève n'est pas puni pour ça. Rien entendu : on peut retoucher le micro. Micro bloqué, absent ou sans internet : un message, puis l'exercice continue sans micro jusqu'au prochain lancement de l'appli.
+- **Comparaison** (`speechMatch`, testée dans `tests.html`) : les deux textes sont ramenés aux mêmes mots (*I will* pour *I'll*, *8:00* pour *eight o'clock*, chiffres, orthographe américaine du micro : *favorite*, *Mom*). Juste si la phrase (ou un autre ordre accepté) est retrouvée avec au plus 1 mot de différence jusqu'à 7 mots, 2 au-delà, et le morceau à trouver (`gap`, ou une forme de `alt`) tel quel : *My sister play the piano* est refusé. Le micro propose plusieurs transcriptions, on les essaie toutes.
+- **« Je ne peux pas parler maintenant »** (dans le bus, en classe) : la question devient une phrase à trou, et plus aucun exercice à voix haute jusqu'au lendemain (`noSpeak` dans la sauvegarde).
+- **Réglages, panneau Parler** : « Exercices à voix haute » (activé par défaut) et « Micro (pour un parent) », coupé par défaut. Le micro ne s'active qu'après la phrase d'explication (*la voix est envoyée à Google ou à Apple, il faut internet*), affichée sous l'interrupteur et redemandée dans une fenêtre de confirmation. Un bouton « Tester le micro » fait demander l'autorisation par le téléphone et montre ce que Nala a entendu. Le navigateur ne connaît pas le micro : le panneau le dit, l'élève se note lui-même.
+- **Code** : écoute dans `js/speech.js` (`listenOnce`, `stopListening`, `micMessage`), exercice dans `js/modules/grammar.js` (`showSpeak`). L'écoute s'arrête quand on quitte la question ou la séance, et ce qui a été entendu est alors jeté.
+- **iPhone** : la reconnaissance marche dans Safari, souvent pas dans l'appli installée sur l'écran d'accueil (erreur `service-not-allowed`, message prévu). Après le micro, la voix de Nala peut sortir moins fort : à vérifier sur le téléphone.
+- **Pas encore fait** : répondre à une question de Nala (*What's your name?*), réponse libre impossible à vérifier sans IA. On pourra l'ajouter en auto-évaluation.
+
 ### Niveaux (décembre 2026)
 
 **Objectif du propriétaire :** arriver à parler et à s'exercer comme dans une appli de langues par niveaux : des exercices courts, des phrases à construire, à écouter et à dire. S'il manque un thème ou une partie pour y arriver, on l'ajoute. On reprend le principe de ce type d'appli, pas son nom ni son look : NalaFluent garde Nala et son propre style.
@@ -218,7 +232,7 @@ Format dans `data/grammar.json` :
 **Étapes suivantes, dans l'ordre :**
 
 1. **Grammaire et phrases** : fait, les 10 chapitres (voir Version 3).
-2. **Parler** : répéter une phrase de Nala, répondre à une question. Au micro si le téléphone le permet (`SpeechRecognition` : bien sur Android avec Chrome, moins sûr sur iPhone, surtout dans l'appli installée ; internet nécessaire ; la voix passe par Google ou Apple, donc micro coupé par défaut et une phrase d'explication avant la première utilisation). Sinon, l'élève dit la phrase à voix haute, écoute Nala et se note lui-même.
+2. **Parler** : fait, l'exercice « Dis-le en anglais » (voir Version 4).
 3. **Les 7 nouveaux thèmes** marqués d'une étoile, déjà placés dans `levels.json` (identifiants : quotidien, courses, meteo, pays, animaux, loisirs, fetes).
 
 ### Versions suivantes
@@ -227,7 +241,7 @@ Format dans `data/grammar.json` :
 |---|---|---|
 | v2 | Vocabulaire | Fait (décembre 2026) : 13 thèmes en exercices, mélangés aux verbes dans la séance du jour, en répétition espacée |
 | v3 | Grammaire et phrases | Fait (décembre 2026) : un chapitre de 30 phrases par niveau, 300 phrases en exercices (voir Version 3) |
-| v4 | Oral | Dans les niveaux : l'avatar dit une phrase ou pose une question, l'élève répond au micro si le navigateur le permet, sinon il lit sa réponse à voix haute et s'auto-évalue |
+| v4 | Oral | Fait (décembre 2026) : « Dis-le en anglais » dans la séance du jour, au micro si un parent l'active, sinon l'élève se note lui-même (voir Version 4). Reste : répondre à une question de Nala |
 | v5 | Récompenses | Tenues et accessoires de l'avatar débloqués avec les points, badges |
 | v6 | Espace parent | Résumé de la semaine, protégé par un code simple, sans envoi de données |
 
@@ -325,7 +339,7 @@ L'application ne collecte aucune donnée : l'utilisateur est mineur, et il n'y a
 - Pas de compte, pas de nom, pas d'adresse e-mail, pas d'âge demandé. Un prénom ou pseudo facultatif, stocké uniquement sur l'appareil, pour que l'avatar salue l'élève.
 - Aucun outil de statistiques, aucun cookie publicitaire, aucune police ni script chargé depuis un service tiers qui pourrait suivre l'utilisateur. On utilise les polices système du téléphone : rien à télécharger ni à inclure.
 - La progression est stockée dans `localStorage`, sous une seule clé versionnée (`nalafluent.v1`), pour pouvoir faire évoluer le format sans perdre les données existantes.
-- La reconnaissance vocale (v4) passe par le moteur du navigateur. Sur certains navigateurs, la voix est traitée par les serveurs d'Apple ou de Google : l'app doit l'indiquer en une phrase avant la première utilisation du micro, et le micro reste désactivé par défaut.
+- La reconnaissance vocale (v4) passe par le moteur du navigateur. Sur certains navigateurs, la voix est traitée par les serveurs d'Apple ou de Google : l'app l'indique en une phrase avant d'activer le micro (Réglages, panneau Parler, puis une confirmation), et le micro reste désactivé par défaut. L'appli ne garde ni la voix ni le texte entendu. La page « À propos » le dit aussi.
 - Une page « À propos » courte indique ces points en français simple.
 
 ## Design et ergonomie
@@ -440,6 +454,14 @@ La v1 est terminée quand tous ces points passent sur un vrai iPhone (Safari et 
 - *does not* est accepté pour *doesn't*, *Why do not you* est refusé
 - Les étiquettes se placent et se retirent d'un appui, l'étiquette piège n'est jamais une bonne réponse
 - *Every day my sister plays the piano* est accepté comme *My sister plays the piano every day*
+
+**v4 (parler) :**
+
+- Micro coupé par défaut : « Dis-le en anglais » se fait à voix haute, puis l'élève écoute Nala et se note
+- Le micro ne s'active qu'après la phrase d'explication et une confirmation
+- Avec le micro, la phrase bien dite est reconnue, *My sister play the piano* est refusé
+- « Je ne peux pas parler maintenant » remplace la question et coupe l'oral jusqu'au lendemain
+- Jamais de question à voix haute dans le défi du niveau
 
 **Niveaux :**
 
