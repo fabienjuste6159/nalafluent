@@ -52,6 +52,15 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 - [ ] iPhone : le micro dans Safari, puis dans l'appli installée (s'il ne marche pas, un message le dit et l'exercice continue sans micro). Après le micro, la voix de Nala est-elle toujours assez forte ?
 - [ ] Android (Chrome) : le micro.
 
+**Récompenses** (accessoires de Nala et badges)
+
+- [ ] Après la première séance (50 points) : en fin de séance, « Nouveau pour Nala : le nœud rose » et « Lui mettre ». Un appui : Nala le porte et demande *Do you like my bow?*
+- [ ] Le nœud reste sur Nala partout : accueil, séance, défis, et après avoir fermé et rouvert l'appli.
+- [ ] Accueil : le cintre à droite de Nala ouvre « Les accessoires de Nala ». Un accessoire débloqué se met d'un appui, se retire d'un deuxième. Un accessoire verrouillé : Nala dit combien de points il manque.
+- [ ] Un point rose sur le cintre quand un accessoire est nouveau, sur « Progrès » quand un badge est nouveau. Il disparaît une fois l'écran ouvert.
+- [ ] Onglet Progrès : « Les accessoires de Nala » et « Tes badges » (en couleur ceux gagnés, en gris les autres avec ce qu'il faut faire).
+- [ ] Les accessoires ont l'air bien posés sur Nala sur ton téléphone (lunettes sur les yeux, chapeaux entre les oreilles), en clair et en sombre.
+
 **Niveaux** (à essayer sur ton téléphone, pas sur celui de l'élève, car le défi change son niveau)
 
 - [ ] Après « Commencer », l'accueil montre « Niveau 1 · Le présent » et le bouton « Séance du jour » sans faire défiler.
@@ -92,14 +101,15 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 
 ## Déjà vérifié automatiquement (décembre 2026)
 
-- 129 tests dans `tests.html` : tolérance de saisie (verbes, mots et phrases, *Happy birthday!* avec son point d'exclamation), phrase dite au micro (formes du micro, petite erreur tolérée, faute de grammaire refusée), QCM sur les 91 verbes, les 869 mots et les 300 phrases, phrases remises en ordre (autres ordres justes, étiquette piège), boîtes de Leitner, séance mélangée verbes, phrases et mots, niveaux et défi du niveau, série, export / import, défis, caresse de Nala, choix de la voix, contenu du vocabulaire et de la grammaire.
+- 148 tests dans `tests.html` : accessoires et badges (points de déblocage, un accessoire par emplacement, dessins valides, badges gagnés une seule fois et gardés, ancienne sauvegarde), tolérance de saisie (verbes, mots et phrases, *Happy birthday!* avec son point d'exclamation), phrase dite au micro (formes du micro, petite erreur tolérée, faute de grammaire refusée), QCM sur les 91 verbes, les 869 mots et les 300 phrases, phrases remises en ordre (autres ordres justes, étiquette piège), boîtes de Leitner, séance mélangée verbes, phrases et mots, niveaux et défi du niveau, série, export / import, défis, caresse de Nala, choix de la voix, contenu du vocabulaire et de la grammaire.
 - 7 séances jouées de bout en bout dans le navigateur, avec les 4 types de questions sur les mots, à 375 et 320 px, en thème clair et sombre.
 - Les 869 mots affichés un à un dans les 4 types de questions, à 320 px sombre et 375 px clair : pas de défilement horizontal, aucun texte qui sort d'un bouton, la question et ses propositions tiennent dans l'écran. Un seul mot reste coupé avec un tiret à 320 px (*cyberharcè-lement*).
 - 12 séances et un défi joués avec la grammaire : les 4 types d'exercices de phrases (trou, saisie, étiquettes, écoute), bonnes et mauvaises réponses, à 375 px en clair et 320 px en sombre.
 - Les 210 phrases des niveaux 4 à 10 affichées une à une en trou, saisie et étiquettes à 320 px : rien ne dépasse. 2 séances jouées à chacun de ces niveaux.
 - « Dis-le en anglais » joué avec un micro simulé, à 375 px clair et 320 px sombre : sans micro (Oui, Pas tout à fait), phrase reconnue, phrase pas reconnue, silence, micro bloqué, séance quittée pendant l'écoute (rien n'est compté), « Je ne peux pas parler maintenant », réglages du micro (explication, refus, confirmation, test). 4 défis du niveau joués : aucune question à voix haute.
 - Niveaux joués dans le navigateur : séance au niveau 1, défi réussi (niveau 2), défi raté, défi proposé quand le niveau est su, parcours dans Progrès.
-- Accueil : bouton principal visible sans défiler de 320 × 568 (iPhone SE) à 414 × 896.
+- Accueil : bouton principal visible sans défiler de 320 × 568 (iPhone SE) à 414 × 896, avec le cintre des accessoires (mêmes positions qu'avant la v5).
+- Récompenses jouées dans le navigateur, à 375 px clair et 320 px sombre : accessoire débloqué en fin de séance et mis d'un appui, écran des accessoires (mettre, enlever, remplacer, verrouillé), tenue complète en séance, badges dans Progrès, points roses, défi qui débloque un accessoire, tenue retrouvée après un code de sauvegarde.
 - Tous les écrans à 375 px et 320 px, en thème clair et sombre : pas de défilement horizontal, zones tactiles d'au moins 44 px, champs en 16 px, contraste du texte suffisant.
 - Aucune requête vers un autre domaine que celui de l'appli.
 - Tous les fichiers de l'appli sont dans le cache hors connexion. Hors connexion, une séance complète se fait.

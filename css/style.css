@@ -342,3 +342,70 @@ body.has-tabbar #app { padding-bottom: calc(84px + env(safe-area-inset-bottom));
 .p-text b { font-size: 1rem; }
 .p-text span { color: var(--muted); font-size: 0.85rem; }
 .p-right { font-weight: 800; color: var(--main-ink); }
+
+/* ---------- Récompenses (v5) : accessoires de Nala, badges ---------- */
+/* Le cintre est à droite de Nala, dans son emplacement de l'accueil. */
+#home-slot { position: relative; width: 100%; }
+.wardrobe-button { position: absolute; top: 4px; right: 0; z-index: 1; display: grid; place-items: center; color: var(--main-ink); }
+.wardrobe-button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wardrobe-button .badge { top: 1px; right: 1px; }
+.screen-nala { text-align: left; align-items: stretch; }
+.slot-wardrobe .nala-wrap { flex-direction: row; align-items: center; gap: 12px; }
+.slot-wardrobe .avatar { width: 124px; flex: none; }
+.slot-wardrobe .bubble { flex: 1; text-align: left; font-size: 1rem; }
+.wardrobe-body { display: flex; flex-direction: column; gap: 10px; }
+.w-points { margin: 0; font-weight: 700; color: var(--muted); }
+.w-points b { color: var(--main-ink); font-size: 1.2rem; }
+.items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.item {
+  width: 100%; height: 100%; min-height: 112px; padding: 8px 4px; border: 2px solid var(--line); border-radius: 18px;
+  background: var(--card); color: var(--text); font: inherit; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px;
+  transition: transform 0.08s;
+}
+.item > svg { width: 100%; height: 44px; padding: 3px; border-radius: 12px; background: #f6f4ff; }
+.item:active { transform: scale(0.97); }
+.i-name { font-size: 0.82rem; font-weight: 800; line-height: 1.15; text-align: center; -webkit-hyphens: auto; hyphens: auto; }
+.i-meta { margin-top: auto; font-size: 0.78rem; font-weight: 700; color: var(--muted); display: inline-flex; align-items: center; gap: 3px; }
+.item.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.item.on .i-meta { color: var(--accent-ink); }
+.item.locked > svg { filter: grayscale(1); opacity: 0.4; }
+.item.locked .i-name { color: var(--muted); }
+.lock { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+
+.wardrobe-entry {
+  width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 0; border-radius: 22px;
+  background: var(--card); box-shadow: 0 6px 20px rgb(0 0 0 / 0.07); color: var(--text); font: inherit; text-align: left; cursor: pointer;
+}
+.we-thumb { width: 64px; height: 50px; flex: none; display: grid; place-items: center; border-radius: 14px; background: #f6f4ff; }
+.we-thumb svg { width: 54px; height: 40px; }
+.we-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.we-text span { color: var(--muted); font-size: 0.9rem; }
+.we-go { font-size: 1.8rem; line-height: 1; color: var(--main-ink); }
+.h-count { margin-left: 6px; font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+.badges { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.badges li {
+  padding: 10px 6px; border-radius: 18px; background: var(--card); box-shadow: 0 4px 14px rgb(0 0 0 / 0.06);
+  display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+}
+.badges b { font-size: 0.85rem; line-height: 1.15; }
+.badges small { font-size: 0.75rem; line-height: 1.2; color: var(--muted); }
+.badges li.locked b { color: var(--muted); }
+.badges li.new { outline: 3px solid var(--accent); }
+.badges li.new small { color: var(--accent-ink); font-weight: 800; }
+.medal { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18); }
+.medal svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.medal.off { background: var(--line); color: var(--muted); box-shadow: none; }
+
+.rewards { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.reward {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px; border-left: 6px solid var(--accent);
+  background: var(--card); box-shadow: 0 4px 14px rgb(0 0 0 / 0.06); text-align: left;
+}
+.reward p { margin: 0; flex: 1; font-size: 0.98rem; }
+.r-icons { flex: none; display: flex; gap: 4px; }
+.r-icons .medal { width: 40px; height: 40px; }
+.r-icons .medal svg { width: 24px; height: 24px; }
+.r-item svg { width: 54px; height: 40px; padding: 2px; border-radius: 10px; background: #f6f4ff; }
+.small-button { flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: 99px; background: var(--main); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.r-done { flex: none; font-weight: 800; color: var(--good-ink); }

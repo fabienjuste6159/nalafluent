@@ -138,6 +138,10 @@ export function createAvatar(box, bubble, getSettings = () => ({}), options = {}
     encourage(after = '') { setState('encourage'); say((pick(PHRASES.encourage) + ' ' + after).trim()); },
     celebrate(text) { celebrate(); if (text) say(text); },
     listen(on = true) { setState(on ? 'listen' : null, 0); },
+    // Accessoires (v5) : un calque par groupe acc-* du dessin (voir outfitLayers dans js/accessories.js).
+    wear(layers = {}) {
+      for (const k of ['under', 'neck', 'eyes', 'head']) { const g = svg.querySelector(`#nala-acc-${k}`); if (g) g.innerHTML = layers[k] || ''; }
+    },
     svg,
   };
 }

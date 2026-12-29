@@ -7,7 +7,7 @@ const ICON = {
   locked: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
 };
 
-// ctx : { state, verbs, words, grams, levels (getters), today() }
+// ctx : { state, verbs, words, grams, levels (getters), today(), rewardsHTML() }
 export function createProgress(ctx) {
   const root = document.getElementById('progress-body');
 
@@ -58,6 +58,7 @@ export function createProgress(ctx) {
         <li><b>${s.points}</b><span>points</span></li>
         <li><b>${s.challenges?.done || 0}</b><span>défis réussis</span></li>
       </ul>
+      ${ctx.rewardsHTML?.() || ''}
       ${path ? `<h3>Ton parcours</h3><ol class="path">${path}</ol>` : ''}
       <h3>Tes verbes, boîte par boîte</h3>
       <ul class="boxes">

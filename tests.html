@@ -26,6 +26,9 @@
     import { weekStart, refresh, swap, complete, currentChallenge } from './js/modules/challenges.js';
     import { petPhrase, PET_PHRASES, PET_ENOUGH, frenchSpaces } from './js/avatar.js';
     import { chooseVoice } from './js/speech.js';
+    import { ITEMS, SLOTS, outfitLayers, itemThumb } from './js/accessories.js';
+    import { BADGES, unlockedItems, nextItem, itemsBetween, awardBadges, toggleItem, wornOutfit, newItems, newBadges } from './js/modules/rewards.js';
+    import { nalaSVG } from './js/nala-svg.js';
 
     const results = [];
     const check = (name, ok) => results.push({ name, ok: !!ok });
@@ -385,8 +388,53 @@
 
     check('Bulle : « to have » ? ne se coupe pas avant la ponctuation', frenchSpaces('Participe passé de « to have » ?') === 'Participe passé de «\u00a0to have\u00a0»\u00a0?' && frenchSpaces('Well done! Great job.') === 'Well done! Great job.');
 
+    const page0 = await fetch('index.html').then((r) => r.text());
+    // Récompenses (v5) : accessoires de Nala et badges
+    const ids = ITEMS.map((x) => x.id);
+    check('Accessoires : 12, identifiants uniques, tête, yeux ou cou, rangés par points', ITEMS.length === 12 && new Set(ids).size === 12
+      && ITEMS.every((x, i) => SLOTS.includes(x.slot) && x.name && x.en && /^-?[\d.]+ -?[\d.]+ [\d.]+ [\d.]+$/.test(x.box) && (i === 0 || x.points > ITEMS[i - 1].points)));
+    check('Accessoires : le premier se gagne dès la première séance (50 points)', ITEMS[0].points <= 50);
+    const xml = (svg) => !new DOMParser().parseFromString(svg, 'image/svg+xml').querySelector('parsererror');
+    check('Accessoires : chaque dessin et chaque vignette est un SVG valide', ITEMS.every((x) => xml(`<svg xmlns="http://www.w3.org/2000/svg">${x.svg}</svg>`) && xml(itemThumb(x).replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'))));
+    const nalaDoc = new DOMParser().parseFromString(nalaSVG('contour', 't'), 'image/svg+xml');
+    check('Dessin de Nala : calques des accessoires, ceux de la tête dans la tête (ils bougent avec elle)',
+      ['under', 'neck'].every((k) => nalaDoc.getElementById('t-acc-' + k)) && ['eyes', 'head'].every((k) => nalaDoc.getElementById('t-acc-' + k)?.parentNode.id === 't-head'));
+    check('Débloqués par les points : rien à 0, le nœud à 50, tout à 10 000, prochain accessoire',
+      !unlockedItems(0).length && unlockedItems(50).map((x) => x.id).join() === 'bow' && unlockedItems(10000).length === 12 && nextItem(0).id === 'bow' && nextItem(99999) === null);
+    check('Débloqués par une séance : entre 40 et 320 points, le nœud et les lunettes rondes', itemsBetween(40, 320).map((x) => x.id).join() === 'bow,round-glasses' && !itemsBetween(320, 320).length);
+    const wst = { points: 1200, outfit: {} };
+    const w1 = toggleItem(wst, 'bow'), w2 = toggleItem(wst, 'round-glasses'), w3 = toggleItem(wst, 'cap'), locked = toggleItem(wst, 'crown');
+    check('Mettre un accessoire : un par emplacement, la casquette remplace le nœud, pas d\'accessoire pas débloqué',
+      w1 === 'on' && w2 === 'on' && w3 === 'on' && locked === null && wst.outfit.head === 'cap' && wst.outfit.eyes === 'round-glasses');
+    check('Toucher l\'accessoire porté l\'enlève', toggleItem(wst, 'cap') === 'off' && !wst.outfit.head && wst.outfit.eyes === 'round-glasses');
+    check('Nala ne porte que des accessoires connus et débloqués', JSON.stringify(wornOutfit({ points: 600, outfit: { head: 'crown', eyes: 'round-glasses', neck: 'nope' } })) === '{"eyes":"round-glasses"}'
+      && !Object.keys(wornOutfit({ points: 5000, outfit: { eyes: 'cap' } })).length);
+    const L = outfitLayers({ head: 'cap', neck: 'bandana', eyes: 'sunglasses' });
+    check('Calques : le bandana sous le collier, la casquette agrandie sur la tête', L.under.includes('#2f6fdc') && !L.neck && L.head.includes('scale(1.25)') && L.eyes && !outfitLayers({}).head);
+    check('Badges : 12, avec un nom, une condition et une icône', BADGES.length === 12 && new Set(BADGES.map((b) => b.id)).size === 12 && BADGES.every((b) => b.name && b.how && b.icon && b.color));
+    const bst = { points: 0, streak: 0, lastDay: null, verbs: {}, vocab: {}, challenges: {}, level: 1 };
+    const none = awardBadges(bst, '2026-12-29');
+    bst.lastDay = '2026-12-29'; bst.streak = 3;
+    const got = awardBadges(bst, '2026-12-29').map((b) => b.id);
+    const again = awardBadges(bst, '2026-12-30');
+    check('Badges : rien avant la première séance, puis première séance et 3 jours de suite, une seule fois, avec la date',
+      !none.length && got.join() === 'first,streak3' && !again.length && bst.badges.first === '2026-12-29');
+    check('Badge « Sans faute » seulement après une séance sans erreur', !awardBadges(bst, 'd', { perfect: false }).length && awardBadges(bst, 'd', { perfect: true }).map((b) => b.id).join() === 'perfect');
+    bst.streak = 0;
+    check('Badges gardés même si la série s\'arrête', bst.badges.streak3 && !awardBadges(bst, 'd').length);
+    const mastered = (n) => Object.fromEntries(Array.from({ length: n }, (_, i) => ['v' + i, { box: 5 }]));
+    const big = { lastDay: 'x', streak: 30, spoken: 20, level: 4, finished: true, verbs: mastered(25), vocab: mastered(100), challenges: { done: 1, weeklyDone: true } };
+    check('Badges : tous gagnables (série, voix haute, défis, verbes, mots, niveau A2, parcours)', awardBadges(big, 'd', { perfect: true }).length === 12);
+    check('Badges : 24 verbes maîtrisés ne suffisent pas pour « 25 verbes »', !awardBadges({ verbs: mastered(24) }, 'd').some((b) => b.id === 'verbs25'));
+    const seen = { points: 1000, seenItems: 2, badges: { first: 'd', streak3: 'd' }, seenBadges: ['first'] };
+    check('Nouveautés : accessoires et badges pas encore vus (point rose)', newItems(seen).map((x) => x.id).join() === 'bandana,cap' && newBadges(seen).map((b) => b.id).join() === 'streak3');
+    const oldSave = importCode(exportCode({ version: 1, points: 700 }));
+    check('Ancien code de sauvegarde : récompenses vides, accessoires débloqués par ses points', oldSave.badges && !Object.keys(oldSave.badges).length && oldSave.outfit && oldSave.seenItems === 0
+      && Array.isArray(oldSave.seenBadges) && oldSave.spoken === 0 && newItems(oldSave).length === 3);
+    check('Accessoires de Nala : un écran, un bouton sur l\'accueil, un point rose sur Progrès', /id="screen-nala"/.test(page0) && /id="open-nala"/.test(page0) && /id="progres-badge"/.test(page0));
+
     // Que du jeu : aucun écran de liste à consulter
-    const page = await fetch('index.html').then((r) => r.text());
+    const page = page0;
     check('Que du jeu : pas d\'écran « Liste » (ni verbes ni mots)', !/screen-list|open-list|Liste des/.test(page));
 
     const ko = results.filter((r) => !r.ok);

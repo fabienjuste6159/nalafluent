@@ -25,7 +25,7 @@ Construire NalaFluent, un jeu web gratuit qui aide un élève de 4e-3e à progre
 - L'élève est dans un exercice en 2 appuis maximum après l'ouverture.
 - Pas de texte long : 2 lignes maximum avant d'agir.
 - Chaque appui produit une réaction : l'avatar parle, bouge, des points s'affichent.
-- Peu d'écrans : Accueil, Séance, Défis, Progression, Réglages.
+- Peu d'écrans : Accueil, Séance, Défis, Progression, Réglages (plus, depuis la v5, les accessoires de Nala, ouverts depuis l'accueil ou Progrès).
 
 ## Stack technique et hébergement
 
@@ -55,7 +55,9 @@ L'application est un site statique en HTML, CSS et JavaScript, sans framework et
 ├── css/style.css
 ├── js/
 │   ├── app.js             navigation entre écrans
-│   ├── avatar.js          dessin, animations, voix
+│   ├── avatar.js          états, animations, voix de Nala
+│   ├── nala-svg.js        dessin de Nala (style A)
+│   ├── accessories.js     dessins des accessoires de Nala (v5)
 │   ├── speech.js          synthèse et reconnaissance vocale
 │   ├── storage.js         sauvegarde, export / import
 │   ├── srs.js             répétition espacée (boîtes de Leitner)
@@ -67,7 +69,8 @@ L'application est un site statique en HTML, CSS et JavaScript, sans framework et
 │       ├── challenges.js  défis hors appli (défi du jour, de la semaine, Idées)
 │       ├── progress.js    écran Progression
 │       ├── settings.js    écran Réglages (voix, installation, code de sauvegarde, à propos)
-│       └── grammar.js     exercices de grammaire et phrases (v3)
+│       ├── grammar.js     exercices de grammaire et phrases (v3)
+│       └── rewards.js     accessoires de Nala et badges (v5)
 └── data/
     ├── verbs.json
     ├── challenges.json
@@ -204,6 +207,35 @@ Format dans `data/grammar.json` :
 - **iPhone** : la reconnaissance marche dans Safari, souvent pas dans l'appli installée sur l'écran d'accueil (erreur `service-not-allowed`, message prévu). Après le micro, la voix de Nala peut sortir moins fort : à vérifier sur le téléphone.
 - **Pas encore fait** : répondre à une question de Nala (*What's your name?*), réponse libre impossible à vérifier sans IA. On pourra l'ajouter en auto-évaluation.
 
+### Version 5 : récompenses (décembre 2026)
+
+**Des accessoires pour Nala et des badges**, gagnés en jouant. Les points ne se dépensent pas : un accessoire débloqué l'est pour toujours, rien à acheter ni à perdre.
+
+- **12 accessoires**, débloqués par le total des points (`js/accessories.js`, rangés par points). Le premier arrive après la première séance, le dernier vers 3 mois de jeu quotidien (100 à 150 points par jour).
+
+| Points | Accessoire | Nala dit |
+|---|---|---|
+| 50 | le nœud rose | *bow* |
+| 300 | les lunettes rondes | *glasses* |
+| 600 | le bandana | *bandana* |
+| 1 000 | la casquette | *cap* |
+| 1 500 | les lunettes de soleil | *sunglasses* |
+| 2 000 | le nœud papillon | *bow tie* |
+| 3 000 | le bonnet | *woolly hat* |
+| 4 000 | les lunettes cœur | *heart glasses* |
+| 5 000 | le chapeau de fête | *party hat* |
+| 6 500 | le chapeau haut-de-forme | *top hat* |
+| 8 000 | la médaille d'or | *gold medal* |
+| 10 000 | la couronne | *crown* |
+
+- **Porter** : un accessoire par emplacement (tête, yeux, cou), mis d'un appui, retiré d'un deuxième. Nala le dit en anglais (*Do you like my cap?*). La tenue reste sur Nala partout, séance comprise.
+- **Où** : le cintre à droite de Nala sur l'accueil, la carte « Les accessoires de Nala » dans Progrès, et la fin de séance (« Nouveau pour Nala : … », bouton « Lui mettre »). L'écran des accessoires est rattaché à l'onglet Progrès.
+- **12 badges** (`BADGES` dans `js/modules/rewards.js`) : première séance, 3, 7 et 30 jours de suite, sans faute, 20 phrases dites à voix haute, un défi hors appli, un défi de la semaine, 25 verbes maîtrisés, 100 mots maîtrisés, niveau A2 (niveau 4), parcours terminé. Gagnés une seule fois, avec leur date, et gardés même si la série s'arrête. Dans Progrès : en couleur ceux gagnés, en gris les autres avec ce qu'il faut faire.
+- **Nouveautés** : un point rose sur le cintre (nouvel accessoire) et sur l'onglet Progrès (nouveau badge), qui disparaît une fois l'écran ouvert. Un défi réussi qui débloque quelque chose : Nala le dit dans ses félicitations.
+- **Élève qui jouait avant la v5** : ses accessoires et badges déjà mérités lui sont donnés à l'ouverture, sans fanfare, signalés par le point rose.
+- **Dessin** : même style que Nala (contour `#2b1d14`). Les accessoires se placent dans les groupes vides de `js/nala-svg.js` : `acc-under` (sous le collier), `acc-neck`, et dans la tête `acc-eyes` et `acc-head`, pour bouger avec elle. `avatar.wear()` les remplit.
+- **Sauvegarde** : `outfit` (accessoire porté par emplacement), `badges` (date de chaque badge), `seenItems` et `seenBadges` (pour le point rose), `spoken` (phrases dites à voix haute).
+
 ### Niveaux (décembre 2026)
 
 **Objectif du propriétaire :** arriver à parler et à s'exercer comme dans une appli de langues par niveaux : des exercices courts, des phrases à construire, à écouter et à dire. S'il manque un thème ou une partie pour y arriver, on l'ajoute. On reprend le principe de ce type d'appli, pas son nom ni son look : NalaFluent garde Nala et son propre style.
@@ -243,7 +275,7 @@ Format dans `data/grammar.json` :
 | v2 | Vocabulaire | Fait (décembre 2026) : 20 thèmes, 869 mots en exercices, mélangés aux verbes dans la séance du jour, en répétition espacée |
 | v3 | Grammaire et phrases | Fait (décembre 2026) : un chapitre de 30 phrases par niveau, 300 phrases en exercices (voir Version 3) |
 | v4 | Oral | Fait (décembre 2026) : « Dis-le en anglais » dans la séance du jour, au micro si un parent l'active, sinon l'élève se note lui-même (voir Version 4). Reste : répondre à une question de Nala |
-| v5 | Récompenses | Tenues et accessoires de l'avatar débloqués avec les points, badges |
+| v5 | Récompenses | Fait (décembre 2026) : 12 accessoires pour Nala débloqués par les points, 12 badges (voir Version 5) |
 | v6 | Espace parent | Résumé de la semaine, protégé par un code simple, sans envoi de données |
 
 ## Avatar
@@ -465,6 +497,13 @@ La v1 est terminée quand tous ces points passent sur un vrai iPhone (Safari et 
 - Avec le micro, la phrase bien dite est reconnue, *My sister play the piano* est refusé
 - « Je ne peux pas parler maintenant » remplace la question et coupe l'oral jusqu'au lendemain
 - Jamais de question à voix haute dans le défi du niveau
+
+**v5 (récompenses) :**
+
+- Après la première séance, le nœud rose est débloqué et se met d'un appui depuis la fin de séance
+- Un accessoire verrouillé ne se met pas, Nala dit combien de points il manque
+- La tenue de Nala est conservée après fermeture de l'appli et après un code de sauvegarde
+- Un badge gagné ne se perd pas, même quand la série s'arrête
 
 **Niveaux :**
 

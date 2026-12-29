@@ -57,7 +57,8 @@ export function complete(state, list, type) {
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const CHEERS = ['Awesome! Well done!', 'Great job! Keep it up!', 'Fantastic! Your English is getting better!'];
 
-// ctx : { state, save, nala, today(), list(), onChange() }
+// ctx : { state, save, nala, today(), list(), onChange(), onPoints(before) }
+// onPoints : après un défi réussi, renvoie { en, fr } si un accessoire ou un badge est gagné (v5).
 export function createChallenges(ctx) {
   const cs = () => refresh(ctx.state.challenges, ctx.list(), ctx.today());
 
@@ -90,10 +91,13 @@ export function createChallenges(ctx) {
       if (!btn) return;
       const type = btn.closest('.challenge').dataset.type;
       if (btn.dataset.act === 'done') {
+        const before = ctx.state.points;
         const pts = complete(ctx.state, ctx.list(), type);
+        const reward = pts ? ctx.onPoints?.(before) : null;
         ctx.save();
         ctx.nala.celebrate();
-        ctx.nala.say(CHEERS[Math.floor(Math.random() * CHEERS.length)], `Bravo ! +${pts} points`);
+        const cheer = CHEERS[Math.floor(Math.random() * CHEERS.length)];
+        ctx.nala.say(reward ? `${cheer} ${reward.en}` : cheer, `Bravo ! +${pts} points${reward ? `. ${reward.fr}` : ''}`);
         try { navigator.vibrate?.(30); } catch { /* pas de vibration */ }
       } else {
         swap(cs(), ctx.list(), type);

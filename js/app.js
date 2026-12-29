@@ -10,6 +10,7 @@ import { assignLevels, levelStatus, levelUp, bossPass } from './levels.js';
 import { createChallenges } from './modules/challenges.js';
 import { createProgress } from './modules/progress.js';
 import { createSettings } from './modules/settings.js';
+import { createRewards, awardBadges, itemsBetween, newItems } from './modules/rewards.js';
 
 const state = load();
 const $ = (id) => document.getElementById(id);
@@ -31,10 +32,10 @@ let levels = []; // data/levels.json
 let challengeList = [];
 
 // ---------- Écrans ----------
-const SCREENS = ['home', 'session', 'end', 'defis', 'idees', 'progres', 'reglages'];
-const SLOTS = { home: 'home-slot', session: 'session-slot', end: 'end-slot', defis: 'defis-slot' };
+const SCREENS = ['home', 'session', 'end', 'defis', 'idees', 'nala', 'progres', 'reglages'];
+const SLOTS = { home: 'home-slot', session: 'session-slot', end: 'end-slot', defis: 'defis-slot', nala: 'wardrobe-slot' };
 // Onglet allumé pour chaque écran (pas de barre d'onglets pendant la séance et à la fin).
-const TAB_OF = { home: 'home', defis: 'defis', idees: 'defis', progres: 'progres', reglages: 'reglages' };
+const TAB_OF = { home: 'home', defis: 'defis', idees: 'defis', nala: 'progres', progres: 'progres', reglages: 'reglages' };
 let current = 'home';
 
 // Historique : l'accueil est la racine, chaque écran ouvert ensuite ajoute un niveau
@@ -108,10 +109,12 @@ function renderHome() {
   alt.textContent = ready ? 'Plutôt une séance normale' : 'Déjà facile ? Tente le défi du niveau';
   alt.dataset.mode = ready ? 'daily' : 'boss';
   $('pet-hint').hidden = !state.started || !!state.petted;
+  $('open-nala').hidden = !state.started;
   const name = state.name ? `, ${state.name}` : '';
   $('bubble').textContent = !state.started
     ? 'Appuie sur « Commencer » pour rencontrer Nala.'
     : ready ? `You're ready for the level ${now.lv.n} challenge${name}!`
+      : newItems(state).length ? `I have something new to wear${name}!`
       : doneToday ? `Great work today${name}! See you tomorrow.` : `Hi${name}! Ready for today's session?`;
 }
 
@@ -128,6 +131,7 @@ const sessionModule = createSession({
   canMic: () => state.settings.mic === true && canRecognize() && !lastListen.blocked,
   micFailed: () => { lastListen.blocked = true; },
   onFinish: ({ good, total, boss }) => {
+    const before = pointsAtStart;
     let bonus = FINISH_BONUS;
     let title = good === total ? 'Parfait, sans faute !' : good >= total / 2 ? 'Séance terminée, bravo !' : 'Séance terminée !';
     let cheer = good === total ? 'Perfect! You are amazing!' : 'Great session!';
@@ -143,6 +147,11 @@ const sessionModule = createSession({
     }
     state.points += bonus;
     updateStreak(state, today());
+    // Récompenses (v5) : badges gagnés, accessoires débloqués par les points de la séance.
+    const newBadges = awardBadges(state, today(), { perfect: good === total });
+    const unlocked = itemsBetween(before, state.points);
+    // Bulle courte : le premier mot de félicitations, puis l'accessoire (le défi du jour a sa carte juste dessous).
+    if (unlocked.length) cheer = `${cheer.split('!')[0]}! You unlocked a new ${unlocked[unlocked.length - 1].en} for me!`;
     persist();
     $('end-title').textContent = title;
     $('end-note').textContent = note;
@@ -151,10 +160,12 @@ const sessionModule = createSession({
       <li><b>${good}/${total}</b><span>bonnes réponses</span></li>
       <li><b>+${good * POINTS_PER_ANSWER + bonus}</b><span>points</span></li>
       ${boss ? `<li><b>${state.level || 1}</b><span>niveau</span></li>` : `<li><b>${plural(state.streak, 'jour')}</b><span>série</span></li>`}`;
+    rewards.renderEnd(newBadges, unlocked);
+    rewards.dots();
     show('end');
     // Après la séance : le défi du jour, s'il n'est pas encore fait.
     const withChallenge = challenges.renderEnd();
-    nala.celebrate(withChallenge ? `${cheer} Here is your challenge for today.` : `${cheer} See you tomorrow!`);
+    nala.celebrate(unlocked.length ? cheer : withChallenge ? `${cheer} Here is your challenge for today.` : `${cheer} See you tomorrow!`);
   },
 });
 
@@ -162,9 +173,21 @@ const challenges = createChallenges({
   state, save: persist, nala, today,
   list: () => challengeList,
   onChange: () => { $('defis-badge').hidden = !(state.lastDay === today() && challenges.dailyPending()); },
+  // Un défi réussi peut débloquer un accessoire ou un badge : Nala le dit avec ses félicitations.
+  onPoints: (before) => {
+    const items = itemsBetween(before, state.points);
+    const badges = awardBadges(state, today());
+    rewards.dots();
+    if (!items.length && !badges.length) return null;
+    const item = items[items.length - 1];
+    const fr = [item ? `Nouveau pour Nala : ${item.name} !` : '', badges.length ? `Nouveau badge : ${badges.map((b) => b.name).join(', ')} !` : ''].filter(Boolean).join(' ');
+    return { en: item ? `You unlocked a new ${item.en} for me!` : 'You won a new badge!', fr };
+  },
 });
 
-const progress = createProgress({ state, get verbs() { return verbs; }, get words() { return words; }, get grams() { return grams; }, get levels() { return levels; }, today });
+const rewards = createRewards({ state, save: persist, nala, today, show: (name) => show(name) });
+
+const progress = createProgress({ state, get verbs() { return verbs; }, get words() { return words; }, get grams() { return grams; }, get levels() { return levels; }, today, rewardsHTML: () => rewards.progressHTML() });
 
 const settings = createSettings({
   state, save: persist,
@@ -173,13 +196,16 @@ const settings = createSettings({
     for (const key of Object.keys(state)) delete state[key];
     Object.assign(state, data);
     persist();
+    rewards.dress();
+    rewards.dots();
   },
 });
 
 const RENDER = {
   home: renderHome,
   defis: () => challenges.renderDefis(),
-  progres: () => progress.render(),
+  progres: () => { progress.render(); rewards.progressSeen(); },
+  nala: () => rewards.renderWardrobe(),
   reglages: () => settings.render(),
 };
 
@@ -200,8 +226,10 @@ $('start').addEventListener('click', () => {
 $('alt-action').addEventListener('click', () => play($('alt-action').dataset.mode));
 
 // Séance du jour, ou défi du niveau (boss).
+let pointsAtStart = 0; // pour savoir ce que la séance a débloqué
 function play(mode) {
   if (!verbs.length) return;
+  pointsAtStart = state.points;
   show('session');
   sessionModule.start({ boss: mode === 'boss' });
 }
@@ -209,6 +237,7 @@ function play(mode) {
 $('quit').addEventListener('click', () => show('home'));
 $('end-home').addEventListener('click', () => show('home'));
 $('open-ideas').addEventListener('click', () => show('idees'));
+$('open-nala').addEventListener('click', () => show('nala'));
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-back]')) { depth() ? history.back() : show('home'); }
 });
@@ -236,6 +265,12 @@ Promise.all([loadJSON('data/verbs.json'), loadJSON('data/challenges.json'), opti
     if (current === 'home') renderHome();
   })
   .catch(() => { $('bubble').textContent = 'Le contenu n\'a pas pu être chargé. Vérifie ta connexion puis rouvre l\'appli.'; });
+
+// Récompenses déjà gagnées (élève qui jouait avant la v5) : données sans fanfare, un point rose les signale.
+awardBadges(state, today());
+persist();
+rewards.dress();
+rewards.dots();
 
 show('home');
 

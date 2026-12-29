@@ -1,5 +1,6 @@
 // Dessin de Nala en SVG (style A, cartoon à contour).
 // Chaque partie animable a un id : tête, oreilles, yeux, paupières, sourcils, bouche (3 formes).
+// Groupes acc-* vides : les accessoires (js/accessories.js) s'y placent, ceux de la tête bougent avec elle.
 // p = préfixe des id (utile quand plusieurs Nala sont sur la même page).
 
 const C = {
@@ -49,6 +50,8 @@ export function nalaSVG(style = 'contour', p = 'nala') {
     <path d="M112 236 L112 228 Q121 222 130 228 L130 236 Z" fill="${C.white}" ${st}/>
   </g>
 
+  <g id="${p}-acc-under"></g>
+
   <!-- Collier camouflage rose -->
   <g id="${p}-collar">
     <path d="M58 160 Q100 180 142 160 L144 175 Q100 195 56 175 Z" fill="${C.pink}" ${st}/>
@@ -60,6 +63,7 @@ export function nalaSVG(style = 'contour', p = 'nala') {
     <circle cx="100" cy="192" r="7" fill="none" stroke="${C.silver}" stroke-width="3.5"/>
     <rect x="128" y="164" width="9" height="10" rx="2" fill="${C.silver}" stroke="${s.sw ? C.ink : 'none'}" stroke-width="${s.sw ? 1.5 : 0}"/>
   </g>
+  <g id="${p}-acc-neck"></g>
 
   <!-- Tête -->
   <g id="${p}-head">
@@ -119,6 +123,9 @@ export function nalaSVG(style = 'contour', p = 'nala') {
     <!-- Truffe gris bleuté -->
     <path id="${p}-nose" d="M84 126 Q84 117 100 117 Q116 117 116 126 Q116 136 100 139 Q84 136 84 126 Z" fill="${C.nose}" ${st}/>
     <ellipse cx="94" cy="122" rx="4.5" ry="2" fill="#fff" opacity="0.35"/>
+
+    <g id="${p}-acc-eyes"></g>
+    <g id="${p}-acc-head"></g>
   </g>
 </svg>`;
 }

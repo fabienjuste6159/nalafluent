@@ -68,6 +68,7 @@ export function createSession(ctx) {
     const key = KEYS[q.mod](q.item);
     store[key] = record(store[key], ok, ctx.today(), q.kind === 'extra');
     if (ok) { session.good += 1; s.points += POINTS_PER_ANSWER; }
+    if (ok && q.type === 'speak') s.spoken = (s.spoken || 0) + 1;
     ctx.save();
     try { navigator.vibrate?.(ok ? 20 : [30, 40, 30]); } catch { /* pas de vibration */ }
     const a = q.mod === 'verb' ? verbAnswer(q.item) : q.mod === 'gram' ? gramAnswer(q.item, { ok, kind: q.kind }) : wordAnswer(q.item);

@@ -1,7 +1,7 @@
 // Sauvegarde locale : une seule clé versionnée, toujours dans un try/catch.
 const KEY = 'nalafluent.v1';
 
-const DEFAULTS = { version: 1, started: false, petted: false, name: '', points: 0, streak: 0, lastDay: null, level: 1, finished: false, verbs: {}, vocab: {}, gram: {}, challenges: {}, settings: { voice: 'en-GB', rate: 0.9, sound: true, speak: true, mic: false } };
+const DEFAULTS = { version: 1, started: false, petted: false, name: '', points: 0, streak: 0, lastDay: null, level: 1, finished: false, verbs: {}, vocab: {}, gram: {}, challenges: {}, badges: {}, outfit: {}, seenItems: 0, seenBadges: [], spoken: 0, settings: { voice: 'en-GB', rate: 0.9, sound: true, speak: true, mic: false } };
 
 // Données lues complétées par les valeurs par défaut (réglages compris, s'il en manque un).
 // JSON plutôt que structuredClone, absent des iPhone sous iOS 15.3 ou avant.
