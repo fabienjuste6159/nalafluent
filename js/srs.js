@@ -84,27 +84,29 @@ export function pickSession(list, progress, today, { n = 10, maxNew = 3, key = (
   return shuffle(picked, rand);
 }
 
-// Séance du jour : verbes, phrases de grammaire et mots mélangés, 10 questions, dans un ordre tiré au hasard.
-// Chaque sorte de fiche a ses places : 2 verbes, 4 phrases, les mots prennent le reste (au moins 4).
-// (Janvier 2027 : 2 verbes au lieu de 3, pour laisser plus de place aux phrases et aux mots en phrase.)
+// Séance du jour : conversation, phrases de grammaire, mots et verbes mélangés, 10 questions, dans un ordre tiré au hasard.
+// Chaque sorte de fiche a ses places : 1 verbe, 3 échanges avec Nala, 3 phrases, les mots prennent le reste (au moins 3).
+// (Janvier 2027 : place à la pratique, la conversation et les phrases ; avant, 3 verbes, 4 phrases et 3 mots.)
 // Dans ses places, une sorte passe d'abord ses révisions, puis au plus 3 nouvelles.
 // La première fois qu'une sorte arrive (début du jeu, grammaire ajoutée), ses places sont toutes pour des nouvelles.
 // Place restante : les révisions en attente, puis des compléments déjà vus (les plus fragiles d'abord,
 // une sorte après l'autre), puis des nouvelles (mots, phrases, verbes).
 // rank(mod, item) : ordre des nouveautés, par niveau du jeu (rankFor dans levels.js).
-// Chaque fiche : { mod: 'verb' | 'gram' | 'word', item, kind: 'review' | 'new' | 'extra' }.
+// Chaque fiche : { mod: 'verb' | 'gram' | 'word' | 'talk', item, kind: 'review' | 'new' | 'extra' }.
 export const verbKey = (v) => v.base;
 export const wordKey = (w) => w.en;
 export const gramKey = (g) => g.id;
-export const KEYS = { verb: verbKey, word: wordKey, gram: gramKey };
+export const talkKey = (t) => t.id;
+export const KEYS = { verb: verbKey, word: wordKey, gram: gramKey, talk: talkKey };
 // Où est rangée la progression de chaque sorte de fiche dans la sauvegarde.
-export const STORES = { verb: 'verbs', word: 'vocab', gram: 'gram' };
-const FILL = ['word', 'gram', 'verb'];
+export const STORES = { verb: 'verbs', word: 'vocab', gram: 'gram', talk: 'talk' };
+const FILL = ['word', 'talk', 'gram', 'verb'];
 
-export function dailyPools(verbs, words, grams = []) {
+export function dailyPools(verbs, words, grams = [], talks = []) {
   return [
-    { mod: 'verb', list: verbs, slots: 2, maxNew: 2 },
-    { mod: 'gram', list: grams, slots: 4, maxNew: 3 },
+    { mod: 'verb', list: verbs, slots: 1, maxNew: 1 },
+    { mod: 'talk', list: talks, slots: 3, maxNew: 3 },
+    { mod: 'gram', list: grams, slots: 3, maxNew: 3 },
     { mod: 'word', list: words, slots: 3, maxNew: 3 },
   ];
 }

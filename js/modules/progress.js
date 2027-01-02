@@ -1,4 +1,5 @@
-// Écran Progression : verbes, phrases et mots maîtrisés, série, points, défis réussis, parcours des niveaux, verbes par boîte.
+// Écran Progression : ce qui est maîtrisé partie par partie (conversation, grammaire, vocabulaire, conjugaison),
+// série, points, défis réussis, récompenses, parcours des niveaux, verbes par boîte.
 import { currentStreak, MASTERED_BOX } from '../srs.js';
 import { levelStatus } from '../levels.js';
 
@@ -7,7 +8,7 @@ const ICON = {
   locked: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
 };
 
-// ctx : { state, verbs, words, grams, levels (getters), today(), rewardsHTML() }
+// ctx : { state, verbs, words, grams, talks, levels (getters), today(), rewardsHTML() }
 export function createProgress(ctx) {
   const root = document.getElementById('progress-body');
 
@@ -19,16 +20,25 @@ export function createProgress(ctx) {
     for (const v of verbs) boxes[s.verbs[v.base]?.box || 0] += 1;
     const streak = currentStreak(s, ctx.today());
     const words = ctx.words;
-    const vocab = s.vocab || {};
-    const wordsMastered = words.filter((w) => (vocab[w.en]?.box || 0) >= MASTERED_BOX).length;
     const grams = ctx.grams;
-    const gramsMastered = grams.filter((g) => (s.gram?.[g.id]?.box || 0) >= MASTERED_BOX).length;
+    const talks = ctx.talks || [];
+    // Une jauge par partie : ce qui est maîtrisé (arrivé en boîte 5) sur le total.
+    const parts = [
+      { name: 'Conversation', list: talks, store: s.talk || {}, key: (t) => t.id, unit: 'échanges' },
+      { name: 'Grammaire', list: grams, store: s.gram || {}, key: (g) => g.id, unit: 'phrases' },
+      { name: 'Vocabulaire', list: words, store: s.vocab || {}, key: (w) => w.en, unit: 'mots' },
+      { name: 'Conjugaison', list: verbs, store: s.verbs || {}, key: (v) => v.base, unit: 'verbes' },
+    ].filter((p) => p.list.length).map((p) => {
+      const n = p.list.filter((x) => (p.store[p.key(x)]?.box || 0) >= MASTERED_BOX).length;
+      return `<li><span class="pt-name">${p.name}</span><span class="pt-count"><b>${n}</b> / ${p.list.length} ${p.unit}</span>
+        <span class="meter"><i style="width:${(n / p.list.length) * 100}%"></i></span></li>`;
+    }).join('');
     // Parcours : niveaux réussis, niveau en cours (avec ce qui est déjà su), niveaux à venir.
     const themeName = new Map(words.map((w) => [w.themeId, w.themeName]));
     const L = s.level || 1;
     const path = ctx.levels.map((lv) => {
       const state = lv.n < L || (s.finished && lv.n === L) ? 'done' : lv.n === L ? 'current' : 'locked';
-      const st = state === 'current' ? levelStatus(s, lv.n, verbs, words, grams) : null;
+      const st = state === 'current' ? levelStatus(s, lv.n, verbs, words, grams, talks) : null;
       const themes = lv.themes.map((t) => themeName.get(t)).filter(Boolean).join(' · ');
       const right = st ? `${st.total ? Math.round((st.known / st.total) * 100) : 0} %` : `<span class="p-cefr">${lv.cefr}</span>`;
       return `<li class="${state}"${state === 'current' ? ' aria-current="step"' : ''}>
@@ -38,21 +48,10 @@ export function createProgress(ctx) {
     }).join('');
     const labels = ['Pas encore vus', 'Boîte 1 · à revoir', 'Boîte 2', 'Boîte 3', 'Boîte 4', 'Boîte 5 · maîtrisés'];
     root.innerHTML = `
-      <div class="big-stat">
-        <p><b>${boxes[MASTERED_BOX]}</b> / ${verbs.length}</p>
-        <span>verbes maîtrisés</span>
-        <div class="meter"><i style="width:${(boxes[MASTERED_BOX] / total) * 100}%"></i></div>
+      <div class="parts">
+        <h3>Ce que tu maîtrises</h3>
+        <ul>${parts}</ul>
       </div>
-      ${words.length ? `<div class="big-stat">
-        <p><b>${wordsMastered}</b> / ${words.length}</p>
-        <span>mots maîtrisés</span>
-        <div class="meter"><i style="width:${(wordsMastered / words.length) * 100}%"></i></div>
-      </div>` : ''}
-      ${grams.length ? `<div class="big-stat">
-        <p><b>${gramsMastered}</b> / ${grams.length}</p>
-        <span>phrases maîtrisées</span>
-        <div class="meter"><i style="width:${(gramsMastered / grams.length) * 100}%"></i></div>
-      </div>` : ''}
       <ul class="stats">
         <li><b>${streak}</b><span>jour${streak > 1 ? 's' : ''} de série</span></li>
         <li><b>${s.points}</b><span>points</span></li>

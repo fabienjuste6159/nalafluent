@@ -1,0 +1,3652 @@
+{
+ "scenes": [
+  {
+   "id": "hello",
+   "title": "Faire connaissance",
+   "items": [
+    {
+     "id": "hello-01",
+     "nala": "Hi! I'm Nala. Nice to meet you!",
+     "nalaFr": "Salut ! Moi, c'est Nala. Enchantée !",
+     "reply": "Nice to meet you too!",
+     "fr": "Enchanté, moi aussi !",
+     "wrong": [
+      "Enchanted!",
+      "Fine, thanks. And you?",
+      "Goodbye! See you later!"
+     ],
+     "tip": "« Enchanté » se dit Nice to meet you. Enchanted veut dire « ensorcelé ».",
+     "alt": [
+      "Nice to meet you!"
+     ]
+    },
+    {
+     "id": "hello-02",
+     "nala": "How are you today?",
+     "nalaFr": "Comment ça va aujourd'hui ?",
+     "reply": "I'm good, thanks. And you?",
+     "fr": "Ça va bien, merci. Et toi ?",
+     "wrong": [
+      "I go well, thanks.",
+      "I'm fourteen, thanks.",
+      "I have good, thanks."
+     ],
+     "tip": "« Je vais bien » : I'm good ou I'm fine. Jamais I go well.",
+     "alt": [
+      "I'm fine, thanks. And you?",
+      "I'm good, thank you. And you?",
+      "I'm fine, thank you. And you?",
+      "I'm good, thanks. You?",
+      "I'm well, thanks. And you?"
+     ]
+    },
+    {
+     "id": "hello-03",
+     "nala": "How old are you?",
+     "nalaFr": "Tu as quel âge ?",
+     "reply": "I'm fourteen.",
+     "fr": "J'ai quatorze ans.",
+     "wrong": [
+      "I have fourteen years.",
+      "I'm fourteen years.",
+      "I'm fine, thanks."
+     ],
+     "tip": "En anglais, on « est » son âge : I'm fourteen, ou I'm fourteen years old.",
+     "alt": [
+      "I'm fourteen years old."
+     ]
+    },
+    {
+     "id": "hello-04",
+     "nala": "Where do you live?",
+     "nalaFr": "Tu habites où ?",
+     "reply": "I live in a small town in France.",
+     "fr": "J'habite dans une petite ville en France.",
+     "wrong": [
+      "I habit in a small town in France.",
+      "I live at a small town at France.",
+      "I'm good, thanks. And you?"
+     ],
+     "tip": "Habiter : live (habit veut dire « habitude »). Dans une ville, dans un pays : in.",
+     "alt": [
+      "I live in a small town.",
+      "I live in a little town in France."
+     ]
+    },
+    {
+     "id": "hello-05",
+     "nala": "Have you got any brothers or sisters?",
+     "nalaFr": "Tu as des frères et sœurs ?",
+     "reply": "Yes, I've got one brother.",
+     "fr": "Oui, j'ai un frère.",
+     "wrong": [
+      "Yes, I am one brother.",
+      "Yes, I've got one brothers.",
+      "Yes, I've got a big bedroom."
+     ],
+     "tip": "« J'ai un frère » : I've got one brother, ou I have one brother.",
+     "alt": [
+      "Yes, I have one brother.",
+      "Yes, I've got a brother.",
+      "Yes, I have a brother."
+     ]
+    },
+    {
+     "id": "hello-06",
+     "nala": "What's your brother called?",
+     "nalaFr": "Comment s'appelle ton frère ?",
+     "reply": "He's called Tom.",
+     "fr": "Il s'appelle Tom.",
+     "wrong": [
+      "He calls himself Tom.",
+      "He's call Tom.",
+      "She's called Tom."
+     ],
+     "tip": "« Il s'appelle » : He's called… ou His name's…",
+     "alt": [
+      "His name's Tom.",
+      "His name is Tom.",
+      "He is called Tom."
+     ]
+    },
+    {
+     "id": "hello-07",
+     "nala": "Is your brother older or younger than you?",
+     "nalaFr": "Ton frère est plus âgé ou plus jeune que toi ?",
+     "reply": "He's two years older than me.",
+     "fr": "Il a deux ans de plus que moi.",
+     "wrong": [
+      "He has two years more than me.",
+      "He's more old than me.",
+      "He's called Tom."
+     ],
+     "tip": "« Il a deux ans de plus » : He's two years older. Pour l'âge, on utilise be.",
+     "alt": [
+      "He's two years older.",
+      "He's older than me. Two years older."
+     ]
+    },
+    {
+     "id": "hello-08",
+     "nala": "Who do you live with?",
+     "nalaFr": "Tu habites avec qui ?",
+     "reply": "I live with my mum and my sister.",
+     "fr": "J'habite avec ma mère et ma sœur.",
+     "wrong": [
+      "I live in a big house.",
+      "With pleasure!",
+      "I'm fourteen, and you?"
+     ],
+     "tip": "Who = qui : on répond avec des personnes.",
+     "alt": [
+      "With my mum and my sister.",
+      "I live with my mother and my sister."
+     ]
+    },
+    {
+     "id": "hello-09",
+     "nala": "What's your house like?",
+     "nalaFr": "Elle est comment, ta maison ?",
+     "reply": "It's quite big, with a small garden.",
+     "fr": "Elle est assez grande, avec un petit jardin.",
+     "wrong": [
+      "I like it very much.",
+      "She's quite big, with a small garden.",
+      "It's like a house."
+     ],
+     "tip": "What's it like? = il ou elle est comment ? Une maison, c'est it, pas she.",
+     "alt": [
+      "It's quite big and it's got a small garden.",
+      "It's quite big with a little garden."
+     ]
+    },
+    {
+     "id": "hello-10",
+     "nala": "I love dogs! Do you like dogs?",
+     "nalaFr": "J'adore les chiens ! Tu aimes les chiens ?",
+     "reply": "Yes, I do! They're so cute.",
+     "fr": "Oui ! Ils sont trop mignons.",
+     "wrong": [
+      "Yes, I like!",
+      "Yes, I love!",
+      "Yes, it's so cute."
+     ],
+     "tip": "Réponse courte : Yes, I do. ou No, I don't. Jamais Yes, I like.",
+     "alt": [
+      "Yes, I do!",
+      "Yes, I love them!",
+      "Yes, I do. They're really cute."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "title": "À la maison",
+   "items": [
+    {
+     "id": "home-01",
+     "nala": "What are you doing?",
+     "nalaFr": "Qu'est-ce que tu fais ?",
+     "reply": "I'm doing my homework.",
+     "fr": "Je fais mes devoirs.",
+     "wrong": [
+      "I'm making my homework.",
+      "I do my homework now.",
+      "I'm fine, thanks."
+     ],
+     "tip": "En ce moment : be + -ing. « Faire ses devoirs » : do homework, pas make.",
+     "alt": [
+      "I'm doing my homework now."
+     ]
+    },
+    {
+     "id": "home-02",
+     "nala": "I can't find my ball! Where is it?",
+     "nalaFr": "Je ne trouve pas ma balle ! Elle est où ?",
+     "reply": "It's under the sofa.",
+     "fr": "Elle est sous le canapé.",
+     "wrong": [
+      "She's under the sofa.",
+      "It's under of the sofa.",
+      "It's a red ball."
+     ],
+     "tip": "Un objet, c'est it, même si on dit « elle » en français.",
+     "alt": [
+      "Under the sofa."
+     ]
+    },
+    {
+     "id": "home-03",
+     "nala": "Dinner's ready! Are you hungry?",
+     "nalaFr": "Le dîner est prêt ! Tu as faim ?",
+     "reply": "Yes, I'm starving!",
+     "fr": "Oui, je meurs de faim !",
+     "wrong": [
+      "Yes, I have hunger!",
+      "Yes, I have hungry!",
+      "Yes, I'm thirsty!"
+     ],
+     "tip": "Avoir faim : be hungry. I'm starving = je meurs de faim.",
+     "alt": [
+      "Yes, I'm hungry!",
+      "Yes, I'm really hungry!",
+      "Yes, I'm very hungry!"
+     ]
+    },
+    {
+     "id": "home-04",
+     "nala": "Who's that in the photo?",
+     "nalaFr": "C'est qui, sur la photo ?",
+     "reply": "That's my grandma. She lives in Scotland.",
+     "fr": "C'est ma grand-mère. Elle habite en Écosse.",
+     "wrong": [
+      "That's my grandma. She live in Scotland.",
+      "That's my grandma. She lives at Scotland.",
+      "That's my new phone."
+     ],
+     "tip": "Avec he, she, it : verbe + -s (she lives). Dans un pays : in.",
+     "alt": [
+      "It's my grandma. She lives in Scotland.",
+      "That's my gran. She lives in Scotland."
+     ]
+    },
+    {
+     "id": "home-05",
+     "nala": "Do you get on well with your sister?",
+     "nalaFr": "Tu t'entends bien avec ta sœur ?",
+     "reply": "Yes, she's really nice.",
+     "fr": "Oui, elle est vraiment sympa.",
+     "wrong": [
+      "Yes, she's really sympathic.",
+      "Yes, I hear her really well.",
+      "Yes, we get on the bus."
+     ],
+     "tip": "Sympa : nice. S'entendre avec quelqu'un : get on with.",
+     "alt": [
+      "Yes, she's very nice.",
+      "Yes, we get on really well.",
+      "Yes, she's really kind."
+     ]
+    },
+    {
+     "id": "home-06",
+     "nala": "Do you help at home?",
+     "nalaFr": "Tu aides à la maison ?",
+     "reply": "Yes, I often lay the table.",
+     "fr": "Oui, je mets souvent la table.",
+     "wrong": [
+      "Yes, I often put the table.",
+      "Yes, I often make the table.",
+      "Yes, I'm often at home."
+     ],
+     "tip": "Mettre la table : lay the table, ou set the table.",
+     "alt": [
+      "Yes, I often set the table.",
+      "Yes, I usually lay the table."
+     ]
+    },
+    {
+     "id": "home-07",
+     "nala": "Have you got your own bedroom?",
+     "nalaFr": "Tu as ta chambre à toi ?",
+     "reply": "No, I share a room with my sister.",
+     "fr": "Non, je partage une chambre avec ma sœur.",
+     "wrong": [
+      "No, I share a room at my sister.",
+      "No, I part a room with my sister.",
+      "Yes, it's in the garden."
+     ],
+     "tip": "Partager : share. Avec : with.",
+     "alt": [
+      "No, I share my room with my sister.",
+      "No, I share a bedroom with my sister."
+     ]
+    },
+    {
+     "id": "home-08",
+     "nala": "Whose turn is it to do the washing-up?",
+     "nalaFr": "C'est à qui de faire la vaisselle ?",
+     "reply": "It's my brother's turn, not mine!",
+     "fr": "C'est le tour de mon frère, pas le mien !",
+     "wrong": [
+      "It's the turn of my brother!",
+      "It's my turn of brother!",
+      "It's in the kitchen!"
+     ],
+     "tip": "Le tour de mon frère : my brother's turn, avec 's.",
+     "alt": [
+      "It's my brother's turn!",
+      "My brother's turn, not mine!"
+     ]
+    },
+    {
+     "id": "home-09",
+     "nala": "What does your mum do at the weekend?",
+     "nalaFr": "Qu'est-ce que ta mère fait le week-end ?",
+     "reply": "She usually goes running.",
+     "fr": "D'habitude, elle va courir.",
+     "wrong": [
+      "She usually go running.",
+      "She usually makes running.",
+      "She usually goes to running."
+     ],
+     "tip": "Avec she : verbe + -s (she goes). Aller courir : go running.",
+     "alt": [
+      "She usually goes for a run.",
+      "She often goes running."
+     ]
+    },
+    {
+     "id": "home-10",
+     "nala": "I'm so tired. I'm going to bed.",
+     "nalaFr": "Je suis trop fatiguée. Je vais me coucher.",
+     "reply": "Okay. Good night! Sleep well.",
+     "fr": "D'accord. Bonne nuit ! Dors bien.",
+     "wrong": [
+      "Okay. Good evening!",
+      "Okay. Sleep good!",
+      "Okay. Nice to meet you!"
+     ],
+     "tip": "Bonne nuit : Good night! Good evening sert à dire bonjour le soir.",
+     "alt": [
+      "Good night! Sleep well.",
+      "Okay, good night!",
+      "Night night! Sleep well."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "school",
+   "title": "Au collège",
+   "items": [
+    {
+     "id": "school-01",
+     "nala": "What's your favourite subject?",
+     "nalaFr": "C'est quoi, ta matière préférée ?",
+     "reply": "I love history. It's really interesting.",
+     "fr": "J'adore l'histoire. C'est vraiment intéressant.",
+     "wrong": [
+      "My favourite matter is history.",
+      "I love the history.",
+      "I'm in the classroom."
+     ],
+     "tip": "Une matière : a subject. Pas d'article devant : I love history.",
+     "alt": [
+      "History. It's really interesting.",
+      "I love history.",
+      "My favourite subject is history."
+     ]
+    },
+    {
+     "id": "school-02",
+     "nala": "Which year are you in?",
+     "nalaFr": "Tu es en quelle classe ?",
+     "reply": "I'm in Year 9.",
+     "fr": "Je suis en quatrième.",
+     "wrong": [
+      "I'm in the fourth class.",
+      "I have Year 9.",
+      "It's nine o'clock."
+     ],
+     "tip": "En Angleterre, la 4e, c'est Year 9, et la 3e, Year 10.",
+     "alt": [
+      "Year 9.",
+      "I'm in Year nine."
+     ]
+    },
+    {
+     "id": "school-03",
+     "nala": "Do you like maths?",
+     "nalaFr": "Tu aimes les maths ?",
+     "reply": "Not really. It's a bit hard for me.",
+     "fr": "Pas trop. C'est un peu dur pour moi.",
+     "wrong": [
+      "No, I don't like.",
+      "No, I'm not.",
+      "Not really. It's a bit hard at me."
+     ],
+     "tip": "Do you… ? se répond avec do : No, I don't. Pas No, I'm not.",
+     "alt": [
+      "No, I don't. It's a bit hard for me.",
+      "Not really. It's quite hard for me.",
+      "Not really.",
+      "Not really. It's a bit difficult for me."
+     ]
+    },
+    {
+     "id": "school-04",
+     "nala": "Can I borrow your pen?",
+     "nalaFr": "Je peux t'emprunter ton stylo ?",
+     "reply": "Sure, here you are.",
+     "fr": "Bien sûr, tiens.",
+     "wrong": [
+      "Sure, I borrow you.",
+      "Sure, here you are it.",
+      "No, thanks. I've got one."
+     ],
+     "tip": "Here you are = tiens, voilà. Borrow = emprunter, lend = prêter.",
+     "alt": [
+      "Sure, here you go.",
+      "Of course, here you are.",
+      "Yes, here you are.",
+      "Sure, here it is."
+     ]
+    },
+    {
+     "id": "school-05",
+     "nala": "Sorry I'm late!",
+     "nalaFr": "Désolée, je suis en retard !",
+     "reply": "No worries. We're on page twelve.",
+     "fr": "Pas de souci. On est à la page douze.",
+     "wrong": [
+      "It's not grave.",
+      "No worries. We're at the page twelve.",
+      "You're welcome!"
+     ],
+     "tip": "« Pas grave » : no worries, ou never mind. À la page douze : on page twelve.",
+     "alt": [
+      "No problem. We're on page twelve.",
+      "Don't worry. We're on page twelve.",
+      "No worries."
+     ]
+    },
+    {
+     "id": "school-06",
+     "nala": "What time is it?",
+     "nalaFr": "Il est quelle heure ?",
+     "reply": "It's half past eight.",
+     "fr": "Il est huit heures et demie.",
+     "wrong": [
+      "It's eight hours and half.",
+      "It's half past eight hours.",
+      "It's Monday."
+     ],
+     "tip": "8 h 30 : half past eight, ou eight thirty. Jamais hours.",
+     "alt": [
+      "It's eight thirty.",
+      "Half past eight."
+     ]
+    },
+    {
+     "id": "school-07",
+     "nala": "Have you got any homework tonight?",
+     "nalaFr": "Tu as des devoirs ce soir ?",
+     "reply": "Yes, loads! I've got an English test tomorrow.",
+     "fr": "Oui, plein ! J'ai un contrôle d'anglais demain.",
+     "wrong": [
+      "Yes, lots of homeworks!",
+      "Yes, I've got an English control tomorrow.",
+      "Yes, I've got an English test yesterday."
+     ],
+     "tip": "Homework ne prend jamais de s. Un contrôle : a test (control veut dire « maîtrise »).",
+     "alt": [
+      "Yes, lots! I've got an English test tomorrow.",
+      "Yes, I've got an English test tomorrow.",
+      "Yes, loads. I have an English test tomorrow."
+     ]
+    },
+    {
+     "id": "school-08",
+     "nala": "Why are you smiling?",
+     "nalaFr": "Pourquoi tu souris ?",
+     "reply": "I got a good mark in science!",
+     "fr": "J'ai eu une bonne note en sciences !",
+     "wrong": [
+      "I had a good note in science!",
+      "Because I'm boring!",
+      "Because science is my favourite matter!"
+     ],
+     "tip": "Une note : a mark. Note veut dire « un petit mot ».",
+     "alt": [
+      "I got a good mark in my science test!",
+      "Because I got a good mark in science!"
+     ]
+    },
+    {
+     "id": "school-09",
+     "nala": "What's up? You look bored.",
+     "nalaFr": "Qu'est-ce qui se passe ? Tu as l'air de t'ennuyer.",
+     "reply": "I am! This lesson is so boring.",
+     "fr": "C'est vrai ! Ce cours est trop ennuyeux.",
+     "wrong": [
+      "I am! I'm so boring.",
+      "I am! This lesson is so bored.",
+      "Yes, I look!"
+     ],
+     "tip": "I'm bored = je m'ennuie. I'm boring = je suis ennuyeux !",
+     "alt": [
+      "I am! This lesson is really boring.",
+      "Yes! This lesson is so boring."
+     ]
+    },
+    {
+     "id": "school-10",
+     "nala": "See you tomorrow!",
+     "nalaFr": "À demain !",
+     "reply": "Bye! Have a nice evening!",
+     "fr": "Salut ! Bonne soirée !",
+     "wrong": [
+      "Bye! Good evening!",
+      "Nice to meet you!",
+      "Hello! How are you?"
+     ],
+     "tip": "Good evening sert à dire bonjour le soir. Pour partir : Have a nice evening!",
+     "alt": [
+      "Bye! Have a good evening!",
+      "See you! Have a nice evening!",
+      "Bye! See you tomorrow!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "day",
+   "title": "Ma journée",
+   "items": [
+    {
+     "id": "day-01",
+     "nala": "What time do you get up on school days?",
+     "nalaFr": "Tu te lèves à quelle heure les jours d'école ?",
+     "reply": "I get up at seven o'clock.",
+     "fr": "Je me lève à sept heures.",
+     "wrong": [
+      "I get up at seven hours.",
+      "I get me up at seven o'clock.",
+      "I go to bed at seven o'clock."
+     ],
+     "tip": "À sept heures : at seven o'clock, ou at seven. Se lever : get up.",
+     "alt": [
+      "At seven o'clock.",
+      "I get up at seven.",
+      "At seven."
+     ]
+    },
+    {
+     "id": "day-02",
+     "nala": "How do you get to school?",
+     "nalaFr": "Comment tu vas à l'école ?",
+     "reply": "I go by bus with my friends.",
+     "fr": "J'y vais en bus avec mes copains.",
+     "wrong": [
+      "I go in bus with my friends.",
+      "I go by the bus with my friends.",
+      "I go at half past eight."
+     ],
+     "tip": "En bus : by bus (by car, by bike). Mais à pied : on foot.",
+     "alt": [
+      "By bus, with my friends.",
+      "I take the bus with my friends.",
+      "I go by bus."
+     ]
+    },
+    {
+     "id": "day-03",
+     "nala": "Do you have breakfast every morning?",
+     "nalaFr": "Tu prends un petit-déjeuner tous les matins ?",
+     "reply": "Yes, I usually have cereal and orange juice.",
+     "fr": "Oui, d'habitude je prends des céréales et du jus d'orange.",
+     "wrong": [
+      "Yes, I usually take cereal and orange juice.",
+      "Yes, I usually have cereal and juice of orange.",
+      "No, I have breakfast."
+     ],
+     "tip": "Prendre un repas : have (have breakfast, have lunch). Pas take.",
+     "alt": [
+      "Yes, I usually have cereal and juice.",
+      "Yes, I do. I usually have cereal and orange juice.",
+      "Yes, I usually have cereal with orange juice."
+     ]
+    },
+    {
+     "id": "day-04",
+     "nala": "What do you do after school?",
+     "nalaFr": "Qu'est-ce que tu fais après l'école ?",
+     "reply": "I have a snack, then I do my homework.",
+     "fr": "Je prends un goûter, puis je fais mes devoirs.",
+     "wrong": [
+      "I take a snack, then I make my homework.",
+      "I have a snack, after I do my homework.",
+      "I go to school by bus."
+     ],
+     "tip": "Puis, ensuite : then. After veut dire « après » devant un nom (after school).",
+     "alt": [
+      "I have a snack and then I do my homework.",
+      "I have a snack and I do my homework."
+     ]
+    },
+    {
+     "id": "day-05",
+     "nala": "Are you ready? We're late!",
+     "nalaFr": "Tu es prêt ? On est en retard !",
+     "reply": "Almost! Give me two minutes.",
+     "fr": "Presque ! Donne-moi deux minutes.",
+     "wrong": [
+      "Almost! Let me two minutes.",
+      "Yes, I'm ready since one hour.",
+      "Yes, we're early!"
+     ],
+     "tip": "« Laisse-moi deux minutes » : give me two minutes.",
+     "alt": [
+      "Nearly! Give me two minutes.",
+      "Almost! Give me two more minutes.",
+      "Almost ready! Give me two minutes."
+     ]
+    },
+    {
+     "id": "day-06",
+     "nala": "What time do you go to bed?",
+     "nalaFr": "Tu te couches à quelle heure ?",
+     "reply": "Around ten, but I often read in bed.",
+     "fr": "Vers dix heures, mais je lis souvent au lit.",
+     "wrong": [
+      "Around ten, but I read often in the bed.",
+      "I go in bed around ten.",
+      "I get up around ten."
+     ],
+     "tip": "Au lit : in bed, sans the. Souvent se place avant le verbe : I often read.",
+     "alt": [
+      "At about ten, but I often read in bed.",
+      "Around ten o'clock, but I often read in bed.",
+      "Around ten."
+     ]
+    },
+    {
+     "id": "day-07",
+     "nala": "What do you usually do on Sundays?",
+     "nalaFr": "Qu'est-ce que tu fais d'habitude le dimanche ?",
+     "reply": "I have a lie-in, then I see my friends.",
+     "fr": "Je fais la grasse matinée, puis je vois mes amis.",
+     "wrong": [
+      "I do a fat morning, then I see my friends.",
+      "I have a lie-in, after I see my friends.",
+      "I go to school at eight o'clock."
+     ],
+     "tip": "Faire la grasse matinée : have a lie-in (ou sleep in).",
+     "alt": [
+      "I sleep in, then I see my friends.",
+      "I have a lie-in and see my friends.",
+      "I have a lie-in and then I see my friends."
+     ]
+    },
+    {
+     "id": "day-08",
+     "nala": "How long does it take to get to school?",
+     "nalaFr": "Tu mets combien de temps pour aller à l'école ?",
+     "reply": "About twenty minutes on foot.",
+     "fr": "Environ vingt minutes à pied.",
+     "wrong": [
+      "I put twenty minutes on foot.",
+      "About twenty minutes at foot.",
+      "At twenty past eight."
+     ],
+     "tip": "Mettre du temps : it takes… À pied : on foot.",
+     "alt": [
+      "About twenty minutes.",
+      "Around twenty minutes on foot.",
+      "It takes about twenty minutes on foot."
+     ]
+    },
+    {
+     "id": "day-09",
+     "nala": "Do you like Mondays?",
+     "nalaFr": "Tu aimes le lundi ?",
+     "reply": "No, I don't! I hate getting up early.",
+     "fr": "Non ! Je déteste me lever tôt.",
+     "wrong": [
+      "No, I don't like!",
+      "No, I'm not!",
+      "Yes, I do! I hate them."
+     ],
+     "tip": "Réponse courte avec do : No, I don't. Pas No, I don't like.",
+     "alt": [
+      "Not really! I hate getting up early.",
+      "No! I hate getting up early."
+     ]
+    },
+    {
+     "id": "day-10",
+     "nala": "What's your best friend like?",
+     "nalaFr": "Il est comment, ton meilleur ami ?",
+     "reply": "He's funny and really kind.",
+     "fr": "Il est drôle et vraiment gentil.",
+     "wrong": [
+      "I like him a lot.",
+      "He likes pizza and football.",
+      "He's funny and very sympathic."
+     ],
+     "tip": "What's he like? = il est comment ? What does he like? = qu'est-ce qu'il aime ?",
+     "alt": [
+      "He's funny and very kind.",
+      "He's really funny and kind.",
+      "He's kind and really funny."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cafe",
+   "title": "Au café",
+   "items": [
+    {
+     "id": "cafe-01",
+     "nala": "Hi there! What can I get you?",
+     "nalaFr": "Bonjour ! Qu'est-ce que je vous sers ?",
+     "reply": "Can I have a hot chocolate, please?",
+     "fr": "Je peux avoir un chocolat chaud, s'il vous plaît ?",
+     "wrong": [
+      "Give me a hot chocolate.",
+      "I want a chocolate hot.",
+      "I take a hot chocolate."
+     ],
+     "tip": "Pour commander poliment : Can I have…, please? ou I'd like…, please.",
+     "alt": [
+      "Could I have a hot chocolate, please?",
+      "I'd like a hot chocolate, please.",
+      "A hot chocolate, please."
+     ]
+    },
+    {
+     "id": "cafe-02",
+     "nala": "Would you like anything to eat?",
+     "nalaFr": "Vous voulez quelque chose à manger ?",
+     "reply": "Yes, a slice of chocolate cake, please.",
+     "fr": "Oui, une part de gâteau au chocolat, s'il vous plaît.",
+     "wrong": [
+      "Yes, a cake of chocolate, please.",
+      "Yes, a part of chocolate cake, please.",
+      "Yes, I would like."
+     ],
+     "tip": "Une part : a slice, ou a piece. Gâteau au chocolat : chocolate cake.",
+     "alt": [
+      "Yes, a piece of chocolate cake, please.",
+      "Yes, some chocolate cake, please.",
+      "Yes, please. A slice of chocolate cake."
+     ]
+    },
+    {
+     "id": "cafe-03",
+     "nala": "Eat in or take away?",
+     "nalaFr": "Sur place ou à emporter ?",
+     "reply": "Take away, please.",
+     "fr": "À emporter, s'il vous plaît.",
+     "wrong": [
+      "To carry, please.",
+      "On place, please.",
+      "Yes, please."
+     ],
+     "tip": "Sur place : eat in. À emporter : take away.",
+     "alt": [
+      "To take away, please.",
+      "Takeaway, please."
+     ]
+    },
+    {
+     "id": "cafe-04",
+     "nala": "Anything else?",
+     "nalaFr": "Autre chose ?",
+     "reply": "No, that's all, thanks.",
+     "fr": "Non, ce sera tout, merci.",
+     "wrong": [
+      "No, it's all, thanks.",
+      "No, nothing other.",
+      "Yes, that's all."
+     ],
+     "tip": "« C'est tout » : that's all. It's all ne se dit pas ici.",
+     "alt": [
+      "No, that's everything, thanks.",
+      "No, thanks. That's all.",
+      "That's all, thanks."
+     ]
+    },
+    {
+     "id": "cafe-05",
+     "nala": "That's four pounds fifty, please.",
+     "nalaFr": "Ça fait quatre livres cinquante, s'il vous plaît.",
+     "reply": "Can I pay by card?",
+     "fr": "Je peux payer par carte ?",
+     "wrong": [
+      "Can I pay in card?",
+      "Can I pay at card?",
+      "How much is it?"
+     ],
+     "tip": "Payer par carte : pay by card. En liquide : pay in cash.",
+     "alt": [
+      "Can I pay by card, please?",
+      "Could I pay by card?"
+     ]
+    },
+    {
+     "id": "cafe-06",
+     "nala": "Here's your change. Have a nice day!",
+     "nalaFr": "Voici votre monnaie. Bonne journée !",
+     "reply": "Thanks, you too!",
+     "fr": "Merci, vous aussi !",
+     "wrong": [
+      "Thanks, me too!",
+      "Good day!",
+      "You're welcome!"
+     ],
+     "tip": "« Vous aussi, toi aussi » : you too. Me too veut dire « moi aussi ».",
+     "alt": [
+      "Thank you, you too!"
+     ]
+    },
+    {
+     "id": "cafe-07",
+     "nala": "Is everything okay with your food?",
+     "nalaFr": "Tout va bien avec votre plat ?",
+     "reply": "Yes, it's delicious, thank you.",
+     "fr": "Oui, c'est délicieux, merci.",
+     "wrong": [
+      "Yes, I'm delicious, thank you.",
+      "Yes, it's good appetite.",
+      "No, thanks. I'm full."
+     ],
+     "tip": "Pour parler du plat : it (it's delicious). Bon appétit : enjoy your meal!",
+     "alt": [
+      "Yes, it's delicious, thanks.",
+      "Yes, thanks. It's delicious.",
+      "Yes, it's really good, thank you."
+     ]
+    },
+    {
+     "id": "cafe-08",
+     "nala": "Would you like some more?",
+     "nalaFr": "Vous en voulez encore ?",
+     "reply": "No, thanks. I'm full.",
+     "fr": "Non merci, je n'ai plus faim.",
+     "wrong": [
+      "No, thanks. I have no more hunger.",
+      "No, thanks. I'm complete.",
+      "Yes, I'm full, thanks."
+     ],
+     "tip": "« Je n'ai plus faim » : I'm full.",
+     "alt": [
+      "No, thank you. I'm full.",
+      "No, thanks. I'm really full."
+     ]
+    },
+    {
+     "id": "cafe-09",
+     "nala": "How many sugars would you like?",
+     "nalaFr": "Combien de sucres voulez-vous ?",
+     "reply": "Just one, please.",
+     "fr": "Un seul, s'il vous plaît.",
+     "wrong": [
+      "Just a little sugars, please.",
+      "Just one sugars, please.",
+      "Yes, please."
+     ],
+     "tip": "How many : on compte (one sugar, two sugars).",
+     "alt": [
+      "Just one sugar, please.",
+      "One, please."
+     ]
+    },
+    {
+     "id": "cafe-10",
+     "nala": "Did you enjoy your meal?",
+     "nalaFr": "Vous avez aimé votre repas ?",
+     "reply": "Yes, it was lovely. Can we have the bill, please?",
+     "fr": "Oui, c'était très bon. On peut avoir l'addition, s'il vous plaît ?",
+     "wrong": [
+      "Yes, it was lovely. Can we have the addition, please?",
+      "Yes, it was lovely. Give us the note.",
+      "Yes, I enjoyed."
+     ],
+     "tip": "L'addition : the bill. Addition, c'est le calcul 2 + 2.",
+     "alt": [
+      "Yes, it was lovely. Could we have the bill, please?",
+      "Yes, thanks. Can we have the bill, please?",
+      "Yes, it was delicious. Can we have the bill, please?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shop",
+   "title": "Les courses",
+   "items": [
+    {
+     "id": "shop-01",
+     "nala": "Can I help you?",
+     "nalaFr": "Je peux vous aider ?",
+     "reply": "Yes, how much is this T-shirt?",
+     "fr": "Oui, combien coûte ce T-shirt ?",
+     "wrong": [
+      "Yes, how much costs this T-shirt?",
+      "Yes, how many is this T-shirt?",
+      "No, I can help you."
+     ],
+     "tip": "Combien ça coûte ? How much is it? ou How much does it cost?",
+     "alt": [
+      "Yes, how much does this T-shirt cost?",
+      "Yes, please. How much is this T-shirt?"
+     ]
+    },
+    {
+     "id": "shop-02",
+     "nala": "This T-shirt is twelve pounds.",
+     "nalaFr": "Ce T-shirt coûte douze livres.",
+     "reply": "Oh, that's a bit expensive.",
+     "fr": "Oh, c'est un peu cher.",
+     "wrong": [
+      "Oh, it's a bit too much expensive.",
+      "Oh, it costs a bit expensive.",
+      "Oh, it's twelve o'clock."
+     ],
+     "tip": "Cher : expensive. Trop cher : too expensive, sans much.",
+     "alt": [
+      "Oh, that's quite expensive.",
+      "Oh, it's a bit expensive.",
+      "That's a bit expensive."
+     ]
+    },
+    {
+     "id": "shop-03",
+     "nala": "Do you have your own money?",
+     "nalaFr": "Tu as ton propre argent ?",
+     "reply": "Yes, I get pocket money every week.",
+     "fr": "Oui, j'ai de l'argent de poche chaque semaine.",
+     "wrong": [
+      "Yes, I get pocket moneys every week.",
+      "Yes, I get money of pocket every week.",
+      "Yes, I have a pocket."
+     ],
+     "tip": "L'argent de poche : pocket money, toujours sans s.",
+     "alt": [
+      "Yes, I get pocket money.",
+      "Yes, I get some pocket money every week."
+     ]
+    },
+    {
+     "id": "shop-04",
+     "nala": "We need eggs for the cake. How many have we got?",
+     "nalaFr": "Il nous faut des œufs pour le gâteau. On en a combien ?",
+     "reply": "Only two. We need some more.",
+     "fr": "Seulement deux. Il en faut plus.",
+     "wrong": [
+      "Only two. We need any more.",
+      "Only a little.",
+      "Twelve pounds."
+     ],
+     "tip": "Phrase affirmative : some. A little, c'est pour ce qu'on ne compte pas.",
+     "alt": [
+      "Only two. We need more.",
+      "Just two. We need some more.",
+      "Only two. We need to buy some more."
+     ]
+    },
+    {
+     "id": "shop-05",
+     "nala": "Is there any milk in the fridge?",
+     "nalaFr": "Il y a du lait dans le frigo ?",
+     "reply": "No, there isn't any left.",
+     "fr": "Non, il n'en reste plus.",
+     "wrong": [
+      "No, there isn't some left.",
+      "No, there is no any.",
+      "Yes, there are three milks."
+     ],
+     "tip": "Négation et question : any. Il n'en reste plus : there isn't any left.",
+     "alt": [
+      "No, there isn't any.",
+      "No, there's none left.",
+      "No, there's no milk left."
+     ]
+    },
+    {
+     "id": "shop-06",
+     "nala": "How much sugar do we need?",
+     "nalaFr": "Il nous faut combien de sucre ?",
+     "reply": "Just a little. About a hundred grams.",
+     "fr": "Juste un peu. Environ cent grammes.",
+     "wrong": [
+      "Just a few. About a hundred grams.",
+      "Just a little sugars.",
+      "Just one egg."
+     ],
+     "tip": "How much : ce qu'on ne compte pas (sugar). Un peu : a little.",
+     "alt": [
+      "Just a little. About 100 grams.",
+      "Not much. About a hundred grams.",
+      "Only a little. About a hundred grams."
+     ]
+    },
+    {
+     "id": "shop-07",
+     "nala": "Let's buy some crisps for the party!",
+     "nalaFr": "Achetons des chips pour la fête !",
+     "reply": "Good idea! How many packets do we need?",
+     "fr": "Bonne idée ! Il nous faut combien de paquets ?",
+     "wrong": [
+      "Good idea! How much packets do we need?",
+      "Good idea! How many packet do we need?",
+      "Good idea! How many do we need packets?"
+     ],
+     "tip": "On compte les paquets : how many + pluriel. Les chips : crisps (chips = frites).",
+     "alt": [
+      "Good idea! How many packets should we buy?",
+      "Great idea! How many packets do we need?"
+     ]
+    },
+    {
+     "id": "shop-08",
+     "nala": "I can't find the bread.",
+     "nalaFr": "Je ne trouve pas le pain.",
+     "reply": "It's over there, next to the cakes.",
+     "fr": "Il est là-bas, à côté des gâteaux.",
+     "wrong": [
+      "It's over there, at side of the cakes.",
+      "He's over there, next to the cakes.",
+      "It's over there, next the cakes."
+     ],
+     "tip": "À côté de : next to. Le pain, c'est it.",
+     "alt": [
+      "Over there, next to the cakes."
+     ]
+    },
+    {
+     "id": "shop-09",
+     "nala": "I'd like to buy a present for my mum. Any ideas?",
+     "nalaFr": "J'aimerais acheter un cadeau à ma mère. Des idées ?",
+     "reply": "What about some flowers? She loves them.",
+     "fr": "Pourquoi pas des fleurs ? Elle les adore.",
+     "wrong": [
+      "What about some flowers? She loves.",
+      "What about flowers? She loves it.",
+      "Yes, I have one idea."
+     ],
+     "tip": "Pour proposer : What about… ? ou How about… ? Les fleurs : them.",
+     "alt": [
+      "Why not some flowers? She loves them.",
+      "How about some flowers? She loves them.",
+      "What about flowers? She loves them."
+     ]
+    },
+    {
+     "id": "shop-10",
+     "nala": "Oh no, I haven't got enough money!",
+     "nalaFr": "Oh non, je n'ai pas assez d'argent !",
+     "reply": "Don't worry, I can lend you five pounds.",
+     "fr": "Pas de souci, je peux te prêter cinq livres.",
+     "wrong": [
+      "Don't worry, I can borrow you five pounds.",
+      "Don't worry, I can lend five pounds to me.",
+      "Don't worry, you have enough money."
+     ],
+     "tip": "Prêter : lend. Emprunter : borrow. I can lend you… = je peux te prêter…",
+     "alt": [
+      "No worries, I can lend you five pounds.",
+      "Don't worry, I'll lend you five pounds."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weekend",
+   "title": "Le week-end dernier",
+   "items": [
+    {
+     "id": "weekend-01",
+     "nala": "What did you do at the weekend?",
+     "nalaFr": "Qu'est-ce que tu as fait ce week-end ?",
+     "reply": "I went to the cinema with my friends.",
+     "fr": "Je suis allé au cinéma avec mes amis.",
+     "wrong": [
+      "I goed to the cinema with my friends.",
+      "I go to the cinema with my friends.",
+      "I'm going to the cinema next weekend."
+     ],
+     "tip": "Go au prétérit : went. Le week-end est fini : prétérit.",
+     "alt": [
+      "I went to the cinema with friends.",
+      "I went to the cinema with some friends."
+     ]
+    },
+    {
+     "id": "weekend-02",
+     "nala": "Did you like the film?",
+     "nalaFr": "Tu as aimé le film ?",
+     "reply": "Yes, I did. It was brilliant!",
+     "fr": "Oui ! Il était génial !",
+     "wrong": [
+      "Yes, I liked. It was brilliant!",
+      "Yes, I did. He was brilliant!",
+      "Yes, I do. It is brilliant!"
+     ],
+     "tip": "Did you… ? se répond avec did : Yes, I did. Un film, c'est it.",
+     "alt": [
+      "Yes, I did! It was great!",
+      "Yes, it was brilliant!",
+      "Yes, I did. It was amazing!"
+     ]
+    },
+    {
+     "id": "weekend-03",
+     "nala": "When did you get back from holiday?",
+     "nalaFr": "Tu es rentré de vacances quand ?",
+     "reply": "About two hours ago.",
+     "fr": "Il y a environ deux heures.",
+     "wrong": [
+      "There are about two hours.",
+      "Since two hours.",
+      "In two hours."
+     ],
+     "tip": "« Il y a deux heures » (dans le passé) : two hours ago.",
+     "alt": [
+      "Two hours ago.",
+      "Around two hours ago.",
+      "About two hours ago, I think."
+     ]
+    },
+    {
+     "id": "weekend-04",
+     "nala": "Where were you yesterday? I called you!",
+     "nalaFr": "Tu étais où hier ? Je t'ai appelé !",
+     "reply": "Sorry, I was at my grandma's.",
+     "fr": "Désolé, j'étais chez ma grand-mère.",
+     "wrong": [
+      "Sorry, I was by my grandma.",
+      "Sorry, I was at my grandma.",
+      "Sorry, I am at my grandma's."
+     ],
+     "tip": "Chez ma grand-mère : at my grandma's (house).",
+     "alt": [
+      "Sorry, I was at my grandma's house.",
+      "I'm sorry, I was at my grandma's.",
+      "Sorry, I was at my gran's."
+     ]
+    },
+    {
+     "id": "weekend-05",
+     "nala": "Did you watch the match last night?",
+     "nalaFr": "Tu as regardé le match hier soir ?",
+     "reply": "No, I missed it. Who won?",
+     "fr": "Non, je l'ai raté. Qui a gagné ?",
+     "wrong": [
+      "No, I lacked it. Who won?",
+      "No, I missed it. Who winned?",
+      "Yes, I did not see it."
+     ],
+     "tip": "Rater un match, un bus : miss. Win au prétérit : won.",
+     "alt": [
+      "No, I didn't. Who won?"
+     ]
+    },
+    {
+     "id": "weekend-06",
+     "nala": "Did you have a good holiday?",
+     "nalaFr": "Tu as passé de bonnes vacances ?",
+     "reply": "Yes, great! We went to the beach every day.",
+     "fr": "Oui, super ! On allait à la plage tous les jours.",
+     "wrong": [
+      "Yes, great! We goed to the beach every day.",
+      "Yes, great! We went at the beach every day.",
+      "Yes, great! We go to the beach tomorrow."
+     ],
+     "tip": "Go → went. Aller à la plage : go to the beach.",
+     "alt": [
+      "Yes, it was great! We went to the beach every day.",
+      "Yes, great! We went to the beach.",
+      "Yes, it was amazing! We went to the beach every day."
+     ]
+    },
+    {
+     "id": "weekend-07",
+     "nala": "What did you have for dinner last night?",
+     "nalaFr": "Qu'est-ce que tu as mangé hier soir ?",
+     "reply": "We had pizza. It was delicious!",
+     "fr": "On a mangé de la pizza. C'était délicieux !",
+     "wrong": [
+      "We eated pizza. It was delicious!",
+      "We have pizza. It is delicious!",
+      "We had pizza. She was delicious!"
+     ],
+     "tip": "Manger un repas : have (we had pizza). Eat au prétérit : ate.",
+     "alt": [
+      "We ate pizza. It was delicious!",
+      "Pizza. It was delicious!"
+     ]
+    },
+    {
+     "id": "weekend-08",
+     "nala": "Why didn't you come to the park yesterday?",
+     "nalaFr": "Pourquoi tu n'es pas venu au parc hier ?",
+     "reply": "I had to look after my little sister.",
+     "fr": "J'ai dû garder ma petite sœur.",
+     "wrong": [
+      "I must look after my little sister.",
+      "I had to keep my little sister.",
+      "I had to look at my little sister."
+     ],
+     "tip": "Garder un enfant : look after. J'ai dû : I had to.",
+     "alt": [
+      "I had to babysit my little sister.",
+      "Sorry, I had to look after my little sister.",
+      "I had to take care of my little sister."
+     ]
+    },
+    {
+     "id": "weekend-09",
+     "nala": "I saw you in town on Saturday!",
+     "nalaFr": "Je t'ai vu en ville samedi !",
+     "reply": "Really? I was shopping with my mum.",
+     "fr": "C'est vrai ? Je faisais les magasins avec ma mère.",
+     "wrong": [
+      "Really? I did the shops with my mum.",
+      "Really? I were shopping with my mum.",
+      "Really? I'm shopping with my mum."
+     ],
+     "tip": "Faire les magasins : go shopping. Ce qui était en cours : was + -ing.",
+     "alt": [
+      "Really? I was out shopping with my mum.",
+      "Oh really? I was shopping with my mum.",
+      "Really? I went shopping with my mum."
+     ]
+    },
+    {
+     "id": "weekend-10",
+     "nala": "How did you get that scratch on your hand?",
+     "nalaFr": "Comment tu t'es fait cette égratignure à la main ?",
+     "reply": "I fell off my bike last week.",
+     "fr": "Je suis tombé de vélo la semaine dernière.",
+     "wrong": [
+      "I falled off my bike last week.",
+      "I fell off my bike the last week.",
+      "I am falling off my bike last week."
+     ],
+     "tip": "Fall → fell. La semaine dernière : last week, sans the.",
+     "alt": [
+      "I fell off my bike."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "title": "Météo et vêtements",
+   "items": [
+    {
+     "id": "weather-01",
+     "nala": "What's the weather like today?",
+     "nalaFr": "Quel temps fait-il aujourd'hui ?",
+     "reply": "It's cold and windy.",
+     "fr": "Il fait froid et il y a du vent.",
+     "wrong": [
+      "It makes cold and windy.",
+      "I like the weather today.",
+      "It's cold and wind."
+     ],
+     "tip": "« Il fait froid » : it's cold. Jamais make pour la météo.",
+     "alt": [
+      "It's cold and it's windy.",
+      "It's really cold and windy."
+     ],
+     "orders": [
+      "It's windy and cold."
+     ]
+    },
+    {
+     "id": "weather-02",
+     "nala": "Are you cold? You're shaking!",
+     "nalaFr": "Tu as froid ? Tu trembles !",
+     "reply": "Yes, I'm freezing! I forgot my coat.",
+     "fr": "Oui, je gèle ! J'ai oublié mon manteau.",
+     "wrong": [
+      "Yes, I have cold! I forgot my coat.",
+      "Yes, I'm freezing! I forgetted my coat.",
+      "No, I'm freezing!"
+     ],
+     "tip": "Avoir froid : be cold. Forget au prétérit : forgot.",
+     "alt": [
+      "Yes, I'm really cold! I forgot my coat.",
+      "Yes, I'm freezing. I forgot my jacket.",
+      "Yes, I'm freezing!"
+     ]
+    },
+    {
+     "id": "weather-03",
+     "nala": "Do you like this jumper?",
+     "nalaFr": "Tu aimes ce pull ?",
+     "reply": "Yes! Can I try it on?",
+     "fr": "Oui ! Je peux l'essayer ?",
+     "wrong": [
+      "Yes! Can I essay it?",
+      "Yes! Can I try on it?",
+      "Yes! Can I try it in?"
+     ],
+     "tip": "Essayer un vêtement : try it on. Un pull : a jumper.",
+     "alt": [
+      "Yes! Can I try it on, please?",
+      "Yes, I do! Can I try it on?",
+      "Yes! Could I try it on?"
+     ]
+    },
+    {
+     "id": "weather-04",
+     "nala": "That jumper really suits you!",
+     "nalaFr": "Ce pull te va vraiment bien !",
+     "reply": "Thanks! I got it for my birthday.",
+     "fr": "Merci ! On me l'a offert pour mon anniversaire.",
+     "wrong": [
+      "Thanks! I had it at my birthday.",
+      "Thanks! I got it for my anniversary.",
+      "Thanks! It follows me everywhere."
+     ],
+     "tip": "Anniversaire (âge) : birthday. Anniversary : l'anniversaire d'un mariage, d'un événement.",
+     "alt": [
+      "Thank you! I got it for my birthday.",
+      "Thanks! It was a birthday present."
+     ]
+    },
+    {
+     "id": "weather-05",
+     "nala": "Why are you all wet?",
+     "nalaFr": "Pourquoi tu es tout mouillé ?",
+     "reply": "I got caught in the rain!",
+     "fr": "Je me suis fait surprendre par la pluie !",
+     "wrong": [
+      "I took the rain!",
+      "Because it makes bad weather!",
+      "Because I'm hungry!"
+     ],
+     "tip": "Se faire surprendre par la pluie : get caught in the rain.",
+     "alt": [
+      "It started raining on my way home!",
+      "I forgot my umbrella!"
+     ]
+    },
+    {
+     "id": "weather-06",
+     "nala": "It's raining! Have you got an umbrella?",
+     "nalaFr": "Il pleut ! Tu as un parapluie ?",
+     "reply": "No, but I've got a hood.",
+     "fr": "Non, mais j'ai une capuche.",
+     "wrong": [
+      "No, but it doesn't rain.",
+      "No, but I've got an umbrella.",
+      "No, I haven't got. But I've got a hood."
+     ],
+     "tip": "Une capuche : a hood. Réponse courte : No, I haven't.",
+     "alt": [
+      "No, but I've got a hood on my coat.",
+      "No, I haven't, but I've got a hood.",
+      "No, but I have a hood."
+     ]
+    },
+    {
+     "id": "weather-07",
+     "nala": "What's the weather like in Scotland in winter?",
+     "nalaFr": "Il fait quel temps en Écosse en hiver ?",
+     "reply": "It's usually cold and it often snows.",
+     "fr": "D'habitude, il fait froid et il neige souvent.",
+     "wrong": [
+      "It makes usually cold and it snows often.",
+      "It's usually cold and it often snow.",
+      "It's usually cold and it often snowing."
+     ],
+     "tip": "Neiger : snow (it snows). Usually et often se placent avant le verbe.",
+     "alt": [
+      "It's cold and it snows a lot.",
+      "It's usually cold and snowy."
+     ]
+    },
+    {
+     "id": "weather-08",
+     "nala": "Put your coat on! It's freezing outside.",
+     "nalaFr": "Mets ton manteau ! Il gèle dehors.",
+     "reply": "Okay, and I'll wear my gloves too.",
+     "fr": "D'accord, et je mettrai aussi mes gants.",
+     "wrong": [
+      "Okay, and I'll carry my gloves too.",
+      "Okay, and I'll put my gloves on me too.",
+      "Okay, and I'll wear my shorts too."
+     ],
+     "tip": "Porter un vêtement : wear. Carry : porter un sac, un objet.",
+     "alt": [
+      "Okay, I'll wear my gloves too.",
+      "Okay, and I'll put my gloves on too.",
+      "Okay! And my gloves too."
+     ]
+    },
+    {
+     "id": "weather-09",
+     "nala": "What did you wear to the party?",
+     "nalaFr": "Tu portais quoi à la fête ?",
+     "reply": "I wore my new jeans and a black shirt.",
+     "fr": "J'avais mon nouveau jean et une chemise noire.",
+     "wrong": [
+      "I weared my new jeans and a black shirt.",
+      "I wore my new jean and a shirt black.",
+      "I wore my jeans new and a black shirt."
+     ],
+     "tip": "Wear → wore. Un jean : jeans (toujours au pluriel).",
+     "alt": [
+      "My new jeans and a black shirt.",
+      "I wore new jeans and a black shirt."
+     ]
+    },
+    {
+     "id": "weather-10",
+     "nala": "The weather was awful yesterday, wasn't it?",
+     "nalaFr": "Il a fait un temps horrible hier, hein ?",
+     "reply": "Yes, it rained all day!",
+     "fr": "Oui, il a plu toute la journée !",
+     "wrong": [
+      "Yes, it rained all the day!",
+      "Yes, it made rain all day!",
+      "No, it rained all day!"
+     ],
+     "tip": "Toute la journée : all day, sans the.",
+     "alt": [
+      "Yes, it rained all day long!",
+      "Yes, it was awful. It rained all day!",
+      "It rained all day!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plans",
+   "title": "Des projets",
+   "items": [
+    {
+     "id": "plans-01",
+     "nala": "What are you doing this weekend?",
+     "nalaFr": "Qu'est-ce que tu fais ce week-end ?",
+     "reply": "I'm going to visit my cousins.",
+     "fr": "Je vais rendre visite à mes cousins.",
+     "wrong": [
+      "I go to visit my cousins.",
+      "I'm going to visit to my cousins.",
+      "I visited my cousins."
+     ],
+     "tip": "Un projet : be going to + verbe, ou be + -ing (I'm visiting…).",
+     "alt": [
+      "I'm visiting my cousins.",
+      "I'm going to see my cousins."
+     ]
+    },
+    {
+     "id": "plans-02",
+     "nala": "Where are you going on holiday this summer?",
+     "nalaFr": "Tu pars où en vacances cet été ?",
+     "reply": "We're going to Spain for two weeks.",
+     "fr": "On va en Espagne pendant deux semaines.",
+     "wrong": [
+      "We go in Spain during two weeks.",
+      "We're going in Spain for two weeks.",
+      "We went to Spain for two weeks."
+     ],
+     "tip": "Aller dans un pays : go to. Pendant deux semaines : for two weeks.",
+     "alt": [
+      "We're going to Spain for a fortnight.",
+      "To Spain, for two weeks.",
+      "We're going to Spain."
+     ]
+    },
+    {
+     "id": "plans-03",
+     "nala": "How are you going to get to Spain?",
+     "nalaFr": "Vous allez aller en Espagne comment ?",
+     "reply": "By plane. It's quicker than the car.",
+     "fr": "En avion. C'est plus rapide que la voiture.",
+     "wrong": [
+      "In plane. It's quicker than the car.",
+      "By plane. It's more quick than the car.",
+      "By Spain."
+     ],
+     "tip": "En avion : by plane (by car, by train).",
+     "alt": [
+      "By plane. It's faster than the car.",
+      "We're flying. It's quicker.",
+      "By plane."
+     ]
+    },
+    {
+     "id": "plans-04",
+     "nala": "Where are you from?",
+     "nalaFr": "Tu viens d'où ?",
+     "reply": "I'm from France, but my dad is Irish.",
+     "fr": "Je viens de France, mais mon père est irlandais.",
+     "wrong": [
+      "I come of France, but my dad is Irish.",
+      "I'm from France, but my dad is from Irish.",
+      "I'm from France, but my dad is Ireland."
+     ],
+     "tip": "Venir de : be from, ou come from. Le pays : Ireland. La nationalité : Irish.",
+     "alt": [
+      "I'm French, but my dad is Irish.",
+      "I come from France, but my dad is Irish.",
+      "I'm from France, but my dad's Irish."
+     ]
+    },
+    {
+     "id": "plans-05",
+     "nala": "Have a good trip!",
+     "nalaFr": "Bon voyage !",
+     "reply": "Thanks! I'll send you some photos.",
+     "fr": "Merci ! Je t'enverrai des photos.",
+     "wrong": [
+      "Thanks! I send you some photos tomorrow.",
+      "Thanks! I'll send to you some photos.",
+      "Thanks! Have a good trip!"
+     ],
+     "tip": "Une promesse : will (I'll send…). Envoyer quelque chose à quelqu'un : send you…",
+     "alt": [
+      "Thank you! I'll send you some photos.",
+      "Thanks! I'll send you photos.",
+      "Thanks! I'll send you some pictures."
+     ]
+    },
+    {
+     "id": "plans-06",
+     "nala": "Will you call me when you arrive?",
+     "nalaFr": "Tu m'appelles quand tu arrives ?",
+     "reply": "Of course! I'll call you when I get there.",
+     "fr": "Bien sûr ! Je t'appelle quand j'arrive.",
+     "wrong": [
+      "Of course! I'll call you when I will arrive.",
+      "Of course! I'll phone at you when I get there.",
+      "Of course! I called you when I got there."
+     ],
+     "tip": "Après when, pas de will : when I arrive, when I get there.",
+     "alt": [
+      "Of course! I'll call you when I arrive.",
+      "Sure! I'll call you when I get there.",
+      "Of course, I will."
+     ]
+    },
+    {
+     "id": "plans-07",
+     "nala": "Are you excited about the trip?",
+     "nalaFr": "Tu es content de partir ?",
+     "reply": "Yes, I can't wait!",
+     "fr": "Oui, j'ai hâte !",
+     "wrong": [
+      "Yes, I can't attend!",
+      "Yes, I'm exciting!",
+      "Yes, I don't wait!"
+     ],
+     "tip": "J'ai hâte : I can't wait. Attend veut dire « assister à ».",
+     "alt": [
+      "Yes, I'm really excited!",
+      "Yes, I'm so excited!"
+     ]
+    },
+    {
+     "id": "plans-08",
+     "nala": "What time does the train leave?",
+     "nalaFr": "Le train part à quelle heure ?",
+     "reply": "At ten past nine, from platform four.",
+     "fr": "À neuf heures dix, du quai numéro quatre.",
+     "wrong": [
+      "At nine hours ten, from platform four.",
+      "At ten to nine hours.",
+      "In platform four."
+     ],
+     "tip": "9 h 10 : ten past nine, ou nine ten. Le quai : the platform.",
+     "alt": [
+      "It leaves at ten past nine, from platform four.",
+      "At nine ten, from platform four.",
+      "At ten past nine."
+     ]
+    },
+    {
+     "id": "plans-09",
+     "nala": "Let's meet at the station at eight.",
+     "nalaFr": "Retrouvons-nous à la gare à huit heures.",
+     "reply": "Sounds good! See you there.",
+     "fr": "Ça marche ! À tout à l'heure.",
+     "wrong": [
+      "It sounds well! See you there.",
+      "It walks! See you there.",
+      "Sounds good! Let's meet at eight hours."
+     ],
+     "tip": "« Ça marche, ça me va » : Sounds good! (It walks veut dire « ça marche à pied »).",
+     "alt": [
+      "Okay! See you there.",
+      "Great! See you there."
+     ]
+    },
+    {
+     "id": "plans-10",
+     "nala": "Do you speak Spanish?",
+     "nalaFr": "Tu parles espagnol ?",
+     "reply": "Yes, a little. I'm learning it at school.",
+     "fr": "Oui, un peu. Je l'apprends au collège.",
+     "wrong": [
+      "Yes, a few. I'm learning it at school.",
+      "Yes, a little. I learn it since two years.",
+      "Yes, a little. I'm learning him at school."
+     ],
+     "tip": "Un peu (d'une langue) : a little, ou a bit. Une langue, c'est it.",
+     "alt": [
+      "A little. I'm learning it at school.",
+      "Yes, a bit. I'm learning it at school.",
+      "Yes, a little. I learn it at school."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "travel",
+   "title": "En voyage",
+   "items": [
+    {
+     "id": "travel-01",
+     "nala": "Can I see your passport, please?",
+     "nalaFr": "Je peux voir votre passeport, s'il vous plaît ?",
+     "reply": "Yes, of course. Here you are.",
+     "fr": "Oui, bien sûr. Le voici.",
+     "wrong": [
+      "Yes, of course. Here is it.",
+      "Yes, of course. Take.",
+      "No, thanks. I'm fine."
+     ],
+     "tip": "Voici, tenez : here you are, ou here it is.",
+     "alt": [
+      "Of course. Here you are.",
+      "Yes, here you are.",
+      "Sure, here it is.",
+      "Yes, of course. Here it is."
+     ]
+    },
+    {
+     "id": "travel-02",
+     "nala": "Excuse me, is this seat free?",
+     "nalaFr": "Excusez-moi, cette place est libre ?",
+     "reply": "Yes, go ahead!",
+     "fr": "Oui, allez-y !",
+     "wrong": [
+      "Yes, it's free of charge!",
+      "Yes, go there!",
+      "Yes, I'm sitting!"
+     ],
+     "tip": "Allez-y, je vous en prie : go ahead! Free of charge veut dire « gratuit ».",
+     "alt": [
+      "Yes, it is. Go ahead!",
+      "Yes, it's free.",
+      "Yes, sit down!"
+     ]
+    },
+    {
+     "id": "travel-03",
+     "nala": "Is this your first time in London?",
+     "nalaFr": "C'est la première fois que tu viens à Londres ?",
+     "reply": "Yes, it is! It's amazing.",
+     "fr": "Oui ! C'est incroyable.",
+     "wrong": [
+      "Yes, it's! It's amazing.",
+      "Yes, it's the first time that I come.",
+      "No, it's my first time."
+     ],
+     "tip": "Réponse courte : Yes, it is. On ne dit jamais Yes, it's.",
+     "alt": [
+      "Yes! It's amazing.",
+      "Yes, it is, and it's amazing!"
+     ]
+    },
+    {
+     "id": "travel-04",
+     "nala": "Excuse me, you dropped your ticket!",
+     "nalaFr": "Excusez-moi, vous avez fait tomber votre billet !",
+     "reply": "Oh, thank you so much!",
+     "fr": "Oh, merci beaucoup !",
+     "wrong": [
+      "Oh, thank you very many!",
+      "Oh, you're welcome!",
+      "Oh, thank you a lot!"
+     ],
+     "tip": "Merci beaucoup : thank you very much, thank you so much, ou thanks a lot.",
+     "alt": [
+      "Oh, thank you very much!",
+      "Oh, thanks a lot!",
+      "Thank you so much!"
+     ]
+    },
+    {
+     "id": "travel-05",
+     "nala": "Do you know where the museum is?",
+     "nalaFr": "Tu sais où est le musée ?",
+     "reply": "Sorry, I'm not from around here.",
+     "fr": "Désolé, je ne suis pas d'ici.",
+     "wrong": [
+      "Sorry, I'm not from here around.",
+      "Sorry, I don't know where is the museum.",
+      "Yes, it's a museum."
+     ],
+     "tip": "« Je ne sais pas où il est » : I don't know where it is (pas where is it).",
+     "alt": [
+      "Sorry, I'm not from here.",
+      "Sorry, I don't know. I'm not from around here.",
+      "Sorry, I don't know where it is."
+     ]
+    },
+    {
+     "id": "travel-06",
+     "nala": "How was your flight?",
+     "nalaFr": "Comment s'est passé ton vol ?",
+     "reply": "A bit long, but it was fine.",
+     "fr": "Un peu long, mais ça s'est bien passé.",
+     "wrong": [
+      "A bit long, but it passed well.",
+      "It was a bit long, but he was fine.",
+      "By plane."
+     ],
+     "tip": "« Ça s'est bien passé » : it was fine, ou it went well.",
+     "alt": [
+      "It was a bit long, but fine.",
+      "A bit long, but okay.",
+      "It was fine, a bit long."
+     ]
+    },
+    {
+     "id": "travel-07",
+     "nala": "Shall we get something to eat?",
+     "nalaFr": "On va manger quelque chose ?",
+     "reply": "Yes, let's! I'm really hungry.",
+     "fr": "Oui, allons-y ! J'ai vraiment faim.",
+     "wrong": [
+      "Yes, let's! I have really hunger.",
+      "Yes, let's! I'm really angry.",
+      "No, let's! I'm really hungry."
+     ],
+     "tip": "Hungry : qui a faim. Angry : en colère. Attention à la prononciation !",
+     "alt": [
+      "Yes, let's! I'm so hungry.",
+      "Good idea! I'm really hungry.",
+      "Yes, let's. I'm starving!"
+     ]
+    },
+    {
+     "id": "travel-08",
+     "nala": "Where do you want to go?",
+     "nalaFr": "Tu veux aller où ?",
+     "reply": "To the city centre, please. How much is it?",
+     "fr": "Au centre-ville, s'il vous plaît. C'est combien ?",
+     "wrong": [
+      "At the city centre, please. How much is it?",
+      "To the city centre, please. How much does it cost it?",
+      "To the city centre, please. How many is it?"
+     ],
+     "tip": "Aller au centre-ville : go to the city centre. C'est combien ? How much is it?",
+     "alt": [
+      "To the city centre, please. How much is a ticket?",
+      "The city centre, please. How much is it?"
+     ]
+    },
+    {
+     "id": "travel-09",
+     "nala": "What's the weather going to be like tomorrow?",
+     "nalaFr": "Quel temps va-t-il faire demain ?",
+     "reply": "It's going to be sunny, I think.",
+     "fr": "Il va faire beau, je crois.",
+     "wrong": [
+      "It's going to make sunny, I think.",
+      "It will being sunny, I think.",
+      "It was sunny, I think."
+     ],
+     "tip": "Une prévision : it's going to be… ou it will be… Jamais make.",
+     "alt": [
+      "It's going to be sunny.",
+      "I think it's going to be sunny.",
+      "It'll be sunny, I think."
+     ]
+    },
+    {
+     "id": "travel-10",
+     "nala": "Let's take a photo together!",
+     "nalaFr": "Prenons une photo ensemble !",
+     "reply": "Great idea! Let's take a selfie.",
+     "fr": "Super idée ! Faisons un selfie.",
+     "wrong": [
+      "Great idea! Let's make a selfie.",
+      "Great idea! Let's do a photo.",
+      "Great idea! Let's take us a selfie."
+     ],
+     "tip": "Prendre ou faire une photo : take a photo (jamais make ou do).",
+     "alt": [
+      "Good idea! Let's take a selfie.",
+      "Great idea! Let's take a photo.",
+      "Yes, let's take a selfie!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sport",
+   "title": "Le sport",
+   "items": [
+    {
+     "id": "sport-01",
+     "nala": "Do you do any sport?",
+     "nalaFr": "Tu fais du sport ?",
+     "reply": "Yes, I play football and I go swimming.",
+     "fr": "Oui, je joue au foot et je fais de la natation.",
+     "wrong": [
+      "Yes, I make football and swimming.",
+      "Yes, I play at football.",
+      "Yes, I play the football."
+     ],
+     "tip": "Jouer à un sport : play football (sans at ni the). Nager : go swimming.",
+     "alt": [
+      "Yes, I play football and I swim.",
+      "Yes, I play football and go swimming.",
+      "Yes, I play football."
+     ]
+    },
+    {
+     "id": "sport-02",
+     "nala": "Football or rugby? Which do you prefer?",
+     "nalaFr": "Foot ou rugby ? Tu préfères lequel ?",
+     "reply": "Football. It's more exciting than rugby.",
+     "fr": "Le foot. C'est plus passionnant que le rugby.",
+     "wrong": [
+      "Football. It's excitinger than rugby.",
+      "Football. It's more exciting that rugby.",
+      "The football. It's more exciting."
+     ],
+     "tip": "Adjectif long : more + adjectif + than (more exciting than).",
+     "alt": [
+      "I prefer football. It's more exciting.",
+      "Football. It's more exciting.",
+      "I prefer football. It's more exciting than rugby."
+     ]
+    },
+    {
+     "id": "sport-03",
+     "nala": "Are you good at tennis?",
+     "nalaFr": "Tu es bon au tennis ?",
+     "reply": "Not really, but I'm better than my dad!",
+     "fr": "Pas trop, mais je suis meilleur que mon père !",
+     "wrong": [
+      "Not really, but I'm more good than my dad!",
+      "Not really, but I'm better that my dad!",
+      "Not really, but I'm gooder than my dad!"
+     ],
+     "tip": "Good → better (meilleur) → the best. Jamais more good.",
+     "alt": [
+      "Not really, but I'm better than my brother!",
+      "Not very, but I'm better than my dad!"
+     ]
+    },
+    {
+     "id": "sport-04",
+     "nala": "Who won the match?",
+     "nalaFr": "Qui a gagné le match ?",
+     "reply": "We did! We beat them three-one.",
+     "fr": "Nous ! On les a battus trois à un.",
+     "wrong": [
+      "Us! We winned them three-one.",
+      "We did! We won them three-one.",
+      "We won! We beat us three-one."
+     ],
+     "tip": "Gagner un match : win. Battre quelqu'un : beat (we beat them).",
+     "alt": [
+      "We did! We won three-one.",
+      "We won! We beat them three-one.",
+      "We did! Three-one."
+     ]
+    },
+    {
+     "id": "sport-05",
+     "nala": "How often do you train?",
+     "nalaFr": "Tu t'entraînes combien de fois ?",
+     "reply": "Twice a week, on Tuesdays and Fridays.",
+     "fr": "Deux fois par semaine, le mardi et le vendredi.",
+     "wrong": [
+      "Two times by week, on Tuesdays and Fridays.",
+      "Twice a week, the Tuesday and the Friday.",
+      "For two hours."
+     ],
+     "tip": "Deux fois par semaine : twice a week. Le mardi (chaque mardi) : on Tuesdays.",
+     "alt": [
+      "Twice a week.",
+      "Two times a week, on Tuesdays and Fridays.",
+      "I train twice a week, on Tuesdays and Fridays."
+     ]
+    },
+    {
+     "id": "sport-06",
+     "nala": "Do you want to play basketball after school?",
+     "nalaFr": "Tu veux jouer au basket après l'école ?",
+     "reply": "I'd love to! Where shall we meet?",
+     "fr": "Avec plaisir ! On se retrouve où ?",
+     "wrong": [
+      "I'd love! Where shall we meet?",
+      "With pleasure! Where do we find us?",
+      "I would love it! Where meet we?"
+     ],
+     "tip": "Avec plaisir (pour accepter) : I'd love to! Sans oublier to.",
+     "alt": [
+      "I'd love to! Where do we meet?",
+      "Yes, I'd love to! Where shall we meet?",
+      "I'd love to!"
+     ]
+    },
+    {
+     "id": "sport-07",
+     "nala": "Who's the fastest runner in your class?",
+     "nalaFr": "Qui court le plus vite dans ta classe ?",
+     "reply": "Probably Lucy. She runs really fast.",
+     "fr": "Sans doute Lucy. Elle court vraiment vite.",
+     "wrong": [
+      "Probably Lucy. She runs really fastly.",
+      "Probably Lucy. She is the more fast.",
+      "Probably Lucy. She run really fast."
+     ],
+     "tip": "Fast est adjectif et adverbe : she runs fast (jamais fastly).",
+     "alt": [
+      "Lucy, probably. She runs really fast.",
+      "Probably Lucy. She's really fast.",
+      "I think Lucy. She runs really fast."
+     ]
+    },
+    {
+     "id": "sport-08",
+     "nala": "I'm so tired after training!",
+     "nalaFr": "Je suis trop fatiguée après l'entraînement !",
+     "reply": "Me too! I need a rest.",
+     "fr": "Moi aussi ! J'ai besoin de me reposer.",
+     "wrong": [
+      "Me also! I need a rest.",
+      "I too! I need a rest.",
+      "You too! I need a rest."
+     ],
+     "tip": "« Moi aussi » : me too, ou same here.",
+     "alt": [
+      "Me too! I need to rest.",
+      "Same here! I need a rest.",
+      "So am I! I need a rest."
+     ]
+    },
+    {
+     "id": "sport-09",
+     "nala": "Have you got a favourite team?",
+     "nalaFr": "Tu as une équipe préférée ?",
+     "reply": "Yes, I'm a big fan of my local team.",
+     "fr": "Oui, je suis un grand fan de l'équipe de ma ville.",
+     "wrong": [
+      "Yes, I'm big fan of my local team.",
+      "Yes, I'm a big fan from my local team.",
+      "Yes, I'm a big team."
+     ],
+     "tip": "Être fan de : be a fan of (avec a).",
+     "alt": [
+      "Yes, I support my local team.",
+      "Yes, I'm a fan of my local team.",
+      "Yes, I'm a huge fan of my local team."
+     ]
+    },
+    {
+     "id": "sport-10",
+     "nala": "Let's go for a run tomorrow morning!",
+     "nalaFr": "Allons courir demain matin !",
+     "reply": "Okay, but not too early, please!",
+     "fr": "D'accord, mais pas trop tôt, s'il te plaît !",
+     "wrong": [
+      "Okay, but not too much early, please!",
+      "Okay, but no too early, please!",
+      "Okay, but not early too, please!"
+     ],
+     "tip": "Trop tôt : too early (jamais too much early).",
+     "alt": [
+      "Okay, but not too early!",
+      "Sure, but not too early, please!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animals",
+   "title": "Les animaux",
+   "items": [
+    {
+     "id": "animals-01",
+     "nala": "Do you think dogs are better than cats?",
+     "nalaFr": "Tu trouves que les chiens sont mieux que les chats ?",
+     "reply": "Of course! Dogs are the best.",
+     "fr": "Bien sûr ! Les chiens sont les meilleurs.",
+     "wrong": [
+      "Of course! Dogs are the more good.",
+      "Of course! Dogs are the better.",
+      "Of course! Dogs are best than cats."
+     ],
+     "tip": "Le meilleur : the best. Mieux que : better than.",
+     "alt": [
+      "Yes! Dogs are the best.",
+      "Of course! Dogs are much better."
+     ]
+    },
+    {
+     "id": "animals-02",
+     "nala": "My cousin says cats are cuter than dogs!",
+     "nalaFr": "Mon cousin dit que les chats sont plus mignons que les chiens !",
+     "reply": "I don't agree! Dogs are much cuter.",
+     "fr": "Je ne suis pas d'accord ! Les chiens sont bien plus mignons.",
+     "wrong": [
+      "I'm not agree! Dogs are much cuter.",
+      "I don't agree! Dogs are very cuter.",
+      "I agree! Dogs are much cuter."
+     ],
+     "tip": "Être d'accord : agree (jamais be agree). Bien plus : much + comparatif.",
+     "alt": [
+      "I disagree! Dogs are much cuter.",
+      "No way! Dogs are much cuter."
+     ]
+    },
+    {
+     "id": "animals-03",
+     "nala": "Which is bigger, a horse or a cow?",
+     "nalaFr": "Lequel est le plus grand, un cheval ou une vache ?",
+     "reply": "I'm not sure. It depends!",
+     "fr": "Je ne sais pas trop. Ça dépend !",
+     "wrong": [
+      "I'm not sure. It's depend!",
+      "I'm not sure. That depends of!",
+      "A horse is more big."
+     ],
+     "tip": "Ça dépend : it depends. Dépendre de : depend on.",
+     "alt": [
+      "It depends!",
+      "I don't know. It depends!"
+     ]
+    },
+    {
+     "id": "animals-04",
+     "nala": "Have you got any pets?",
+     "nalaFr": "Tu as des animaux ?",
+     "reply": "Yes, a rabbit. He's called Oscar.",
+     "fr": "Oui, un lapin. Il s'appelle Oscar.",
+     "wrong": [
+      "Yes, a rabbit. He calls himself Oscar.",
+      "Yes, a rabbit. His name calls Oscar.",
+      "Yes, I'm a rabbit."
+     ],
+     "tip": "« Il s'appelle » : he's called… ou his name's…",
+     "alt": [
+      "Yes, I've got a rabbit. He's called Oscar.",
+      "Yes, a rabbit called Oscar.",
+      "Yes, a rabbit. His name's Oscar."
+     ]
+    },
+    {
+     "id": "animals-05",
+     "nala": "Look at that cat! It's enormous!",
+     "nalaFr": "Regarde ce chat ! Il est énorme !",
+     "reply": "Wow, it's bigger than my dog!",
+     "fr": "Waouh, il est plus gros que mon chien !",
+     "wrong": [
+      "Wow, it's more big than my dog!",
+      "Wow, it's bigger that my dog!",
+      "Wow, it's the more big!"
+     ],
+     "tip": "Adjectif court : big → bigger than (on double le g).",
+     "alt": [
+      "Wow! It's even bigger than my dog!",
+      "It's bigger than my dog!"
+     ]
+    },
+    {
+     "id": "animals-06",
+     "nala": "Are you scared of spiders?",
+     "nalaFr": "Tu as peur des araignées ?",
+     "reply": "Yes, I hate them! They're horrible.",
+     "fr": "Oui, je les déteste ! Elles sont horribles.",
+     "wrong": [
+      "Yes, I have fear of spiders.",
+      "Yes, I hate it! It's horrible.",
+      "Yes, I'm scaring of spiders."
+     ],
+     "tip": "Avoir peur de : be scared of, ou be afraid of.",
+     "alt": [
+      "Yes, I hate them!",
+      "Yes! I hate spiders.",
+      "Yes, I'm terrified of them!"
+     ]
+    },
+    {
+     "id": "animals-07",
+     "nala": "Can I stroke your dog?",
+     "nalaFr": "Je peux caresser ton chien ?",
+     "reply": "Yes, sure. He's really friendly.",
+     "fr": "Oui, bien sûr. Il est très gentil.",
+     "wrong": [
+      "Yes, sure. He's really sympathic.",
+      "Yes, sure. It's really friend.",
+      "Yes, sure. He's really nasty."
+     ],
+     "tip": "Gentil (un animal, une personne) : friendly, ou nice.",
+     "alt": [
+      "Sure. He's really friendly.",
+      "Yes, of course. He's very friendly.",
+      "Yes! He's really friendly."
+     ]
+    },
+    {
+     "id": "animals-08",
+     "nala": "What's the most dangerous animal in the world?",
+     "nalaFr": "Quel est l'animal le plus dangereux du monde ?",
+     "reply": "The shark, I think. It's the scariest!",
+     "fr": "Le requin, je crois. C'est le plus effrayant !",
+     "wrong": [
+      "The shark, I think. It's the more scary!",
+      "The shark, I think. It's the scariest of the world!",
+      "The shark, I think. It's scarier!"
+     ],
+     "tip": "Le plus + adjectif court : the …-est (the scariest). Du monde : in the world.",
+     "alt": [
+      "I think it's the shark. It's the scariest!",
+      "The shark, I think!",
+      "Sharks, I think. They're the scariest!"
+     ]
+    },
+    {
+     "id": "animals-09",
+     "nala": "I went for a long walk in the park today!",
+     "nalaFr": "Je suis allée faire une grande promenade au parc aujourd'hui !",
+     "reply": "Lucky you! Did you see any squirrels?",
+     "fr": "Quelle chance ! Tu as vu des écureuils ?",
+     "wrong": [
+      "Lucky you! Did you saw any squirrels?",
+      "Chance you! Did you see any squirrels?",
+      "Lucky you! Do you see any squirrels yesterday?"
+     ],
+     "tip": "Quelle chance ! : Lucky you! Après did : verbe sans -ed (did you see).",
+     "alt": [
+      "Nice! Did you see any squirrels?",
+      "Lucky you! Did you see some squirrels?",
+      "Lucky you! Were there any squirrels?"
+     ]
+    },
+    {
+     "id": "animals-10",
+     "nala": "What's your favourite animal?",
+     "nalaFr": "C'est quoi, ton animal préféré ?",
+     "reply": "Dogs, of course! They're so loyal.",
+     "fr": "Les chiens, bien sûr ! Ils sont si fidèles.",
+     "wrong": [
+      "Dogs, of course! It's so loyal.",
+      "Dogs, of course! They're so fidel.",
+      "Cats, of course! I hate cats."
+     ],
+     "tip": "Fidèle (un animal, un ami) : loyal.",
+     "alt": [
+      "Dogs! They're so loyal.",
+      "I love dogs. They're so loyal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "town",
+   "title": "En ville",
+   "items": [
+    {
+     "id": "town-01",
+     "nala": "You look lost. Can I help you?",
+     "nalaFr": "Tu as l'air perdu. Je peux t'aider ?",
+     "reply": "Yes, please. How do I get to the station?",
+     "fr": "Oui, s'il te plaît. Comment je vais à la gare ?",
+     "wrong": [
+      "Yes, please. How do I go at the station?",
+      "Yes, please. Where is the gare?",
+      "No, thanks. I'm lost."
+     ],
+     "tip": "Demander le chemin : How do I get to… ? La gare : the station.",
+     "alt": [
+      "Yes, please. How can I get to the station?",
+      "Yes, please. Where's the station?",
+      "Yes, please. Can you tell me the way to the station?"
+     ]
+    },
+    {
+     "id": "town-02",
+     "nala": "Go straight on, then turn left at the lights.",
+     "nalaFr": "Va tout droit, puis tourne à gauche aux feux.",
+     "reply": "Okay. Is it far from here?",
+     "fr": "D'accord. C'est loin d'ici ?",
+     "wrong": [
+      "Okay. Is it long from here?",
+      "Okay. It's far of here?",
+      "Okay. Turn right?"
+     ],
+     "tip": "Loin : far. C'est loin d'ici ? Is it far from here?",
+     "alt": [
+      "Okay, thanks. Is it far?",
+      "Okay. Is it far?",
+      "Okay. Is it a long way?"
+     ]
+    },
+    {
+     "id": "town-03",
+     "nala": "The station is about five minutes on foot.",
+     "nalaFr": "La gare est à environ cinq minutes à pied.",
+     "reply": "Great, thanks for your help!",
+     "fr": "Super, merci pour ton aide !",
+     "wrong": [
+      "Great, thanks for your helping!",
+      "Great, thank you for help me!",
+      "Great, you're welcome!"
+     ],
+     "tip": "Merci pour ton aide : thanks for your help. Merci de m'aider : thanks for helping me.",
+     "alt": [
+      "Thanks a lot for your help!",
+      "Great, thank you for your help!"
+     ]
+    },
+    {
+     "id": "town-04",
+     "nala": "Is there a chemist's near here?",
+     "nalaFr": "Il y a une pharmacie près d'ici ?",
+     "reply": "Yes, there's one opposite the bank.",
+     "fr": "Oui, il y en a une en face de la banque.",
+     "wrong": [
+      "Yes, there's one in face of the bank.",
+      "Yes, there is opposite the bank.",
+      "Yes, it's near the chemist's."
+     ],
+     "tip": "En face de : opposite. Une pharmacie : a chemist's.",
+     "alt": [
+      "Yes, there is one opposite the bank.",
+      "Yes, opposite the bank.",
+      "Yes, there's a chemist's opposite the bank."
+     ]
+    },
+    {
+     "id": "town-05",
+     "nala": "You can't cross here. The light is red!",
+     "nalaFr": "Tu ne peux pas traverser ici. Le feu est rouge !",
+     "reply": "Oops, sorry! I didn't see it.",
+     "fr": "Oups, pardon ! Je ne l'ai pas vu.",
+     "wrong": [
+      "Oops, sorry! I didn't saw it.",
+      "Oops, sorry! I don't see it yesterday.",
+      "Oops, sorry! I didn't see her."
+     ],
+     "tip": "Après didn't : verbe à la base (I didn't see).",
+     "alt": [
+      "Sorry! I didn't see it.",
+      "Oh, sorry! I didn't see it."
+     ]
+    },
+    {
+     "id": "town-06",
+     "nala": "Could you take a photo of us, please?",
+     "nalaFr": "Tu pourrais nous prendre en photo, s'il te plaît ?",
+     "reply": "Sure! Which button do I press?",
+     "fr": "Bien sûr ! J'appuie sur quel bouton ?",
+     "wrong": [
+      "Sure! Which button do I push on?",
+      "Sure! On which button I press?",
+      "Sure! Take a photo of me!"
+     ],
+     "tip": "Appuyer sur un bouton : press a button.",
+     "alt": [
+      "Of course! Which button do I press?",
+      "Sure! What do I press?"
+     ]
+    },
+    {
+     "id": "town-07",
+     "nala": "Do we have to pay to go in?",
+     "nalaFr": "Est-ce qu'on doit payer pour entrer ?",
+     "reply": "No, we don't have to. It's free.",
+     "fr": "Non, pas besoin. C'est gratuit.",
+     "wrong": [
+      "No, we mustn't. It's free.",
+      "No, we don't must. It's free.",
+      "No, we haven't to pay. It's free."
+     ],
+     "tip": "Pas obligé : don't have to. Mustn't veut dire « c'est interdit ».",
+     "alt": [
+      "No, we don't. It's free.",
+      "No, it's free.",
+      "No, we don't have to pay. It's free."
+     ]
+    },
+    {
+     "id": "town-08",
+     "nala": "We should go. The shops close at six.",
+     "nalaFr": "On devrait y aller. Les magasins ferment à six heures.",
+     "reply": "You're right. Let's hurry!",
+     "fr": "Tu as raison. Dépêchons-nous !",
+     "wrong": [
+      "You have reason. Let's hurry!",
+      "You're right. Let's hurry us!",
+      "You're wrong. Let's hurry!"
+     ],
+     "tip": "Avoir raison : be right. Avoir tort : be wrong.",
+     "alt": [
+      "You're right. Let's go!",
+      "Yes, you're right. Let's hurry!"
+     ]
+    },
+    {
+     "id": "town-09",
+     "nala": "Excuse me, do you know where the toilets are?",
+     "nalaFr": "Excusez-moi, vous savez où sont les toilettes ?",
+     "reply": "Yes, they're at the back of the shop.",
+     "fr": "Oui, elles sont au fond du magasin.",
+     "wrong": [
+      "Yes, they're at the bottom of the shop.",
+      "Yes, I know where are they.",
+      "No, thanks."
+     ],
+     "tip": "Au fond du magasin : at the back of the shop. Bottom : le bas, le dessous.",
+     "alt": [
+      "Yes, at the back of the shop.",
+      "They're at the back of the shop.",
+      "Yes, they're right at the back of the shop."
+     ]
+    },
+    {
+     "id": "town-10",
+     "nala": "Let's take the bus home.",
+     "nalaFr": "Rentrons en bus.",
+     "reply": "Good idea. My feet hurt!",
+     "fr": "Bonne idée. J'ai mal aux pieds !",
+     "wrong": [
+      "Good idea. I have bad to the feet!",
+      "Good idea. My foots hurt!",
+      "Good idea. My feet hurts!"
+     ],
+     "tip": "J'ai mal aux pieds : my feet hurt. Un pied : a foot, des pieds : feet.",
+     "alt": [
+      "Good idea. My feet are hurting!",
+      "Yes, good idea. My feet hurt!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "health",
+   "title": "La santé",
+   "items": [
+    {
+     "id": "health-01",
+     "nala": "You look pale. What's wrong?",
+     "nalaFr": "Tu es pâle. Qu'est-ce qui ne va pas ?",
+     "reply": "I've got a headache.",
+     "fr": "J'ai mal à la tête.",
+     "wrong": [
+      "I have bad at the head.",
+      "I'm wrong.",
+      "I've got a headache at my head."
+     ],
+     "tip": "Mal à la tête : a headache. What's wrong? = qu'est-ce qui ne va pas ?",
+     "alt": [
+      "I have a headache.",
+      "I've got a really bad headache.",
+      "I've got a headache, I think."
+     ]
+    },
+    {
+     "id": "health-02",
+     "nala": "Oh no! Do you want some water?",
+     "nalaFr": "Oh non ! Tu veux de l'eau ?",
+     "reply": "Yes, please. That's very kind of you.",
+     "fr": "Oui, s'il te plaît. C'est très gentil.",
+     "wrong": [
+      "Yes, please. That's very gentle of you.",
+      "Yes, please. You're very sympathic.",
+      "Yes, thanks. Some waters, please."
+     ],
+     "tip": "C'est gentil (de ta part) : that's kind of you.",
+     "alt": [
+      "Yes, please. That's really kind of you.",
+      "Yes, please. Thank you!",
+      "Yes, please. That's kind of you."
+     ]
+    },
+    {
+     "id": "health-03",
+     "nala": "Where does it hurt?",
+     "nalaFr": "Où est-ce que tu as mal ?",
+     "reply": "My stomach hurts a lot.",
+     "fr": "J'ai très mal au ventre.",
+     "wrong": [
+      "I have pain at my stomach.",
+      "My stomach hurt a lot.",
+      "It hurts at my stomach."
+     ],
+     "tip": "« J'ai mal à… » : my … hurts (my stomach hurts).",
+     "alt": [
+      "My stomach hurts.",
+      "I've got a stomach ache.",
+      "My tummy hurts a lot."
+     ]
+    },
+    {
+     "id": "health-04",
+     "nala": "You should see a doctor.",
+     "nalaFr": "Tu devrais aller voir un médecin.",
+     "reply": "I know. I'll make an appointment.",
+     "fr": "Je sais. Je vais prendre rendez-vous.",
+     "wrong": [
+      "I know. I'll take an appointment.",
+      "I know. I'll make a rendezvous.",
+      "I know. You should see a doctor."
+     ],
+     "tip": "Prendre rendez-vous : make an appointment.",
+     "alt": [
+      "You're right. I'll make an appointment.",
+      "I know. I'll call the doctor.",
+      "I know. I'll make an appointment tomorrow."
+     ]
+    },
+    {
+     "id": "health-05",
+     "nala": "Bless you! Have you got a cold?",
+     "nalaFr": "À tes souhaits ! Tu es enrhumé ?",
+     "reply": "Yes, I think I caught it from my sister.",
+     "fr": "Oui, je crois que ma sœur me l'a passé.",
+     "wrong": [
+      "Yes, I think I took a cold.",
+      "Yes, I think I catched it from my sister.",
+      "Yes, I'm cold."
+     ],
+     "tip": "Attraper un rhume : catch a cold (catch, caught, caught). I'm cold : j'ai froid.",
+     "alt": [
+      "Yes, I caught it from my sister.",
+      "Yes, I think so. I caught it from my sister.",
+      "Yes, I think my sister gave it to me."
+     ]
+    },
+    {
+     "id": "health-06",
+     "nala": "Can you come to my house later?",
+     "nalaFr": "Tu peux venir chez moi plus tard ?",
+     "reply": "Sorry, I can't. I have to stay in bed.",
+     "fr": "Désolé, je ne peux pas. Je dois rester au lit.",
+     "wrong": [
+      "Sorry, I can't. I must to stay in bed.",
+      "Sorry, I don't can. I have to stay in bed.",
+      "Sorry, I can't. I have to stay in the bed."
+     ],
+     "tip": "Après must et can : verbe sans to. Devoir : have to, ou must.",
+     "alt": [
+      "Sorry, I can't. I've got to stay in bed.",
+      "Sorry, I can't. I have to stay at home.",
+      "Sorry, I can't. I must stay in bed."
+     ]
+    },
+    {
+     "id": "health-07",
+     "nala": "Don't forget to take your medicine!",
+     "nalaFr": "N'oublie pas de prendre tes médicaments !",
+     "reply": "Don't worry, I won't forget.",
+     "fr": "Ne t'inquiète pas, je n'oublierai pas.",
+     "wrong": [
+      "Don't worry, I will not to forget.",
+      "Don't worry, I don't forget tomorrow.",
+      "Don't worry, I won't remember."
+     ],
+     "tip": "Je n'oublierai pas : I won't forget (won't = will not).",
+     "alt": [
+      "Don't worry, I won't.",
+      "I won't forget, don't worry."
+     ]
+    },
+    {
+     "id": "health-08",
+     "nala": "How are you feeling today?",
+     "nalaFr": "Comment tu te sens aujourd'hui ?",
+     "reply": "Much better, thanks.",
+     "fr": "Beaucoup mieux, merci.",
+     "wrong": [
+      "More better, thanks.",
+      "Very better, thanks.",
+      "Much good, thanks."
+     ],
+     "tip": "Beaucoup mieux : much better, ou a lot better.",
+     "alt": [
+      "Much better, thank you.",
+      "A lot better, thanks.",
+      "I'm much better, thanks."
+     ]
+    },
+    {
+     "id": "health-09",
+     "nala": "May I open the window? It's hot in here.",
+     "nalaFr": "Je peux ouvrir la fenêtre ? Il fait chaud ici.",
+     "reply": "Sure! I'm really hot too.",
+     "fr": "Bien sûr ! J'ai très chaud aussi.",
+     "wrong": [
+      "Sure! I have really hot too.",
+      "Sure! I'm really cold too.",
+      "Sure! I make really hot too."
+     ],
+     "tip": "Avoir chaud : be hot. Il fait chaud : it's hot.",
+     "alt": [
+      "Sure! I'm hot too.",
+      "Of course! I'm really hot too.",
+      "Yes, of course. I'm hot too."
+     ]
+    },
+    {
+     "id": "health-10",
+     "nala": "I hurt my paw playing football!",
+     "nalaFr": "Je me suis fait mal à la patte en jouant au foot !",
+     "reply": "Oh no! Does it hurt a lot?",
+     "fr": "Oh non ! Ça fait très mal ?",
+     "wrong": [
+      "Oh no! Does it make very bad?",
+      "Oh no! Do it hurt a lot?",
+      "Great! Does it hurt a lot?"
+     ],
+     "tip": "Ça fait mal : it hurts. La question : does it hurt?",
+     "alt": [
+      "Oh no! Does it hurt?",
+      "Oh no! Is it very painful?",
+      "Oh no! Does it hurt much?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "screens",
+   "title": "Séries, jeux et musique",
+   "items": [
+    {
+     "id": "screens-01",
+     "nala": "Have you seen the new series everyone's talking about?",
+     "nalaFr": "Tu as vu la nouvelle série dont tout le monde parle ?",
+     "reply": "Yes, I've already watched the whole thing!",
+     "fr": "Oui, je l'ai déjà regardée en entier !",
+     "wrong": [
+      "Yes, I've already watched it yesterday!",
+      "Yes, I watched already all!",
+      "Yes, I've already watch it!"
+     ],
+     "tip": "Déjà : already, avec le present perfect. Mais avec yesterday : prétérit.",
+     "alt": [
+      "Yes, I've already watched it!",
+      "Yes, I've seen all of it!",
+      "Yes, I've already seen it!"
+     ]
+    },
+    {
+     "id": "screens-02",
+     "nala": "How long have you played the guitar?",
+     "nalaFr": "Tu joues de la guitare depuis combien de temps ?",
+     "reply": "For three years. I love it!",
+     "fr": "Depuis trois ans. J'adore ça !",
+     "wrong": [
+      "Since three years. I love it!",
+      "During three years. I love it!",
+      "Three years ago. I love it!"
+     ],
+     "tip": "Depuis + durée : for (for three years). Depuis + date : since (since 2020).",
+     "alt": [
+      "For three years.",
+      "I've played for three years. I love it!",
+      "For about three years. I love it!"
+     ]
+    },
+    {
+     "id": "screens-03",
+     "nala": "What kind of music are you into?",
+     "nalaFr": "Tu es fan de quel genre de musique ?",
+     "reply": "I'm really into hip-hop at the moment.",
+     "fr": "En ce moment, j'adore le hip-hop.",
+     "wrong": [
+      "I'm really in hip-hop at the moment.",
+      "I like really hip-hop at the moment.",
+      "I'm into it since three years."
+     ],
+     "tip": "Être fan de : be into (I'm into hip-hop). Really se place avant le verbe.",
+     "alt": [
+      "I'm into hip-hop at the moment.",
+      "I really like hip-hop at the moment.",
+      "Hip-hop, at the moment."
+     ]
+    },
+    {
+     "id": "screens-04",
+     "nala": "Have you finished your homework yet?",
+     "nalaFr": "Tu as déjà fini tes devoirs ?",
+     "reply": "Not yet. I've just started.",
+     "fr": "Pas encore. Je viens de commencer.",
+     "wrong": [
+      "Not already. I've just started.",
+      "Not yet. I come from starting.",
+      "Yes, not yet."
+     ],
+     "tip": "Pas encore : not yet. Je viens de commencer : I've just started.",
+     "alt": [
+      "No, not yet. I've just started.",
+      "Not yet. I just started."
+     ]
+    },
+    {
+     "id": "screens-05",
+     "nala": "Have you ever been to a concert?",
+     "nalaFr": "Tu es déjà allé à un concert ?",
+     "reply": "Yes, once. It was amazing!",
+     "fr": "Oui, une fois. C'était génial !",
+     "wrong": [
+      "Yes, once. It has been amazing!",
+      "Yes, never. It was amazing!",
+      "Yes, I have been there yesterday."
+     ],
+     "tip": "Une fois : once. Deux fois : twice. Le concert est fini : it was.",
+     "alt": [
+      "Yes, I have. It was amazing!",
+      "Yes, once. It was brilliant!"
+     ]
+    },
+    {
+     "id": "screens-06",
+     "nala": "Have you heard the news?",
+     "nalaFr": "Tu es au courant de la nouvelle ?",
+     "reply": "No, what's happened?",
+     "fr": "Non, qu'est-ce qui s'est passé ?",
+     "wrong": [
+      "No, what's arrived?",
+      "No, what is passed?",
+      "Yes, what's happened?"
+     ],
+     "tip": "Se passer, arriver (un événement) : happen.",
+     "alt": [
+      "No, what happened?",
+      "No, what's going on?"
+     ]
+    },
+    {
+     "id": "screens-07",
+     "nala": "Shall we watch a film tonight?",
+     "nalaFr": "On regarde un film ce soir ?",
+     "reply": "Yes, why not! What do you want to watch?",
+     "fr": "Oui, pourquoi pas ! Tu veux regarder quoi ?",
+     "wrong": [
+      "Yes, why not! What do you want to look?",
+      "Yes, why not! What you want to watch?",
+      "Yes, why not! What film do you want to watch it?"
+     ],
+     "tip": "Regarder un film, une série : watch. Look at : regarder une image, une personne.",
+     "alt": [
+      "Why not! What do you want to watch?",
+      "Yes! What do you want to watch?",
+      "Good idea! What do you want to watch?"
+     ]
+    },
+    {
+     "id": "screens-08",
+     "nala": "Can you send me the link?",
+     "nalaFr": "Tu peux m'envoyer le lien ?",
+     "reply": "Sure, I'll text it to you now.",
+     "fr": "Bien sûr, je te l'envoie par message tout de suite.",
+     "wrong": [
+      "Sure, I'll text to you it now.",
+      "Sure, I send you it now.",
+      "Sure, it's a link."
+     ],
+     "tip": "Envoyer par message : text (I'll text it to you).",
+     "alt": [
+      "Sure, I'll send it to you now.",
+      "Sure, I'll text it to you.",
+      "Of course, I'll send it now."
+     ]
+    },
+    {
+     "id": "screens-09",
+     "nala": "I've lost my phone! Have you seen it?",
+     "nalaFr": "J'ai perdu mon téléphone ! Tu l'as vu ?",
+     "reply": "No, I haven't. Have you looked in your bag?",
+     "fr": "Non. Tu as regardé dans ton sac ?",
+     "wrong": [
+      "No, I didn't. Have you looked in your bag?",
+      "No, I haven't seen. Did you look at your bag?",
+      "Yes, I haven't."
+     ],
+     "tip": "Have you… ? se répond avec have : No, I haven't.",
+     "alt": [
+      "No, I haven't. Did you look in your bag?",
+      "No, sorry. Have you looked in your bag?",
+      "No, I haven't. Have you checked your bag?"
+     ]
+    },
+    {
+     "id": "screens-10",
+     "nala": "What's your favourite video game?",
+     "nalaFr": "C'est quoi, ton jeu vidéo préféré ?",
+     "reply": "I love racing games. They're so much fun!",
+     "fr": "J'adore les jeux de course. Ils sont trop amusants !",
+     "wrong": [
+      "I love games of racing. They're so fun!",
+      "I love racing games. They're so funny!",
+      "I love racing games. They're so boring!"
+     ],
+     "tip": "Amusant : fun. Funny veut dire « drôle ».",
+     "alt": [
+      "I love racing games. They're so fun!",
+      "Racing games. They're so much fun!",
+      "I love racing games!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "free",
+   "title": "Loisirs et sorties",
+   "items": [
+    {
+     "id": "free-01",
+     "nala": "What do you do in your free time?",
+     "nalaFr": "Qu'est-ce que tu fais pendant ton temps libre ?",
+     "reply": "I draw a lot, and I'm learning to skate.",
+     "fr": "Je dessine beaucoup, et j'apprends à faire du skate.",
+     "wrong": [
+      "I draw much, and I'm learning to skate.",
+      "I draw a lot, and I learn skate since a month.",
+      "I'm free."
+     ],
+     "tip": "Beaucoup, à la fin d'une phrase affirmative : a lot (pas much).",
+     "alt": [
+      "I draw a lot. I'm also learning to skate.",
+      "I love drawing, and I'm learning to skate."
+     ]
+    },
+    {
+     "id": "free-02",
+     "nala": "Have you ever tried climbing?",
+     "nalaFr": "Tu as déjà essayé l'escalade ?",
+     "reply": "No, never, but I'd love to try.",
+     "fr": "Non, jamais, mais j'adorerais essayer.",
+     "wrong": [
+      "No, I've never tried it yesterday.",
+      "No, ever, but I'd love to try.",
+      "No, never, but I'd love try."
+     ],
+     "tip": "Jamais : never. Ever s'emploie dans la question : Have you ever… ?",
+     "alt": [
+      "No, I haven't, but I'd love to try.",
+      "No, never, but I'd like to try."
+     ]
+    },
+    {
+     "id": "free-03",
+     "nala": "I've just got a new skateboard!",
+     "nalaFr": "Je viens d'avoir un nouveau skate !",
+     "reply": "Cool! Can I have a go?",
+     "fr": "Trop bien ! Je peux essayer ?",
+     "wrong": [
+      "Cool! Can I do a go?",
+      "Cool! Can I have a going?",
+      "Cool! Can I go?"
+     ],
+     "tip": "Essayer (à son tour) : have a go. Can I go? veut dire « je peux partir ? ».",
+     "alt": [
+      "Cool! Can I try it?",
+      "Cool! Can I have a try?",
+      "Awesome! Can I have a go?"
+     ]
+    },
+    {
+     "id": "free-04",
+     "nala": "How many books have you read this year?",
+     "nalaFr": "Tu as lu combien de livres cette année ?",
+     "reply": "About ten, I think. I love fantasy stories.",
+     "fr": "Une dizaine, je crois. J'adore les histoires fantastiques.",
+     "wrong": [
+      "About ten, I think. I readed a lot.",
+      "About a ten, I think.",
+      "About ten pages."
+     ],
+     "tip": "Read au prétérit et au participe : read (prononcé comme red).",
+     "alt": [
+      "About ten, I think.",
+      "About ten. I love fantasy stories.",
+      "Around ten, I think. I love fantasy stories."
+     ]
+    },
+    {
+     "id": "free-05",
+     "nala": "Have you been to the new skate park yet?",
+     "nalaFr": "Tu es déjà allé au nouveau skatepark ?",
+     "reply": "Yes, I went there last Saturday.",
+     "fr": "Oui, j'y suis allé samedi dernier.",
+     "wrong": [
+      "Yes, I've been there last Saturday.",
+      "Yes, I go there last Saturday.",
+      "Yes, I went last Saturday there."
+     ],
+     "tip": "Avec un moment passé (last Saturday) : prétérit, pas present perfect.",
+     "alt": [
+      "Yes, I went last Saturday.",
+      "Yes, I was there last Saturday.",
+      "Yes, last Saturday."
+     ]
+    },
+    {
+     "id": "free-06",
+     "nala": "Do you fancy going to the cinema tonight?",
+     "nalaFr": "Ça te dit d'aller au cinéma ce soir ?",
+     "reply": "I'd love to, but I've got a lot of homework.",
+     "fr": "J'adorerais, mais j'ai plein de devoirs.",
+     "wrong": [
+      "I'd love to, but I've got a lot of homeworks.",
+      "I'd love, but I've got a lot of homework.",
+      "Yes, I fancy the cinema."
+     ],
+     "tip": "Do you fancy… ? = ça te dit de… ? Homework, toujours sans s.",
+     "alt": [
+      "I'd love to, but I have a lot of homework.",
+      "I'd love to, but I've got loads of homework.",
+      "Sorry, I've got a lot of homework."
+     ]
+    },
+    {
+     "id": "free-07",
+     "nala": "What have you been up to?",
+     "nalaFr": "Qu'est-ce que tu deviens ?",
+     "reply": "Not much. I've been really busy with school.",
+     "fr": "Pas grand-chose. J'ai été très pris par les cours.",
+     "wrong": [
+      "Not many. I've been really busy with school.",
+      "Not much. I am busy since one month.",
+      "I've been up."
+     ],
+     "tip": "Pas grand-chose : not much. What have you been up to? = qu'est-ce que tu deviens ?",
+     "alt": [
+      "Not much. I've been busy with school.",
+      "Not much, just school.",
+      "Not much. I've been really busy."
+     ]
+    },
+    {
+     "id": "free-08",
+     "nala": "I've won a competition!",
+     "nalaFr": "J'ai gagné un concours !",
+     "reply": "Well done! I'm so happy for you!",
+     "fr": "Bravo ! Je suis trop content pour toi !",
+     "wrong": [
+      "Well made! I'm so happy for you!",
+      "Well done! I'm so happy of you!",
+      "Good luck! I'm so happy for you!"
+     ],
+     "tip": "Bravo : well done! ou congratulations! Good luck : bonne chance (avant).",
+     "alt": [
+      "Well done! I'm really happy for you!",
+      "Congratulations! I'm so happy for you!",
+      "Well done!"
+     ]
+    },
+    {
+     "id": "free-09",
+     "nala": "Is this your drawing? It's brilliant!",
+     "nalaFr": "C'est ton dessin ? Il est génial !",
+     "reply": "Thanks! I've always loved drawing.",
+     "fr": "Merci ! J'ai toujours adoré dessiner.",
+     "wrong": [
+      "Thanks! I've always love drawing.",
+      "Thanks! I love always drawing.",
+      "Thanks! It's your drawing."
+     ],
+     "tip": "Always se place avant le verbe : I've always loved…",
+     "alt": [
+      "Thank you! I've always loved drawing.",
+      "Thanks! I love drawing.",
+      "Thanks! I've always loved to draw."
+     ]
+    },
+    {
+     "id": "free-10",
+     "nala": "I've never been to a theme park.",
+     "nalaFr": "Je ne suis jamais allée dans un parc d'attractions.",
+     "reply": "Really? Neither have I!",
+     "fr": "C'est vrai ? Moi non plus !",
+     "wrong": [
+      "Really? Me too!",
+      "Really? Me also not!",
+      "Really? Neither I have!"
+     ],
+     "tip": "Moi non plus (après une phrase négative) : me neither, ou neither have I.",
+     "alt": [
+      "Really? Me neither!",
+      "Really? I haven't either!",
+      "Me neither!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feelings",
+   "title": "Les émotions",
+   "items": [
+    {
+     "id": "feelings-01",
+     "nala": "You look sad. What's the matter?",
+     "nalaFr": "Tu as l'air triste. Qu'est-ce qui ne va pas ?",
+     "reply": "I failed my maths test.",
+     "fr": "J'ai raté mon contrôle de maths.",
+     "wrong": [
+      "I missed my maths test.",
+      "I lacked my maths test.",
+      "I failed my maths control."
+     ],
+     "tip": "Rater un contrôle : fail a test. Miss : manquer, ne pas être là.",
+     "alt": [
+      "I did badly in my maths test.",
+      "I've failed my maths test.",
+      "I failed my maths test today."
+     ]
+    },
+    {
+     "id": "feelings-02",
+     "nala": "Don't worry about the test. It happens to everyone.",
+     "nalaFr": "Ne t'inquiète pas pour le contrôle. Ça arrive à tout le monde.",
+     "reply": "Thanks. You always make me feel better.",
+     "fr": "Merci. Tu me remontes toujours le moral.",
+     "wrong": [
+      "Thanks. You always make me to feel better.",
+      "Thanks. You always make me feel more good.",
+      "Thanks. It arrives to everyone."
+     ],
+     "tip": "Make quelqu'un faire quelque chose : make me feel (sans to).",
+     "alt": [
+      "Thank you. You always cheer me up.",
+      "Thanks. That makes me feel better."
+     ]
+    },
+    {
+     "id": "feelings-03",
+     "nala": "You seem in a good mood today!",
+     "nalaFr": "Tu as l'air de bonne humeur aujourd'hui !",
+     "reply": "I am! It's the last day of school.",
+     "fr": "C'est vrai ! C'est le dernier jour d'école.",
+     "wrong": [
+      "I'm in a good humour! It's the last day of school.",
+      "I have! It's the last day of school.",
+      "I am! It's the latest day of school."
+     ],
+     "tip": "Être de bonne humeur : be in a good mood. Humour : l'humour (ce qui fait rire).",
+     "alt": [
+      "Yes, I am! It's the last day of school.",
+      "I am! It's the last day of term.",
+      "I am! The holidays start tomorrow."
+     ]
+    },
+    {
+     "id": "feelings-04",
+     "nala": "Why are you so angry?",
+     "nalaFr": "Pourquoi tu es si en colère ?",
+     "reply": "My brother read my messages without asking!",
+     "fr": "Mon frère a lu mes messages sans demander !",
+     "wrong": [
+      "My brother readed my messages without asking!",
+      "My brother read my messages without ask!",
+      "I'm so hungry!"
+     ],
+     "tip": "Après without : verbe en -ing (without asking).",
+     "alt": [
+      "My brother read my messages!",
+      "Because my brother read my messages without asking!",
+      "My brother read my messages without asking me!"
+     ]
+    },
+    {
+     "id": "feelings-05",
+     "nala": "I'm really nervous about the exam tomorrow.",
+     "nalaFr": "Je suis très stressée pour l'examen de demain.",
+     "reply": "You'll be fine. You've worked really hard.",
+     "fr": "Ça va bien se passer. Tu as beaucoup travaillé.",
+     "wrong": [
+      "You'll be fine. You've worked really hardly.",
+      "You'll be fine. You've worked very much hard.",
+      "You'll be fine. You worked really hard tomorrow."
+     ],
+     "tip": "Travailler dur : work hard. Hardly veut dire « à peine » !",
+     "alt": [
+      "Don't worry, you'll be fine. You've worked hard.",
+      "You'll be fine! You've worked so hard.",
+      "You'll be fine."
+     ]
+    },
+    {
+     "id": "feelings-06",
+     "nala": "Sorry, I broke your pen.",
+     "nalaFr": "Désolée, j'ai cassé ton stylo.",
+     "reply": "Never mind. It doesn't matter.",
+     "fr": "C'est pas grave. Ça n'a pas d'importance.",
+     "wrong": [
+      "It's not grave.",
+      "Never mind. It doesn't import.",
+      "You're welcome."
+     ],
+     "tip": "C'est pas grave : never mind, ou it doesn't matter.",
+     "alt": [
+      "Don't worry, it doesn't matter.",
+      "No worries. It doesn't matter."
+     ]
+    },
+    {
+     "id": "feelings-07",
+     "nala": "Thank you so much for your help!",
+     "nalaFr": "Merci beaucoup pour ton aide !",
+     "reply": "You're welcome. Any time!",
+     "fr": "De rien. Quand tu veux !",
+     "wrong": [
+      "Of nothing. Any time!",
+      "You're welcome. When you want!",
+      "Thanks, you too!"
+     ],
+     "tip": "De rien : you're welcome, ou no problem. Quand tu veux : any time.",
+     "alt": [
+      "You're welcome!",
+      "No problem. Any time!",
+      "You're welcome. Anytime!"
+     ]
+    },
+    {
+     "id": "feelings-08",
+     "nala": "I'm so embarrassed. I fell over in front of everyone!",
+     "nalaFr": "J'ai trop honte. Je suis tombée devant tout le monde !",
+     "reply": "Oh no! Are you okay? Did you hurt yourself?",
+     "fr": "Oh non ! Ça va ? Tu t'es fait mal ?",
+     "wrong": [
+      "Oh no! Did you make yourself bad?",
+      "Oh no! Did you hurt you?",
+      "Great! Did you hurt yourself?"
+     ],
+     "tip": "Se faire mal : hurt yourself. Embarrassed : gêné, qui a honte.",
+     "alt": [
+      "Oh no! Are you all right? Did you hurt yourself?",
+      "Oh no! Are you okay?",
+      "Oh no! Did you hurt yourself?"
+     ]
+    },
+    {
+     "id": "feelings-09",
+     "nala": "I'm so proud of you!",
+     "nalaFr": "Je suis trop fière de toi !",
+     "reply": "Thanks! That means a lot to me.",
+     "fr": "Merci ! Ça me touche beaucoup.",
+     "wrong": [
+      "Thanks! That wants to say a lot to me.",
+      "Thanks! You touch me a lot.",
+      "Thanks! That means a lot for me."
+     ],
+     "tip": "Ça me touche : that means a lot to me. You touch me : tu me touches (avec la main) !",
+     "alt": [
+      "Thank you! That means a lot.",
+      "Thanks! That means a lot.",
+      "Aw, thanks! That means a lot to me."
+     ]
+    },
+    {
+     "id": "feelings-10",
+     "nala": "What would you do if you felt lonely?",
+     "nalaFr": "Qu'est-ce que tu ferais si tu te sentais seul ?",
+     "reply": "I'd call my best friend.",
+     "fr": "J'appellerais mon meilleur ami.",
+     "wrong": [
+      "I will call my best friend.",
+      "I would called my best friend.",
+      "I'd call at my best friend."
+     ],
+     "tip": "Si + prétérit, puis would (I'd) + verbe : I'd call.",
+     "alt": [
+      "I would call my best friend.",
+      "I'd phone my best friend.",
+      "I'd talk to my best friend."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "future",
+   "title": "Plus tard",
+   "items": [
+    {
+     "id": "future-01",
+     "nala": "What do you want to do later?",
+     "nalaFr": "Qu'est-ce que tu veux faire plus tard ?",
+     "reply": "I'd like to be a vet. I love animals.",
+     "fr": "J'aimerais être vétérinaire. J'adore les animaux.",
+     "wrong": [
+      "I'd like to be vet. I love animals.",
+      "I'd like to be a vet. I love the animals.",
+      "I'd like be a vet. I love animals."
+     ],
+     "tip": "Un métier : a + métier (a vet, a nurse). Les animaux en général : animals, sans the.",
+     "alt": [
+      "I want to be a vet. I love animals.",
+      "I'd like to be a vet.",
+      "I'd love to be a vet. I love animals."
+     ]
+    },
+    {
+     "id": "future-02",
+     "nala": "What does your mum do?",
+     "nalaFr": "Qu'est-ce que fait ta mère ?",
+     "reply": "She's a nurse. She works in a hospital.",
+     "fr": "Elle est infirmière. Elle travaille dans un hôpital.",
+     "wrong": [
+      "She's nurse. She works in a hospital.",
+      "She's a nurse. She work in a hospital.",
+      "She's fine, thanks."
+     ],
+     "tip": "Elle est infirmière : she's a nurse (avec a). Avec she : works.",
+     "alt": [
+      "She's a nurse. She works at a hospital.",
+      "She's a nurse in a hospital.",
+      "She's a nurse."
+     ]
+    },
+    {
+     "id": "future-03",
+     "nala": "If you won a lot of money, what would you do?",
+     "nalaFr": "Si tu gagnais beaucoup d'argent, tu ferais quoi ?",
+     "reply": "I'd travel around the world with my family.",
+     "fr": "Je ferais le tour du monde avec ma famille.",
+     "wrong": [
+      "I'll travel around the world with my family.",
+      "I'd make the tour of the world.",
+      "I'd travelled around the world."
+     ],
+     "tip": "Faire le tour du monde : travel around the world. Après if + prétérit : would (I'd).",
+     "alt": [
+      "I would travel around the world with my family.",
+      "I'd travel around the world.",
+      "I'd travel the world with my family."
+     ]
+    },
+    {
+     "id": "future-04",
+     "nala": "Would you like to be famous?",
+     "nalaFr": "Tu aimerais être célèbre ?",
+     "reply": "Not really. I'd hate it!",
+     "fr": "Pas vraiment. J'aurais horreur de ça !",
+     "wrong": [
+      "Not really. I'd hate!",
+      "Not really. I will hate it!",
+      "Yes, not really."
+     ],
+     "tip": "Avec hate ou love, il faut un complément : I'd hate it.",
+     "alt": [
+      "No, I'd hate it!",
+      "Not really. I wouldn't like it."
+     ]
+    },
+    {
+     "id": "future-05",
+     "nala": "What's your dream job?",
+     "nalaFr": "C'est quoi, le métier de tes rêves ?",
+     "reply": "I'd love to design video games.",
+     "fr": "J'adorerais créer des jeux vidéo.",
+     "wrong": [
+      "I'd love to design games video.",
+      "I'd love design video games.",
+      "I'd love to be a video game."
+     ],
+     "tip": "L'adjectif ou le nom qui décrit se place devant : video games (jeux vidéo).",
+     "alt": [
+      "I'd love to make video games.",
+      "I'd like to design video games.",
+      "I would love to design video games."
+     ]
+    },
+    {
+     "id": "future-06",
+     "nala": "Have you got a job at the weekend?",
+     "nalaFr": "Tu as un petit boulot le week-end ?",
+     "reply": "Yes, I babysit for my neighbours.",
+     "fr": "Oui, je fais du baby-sitting pour mes voisins.",
+     "wrong": [
+      "Yes, I make baby-sitting for my neighbours.",
+      "Yes, I do the babysitter for my neighbours.",
+      "Yes, I'm working since two years."
+     ],
+     "tip": "Faire du baby-sitting : babysit. Voisins : neighbours.",
+     "alt": [
+      "Yes, I do some babysitting for my neighbours.",
+      "Yes, I babysit.",
+      "Yes, I babysit for my neighbours' kids."
+     ]
+    },
+    {
+     "id": "future-07",
+     "nala": "If you could meet anyone, who would it be?",
+     "nalaFr": "Si tu pouvais rencontrer n'importe qui, ce serait qui ?",
+     "reply": "I'd choose my great-grandmother. I never met her.",
+     "fr": "Je choisirais mon arrière-grand-mère. Je ne l'ai jamais connue.",
+     "wrong": [
+      "I'll choose my great-grandmother. I never met her.",
+      "I'd choose my big-grandmother.",
+      "I'd choose my great-grandmother. I never meet her."
+     ],
+     "tip": "Arrière-grand-mère : great-grandmother.",
+     "alt": [
+      "I would choose my great-grandmother.",
+      "My great-grandmother. I never met her.",
+      "I'd like to meet my great-grandmother."
+     ]
+    },
+    {
+     "id": "future-08",
+     "nala": "My friend is angry with me. What would you do?",
+     "nalaFr": "Mon amie est fâchée contre moi. Tu ferais quoi ?",
+     "reply": "If I were you, I'd talk to her.",
+     "fr": "À ta place, je lui parlerais.",
+     "wrong": [
+      "If I would be you, I'd talk to her.",
+      "If I were you, I'll talk to her.",
+      "At your place, I'd talk to her."
+     ],
+     "tip": "À ta place : if I were you. At your place veut dire « chez toi ».",
+     "alt": [
+      "If I were you, I would talk to her.",
+      "If I was you, I'd talk to her.",
+      "I'd talk to her."
+     ]
+    },
+    {
+     "id": "future-09",
+     "nala": "Do you have to wear a uniform at school?",
+     "nalaFr": "Tu dois porter un uniforme au collège ?",
+     "reply": "No, we don't. We can wear what we want.",
+     "fr": "Non. On peut porter ce qu'on veut.",
+     "wrong": [
+      "No, we mustn't. We can wear what we want.",
+      "No, we don't. We can wear that we want.",
+      "No, we don't. We can carry what we want."
+     ],
+     "tip": "Porter un vêtement : wear. Carry : porter un sac, un objet.",
+     "alt": [
+      "No, we don't. We can wear whatever we want.",
+      "No, we can wear what we want.",
+      "No, we don't have to. We can wear what we want."
+     ]
+    },
+    {
+     "id": "future-10",
+     "nala": "I'd like to work abroad one day.",
+     "nalaFr": "J'aimerais travailler à l'étranger un jour.",
+     "reply": "Me too! Maybe in Canada.",
+     "fr": "Moi aussi ! Peut-être au Canada.",
+     "wrong": [
+      "Me too! Maybe at Canada.",
+      "Me also! Maybe in Canada.",
+      "Me neither! Maybe in Canada."
+     ],
+     "tip": "Après une phrase affirmative : me too. Après une phrase négative : me neither.",
+     "alt": [
+      "So would I! Maybe in Canada.",
+      "Same here! Maybe in Canada."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "party",
+   "title": "Fêtes et invitations",
+   "items": [
+    {
+     "id": "party-01",
+     "nala": "Would you like to come to my party on Saturday?",
+     "nalaFr": "Tu veux venir à ma fête samedi ?",
+     "reply": "I'd love to! Thanks for inviting me.",
+     "fr": "Avec plaisir ! Merci de m'inviter.",
+     "wrong": [
+      "I'd love to! Thanks for invite me.",
+      "With pleasure! Thanks to invite me.",
+      "I'd love! Thanks for inviting me."
+     ],
+     "tip": "Après for : verbe en -ing (thanks for inviting me).",
+     "alt": [
+      "I'd love to! Thanks for the invitation.",
+      "Yes, I'd love to! Thanks for inviting me.",
+      "I'd love to!"
+     ]
+    },
+    {
+     "id": "party-02",
+     "nala": "Happy birthday! This is for you.",
+     "nalaFr": "Joyeux anniversaire ! C'est pour toi.",
+     "reply": "Thank you so much! Can I open it now?",
+     "fr": "Merci beaucoup ! Je peux l'ouvrir maintenant ?",
+     "wrong": [
+      "Thank you so much! Can I open him now?",
+      "Thank you very many! Can I open it now?",
+      "Happy birthday to you too!"
+     ],
+     "tip": "Un cadeau, c'est it (can I open it?).",
+     "alt": [
+      "Thanks so much! Can I open it now?",
+      "Thank you! Can I open it now?",
+      "Thank you so much! Can I open it?"
+     ]
+    },
+    {
+     "id": "party-03",
+     "nala": "Merry Christmas!",
+     "nalaFr": "Joyeux Noël !",
+     "reply": "Merry Christmas to you too!",
+     "fr": "Joyeux Noël à toi aussi !",
+     "wrong": [
+      "Merry Christmas to you also!",
+      "Happy Easter!",
+      "Good Christmas to you!"
+     ],
+     "tip": "Joyeux Noël : Merry Christmas (ou Happy Christmas au Royaume-Uni).",
+     "alt": [
+      "Merry Christmas!",
+      "Happy Christmas to you too!",
+      "You too! Merry Christmas!"
+     ]
+    },
+    {
+     "id": "party-04",
+     "nala": "What do you usually do at Christmas?",
+     "nalaFr": "Qu'est-ce que tu fais d'habitude à Noël ?",
+     "reply": "We have a big dinner with the whole family.",
+     "fr": "On fait un grand repas avec toute la famille.",
+     "wrong": [
+      "We do a big meal with the all family.",
+      "We have a big dinner with all family.",
+      "We had a big dinner last Christmas."
+     ],
+     "tip": "Toute la famille : the whole family, ou all the family.",
+     "alt": [
+      "We have a big family dinner.",
+      "We have a big dinner with all the family.",
+      "We usually have a big dinner with the whole family."
+     ]
+    },
+    {
+     "id": "party-05",
+     "nala": "Do you know what Bonfire Night is?",
+     "nalaFr": "Tu sais ce qu'est Bonfire Night ?",
+     "reply": "Yes! It's celebrated in November, with fireworks.",
+     "fr": "Oui ! On le fête en novembre, avec des feux d'artifice.",
+     "wrong": [
+      "Yes! It celebrates in November, with fireworks.",
+      "Yes! It's celebrated on November, with fireworks.",
+      "Yes! It's celebrated in November, with artifice fires."
+     ],
+     "tip": "Passif : be + participe (it's celebrated = on le fête). En novembre : in November.",
+     "alt": [
+      "Yes! It's on the fifth of November, with fireworks.",
+      "Yes! There are fireworks in November."
+     ]
+    },
+    {
+     "id": "party-06",
+     "nala": "Cheers! Happy New Year!",
+     "nalaFr": "Santé ! Bonne année !",
+     "reply": "Happy New Year! What's your resolution?",
+     "fr": "Bonne année ! C'est quoi, ta bonne résolution ?",
+     "wrong": [
+      "Good year! What's your resolution?",
+      "Happy New Year! What's your good resolution?",
+      "Happy birthday! What's your resolution?"
+     ],
+     "tip": "Bonne année : Happy New Year! Une bonne résolution : a New Year's resolution.",
+     "alt": [
+      "Happy New Year! What's your New Year's resolution?",
+      "Happy New Year to you too! What's your resolution?",
+      "Happy New Year!"
+     ]
+    },
+    {
+     "id": "party-07",
+     "nala": "Congratulations! You passed your exam!",
+     "nalaFr": "Félicitations ! Tu as réussi ton examen !",
+     "reply": "Thanks! I'm so relieved.",
+     "fr": "Merci ! Je suis tellement soulagé.",
+     "wrong": [
+      "Thanks! I'm so comforted.",
+      "Sorry! I'm so relieved.",
+      "Thanks! I'm so relieving."
+     ],
+     "tip": "Réussir un examen : pass an exam. Soulagé : relieved.",
+     "alt": [
+      "Thank you! I'm so relieved.",
+      "Thanks! I'm really relieved.",
+      "Thanks! I'm so happy."
+     ]
+    },
+    {
+     "id": "party-08",
+     "nala": "Is it true that the party was organised by your class?",
+     "nalaFr": "C'est vrai que la fête a été organisée par ta classe ?",
+     "reply": "Yes, and the cake was made by my dad!",
+     "fr": "Oui, et le gâteau a été fait par mon père !",
+     "wrong": [
+      "Yes, and the cake was make by my dad!",
+      "Yes, and the cake made my dad!",
+      "Yes, and the cake was made from my dad!"
+     ],
+     "tip": "Passif : was + participe (was made). Par : by.",
+     "alt": [
+      "Yes! And my dad made the cake!",
+      "Yes, and the cake was baked by my dad!"
+     ]
+    },
+    {
+     "id": "party-09",
+     "nala": "Thanks for coming! Did you have a good time?",
+     "nalaFr": "Merci d'être venu ! Tu t'es bien amusé ?",
+     "reply": "Yes, I had a great time. Thanks for having me!",
+     "fr": "Oui, je me suis super bien amusé. Merci de m'avoir reçu !",
+     "wrong": [
+      "Yes, I amused myself a lot.",
+      "Yes, I had a great time. Thanks to have me!",
+      "Yes, I did a great time."
+     ],
+     "tip": "Bien s'amuser : have a great time. Merci de m'avoir reçu : thanks for having me.",
+     "alt": [
+      "Yes, I had a great time. Thanks for inviting me!",
+      "Yes, I had a lovely time. Thanks for having me!",
+      "Yes, I had a great time!"
+     ]
+    },
+    {
+     "id": "party-10",
+     "nala": "How is Christmas celebrated in France?",
+     "nalaFr": "Comment on fête Noël en France ?",
+     "reply": "We usually open the presents on Christmas Eve.",
+     "fr": "D'habitude, on ouvre les cadeaux le soir du 24.",
+     "wrong": [
+      "We usually open the presents at Christmas evening.",
+      "We open usually the presents on Christmas Eve.",
+      "It's celebrated in France."
+     ],
+     "tip": "Le 24 décembre : Christmas Eve. En Angleterre, on ouvre les cadeaux le 25 au matin.",
+     "alt": [
+      "We usually open our presents on Christmas Eve.",
+      "Presents are usually opened on Christmas Eve.",
+      "We open the presents on Christmas Eve."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "planet",
+   "title": "La planète",
+   "items": [
+    {
+     "id": "planet-01",
+     "nala": "Should we take the car to the park?",
+     "nalaFr": "On prend la voiture pour aller au parc ?",
+     "reply": "Let's walk. It's better for the planet.",
+     "fr": "Allons-y à pied. C'est mieux pour la planète.",
+     "wrong": [
+      "Let's walk. It's more good for the planet.",
+      "Let us walking. It's better for the planet.",
+      "Let's drive. It's better for the planet."
+     ],
+     "tip": "Let's + verbe sans to : let's walk. Mieux, meilleur : better.",
+     "alt": [
+      "Let's go on foot. It's better for the planet.",
+      "Let's walk instead. It's better for the planet."
+     ]
+    },
+    {
+     "id": "planet-02",
+     "nala": "Where does this plastic bottle go?",
+     "nalaFr": "Cette bouteille en plastique, elle va où ?",
+     "reply": "In the yellow bin. It can be recycled.",
+     "fr": "Dans la poubelle jaune. Elle peut être recyclée.",
+     "wrong": [
+      "In the yellow bin. It can recycle.",
+      "In the yellow bin. She can be recycled.",
+      "In the bin yellow. It can be recycled."
+     ],
+     "tip": "Passif avec can : can be + participe (it can be recycled).",
+     "alt": [
+      "In the recycling bin. It can be recycled.",
+      "In the yellow bin. It's recyclable.",
+      "In the yellow bin."
+     ]
+    },
+    {
+     "id": "planet-03",
+     "nala": "It's so hot this summer!",
+     "nalaFr": "Il fait tellement chaud cet été !",
+     "reply": "I know. Climate change is really worrying.",
+     "fr": "Je sais. Le changement climatique, c'est vraiment inquiétant.",
+     "wrong": [
+      "I know. The climate change is really worrying.",
+      "I know. Climate change is really worried.",
+      "I know. It's very cold."
+     ],
+     "tip": "Worrying : inquiétant. Worried : inquiet (une personne). Pas de the devant climate change.",
+     "alt": [
+      "I know. Climate change is scary.",
+      "I know. It's because of climate change."
+     ]
+    },
+    {
+     "id": "planet-04",
+     "nala": "What a beautiful view!",
+     "nalaFr": "Quelle belle vue !",
+     "reply": "I know! Let's stay here for a minute.",
+     "fr": "C'est vrai ! Restons ici une minute.",
+     "wrong": [
+      "I know! Let's stay here during a minute.",
+      "I know! Let's staying here for a minute.",
+      "I know! What a horrible view!"
+     ],
+     "tip": "Pendant une minute : for a minute (pas during).",
+     "alt": [
+      "I know! Let's stay here for a bit.",
+      "It's amazing! Let's stay here for a minute.",
+      "I know! Let's stay for a minute."
+     ]
+    },
+    {
+     "id": "planet-05",
+     "nala": "Did you know this forest was planted a hundred years ago?",
+     "nalaFr": "Tu savais que cette forêt a été plantée il y a cent ans ?",
+     "reply": "No, I didn't! It looks much older.",
+     "fr": "Non ! Elle a l'air beaucoup plus vieille.",
+     "wrong": [
+      "No, I didn't! It looks more old.",
+      "No, I don't! It looks much older.",
+      "No, I didn't! It looks much more older."
+     ],
+     "tip": "Plus vieux : older (pas more old). Beaucoup plus : much older.",
+     "alt": [
+      "No, I didn't know that! It looks much older.",
+      "Really? It looks much older!",
+      "No, I didn't! It looks a lot older."
+     ]
+    },
+    {
+     "id": "planet-06",
+     "nala": "Can you turn off the lights when you leave?",
+     "nalaFr": "Tu peux éteindre la lumière en partant ?",
+     "reply": "Of course. We should save energy.",
+     "fr": "Bien sûr. On devrait économiser l'énergie.",
+     "wrong": [
+      "Of course. We should economise energy.",
+      "Of course. We should to save energy.",
+      "Of course. I'll turn them on."
+     ],
+     "tip": "Économiser (de l'énergie, de l'argent) : save. Éteindre : turn off.",
+     "alt": [
+      "Sure. We should save energy.",
+      "Of course! We need to save energy.",
+      "Of course, I will."
+     ]
+    },
+    {
+     "id": "planet-07",
+     "nala": "Look! That's the tallest tree in the park.",
+     "nalaFr": "Regarde ! C'est l'arbre le plus haut du parc.",
+     "reply": "Wow! How old is it?",
+     "fr": "Waouh ! Il a quel âge ?",
+     "wrong": [
+      "Wow! Which age has it?",
+      "Wow! How old has it?",
+      "Wow! How tall are you?"
+     ],
+     "tip": "Quel âge a… ? How old is… ? (avec be, comme pour les personnes).",
+     "alt": [
+      "Wow! How old do you think it is?",
+      "Wow! I wonder how old it is."
+     ]
+    },
+    {
+     "id": "planet-08",
+     "nala": "Is English spoken in Canada?",
+     "nalaFr": "Est-ce qu'on parle anglais au Canada ?",
+     "reply": "Yes, and French is spoken too.",
+     "fr": "Oui, et on parle aussi français.",
+     "wrong": [
+      "Yes, and French speaks too.",
+      "Yes, and French is speaking too.",
+      "Yes, and French is spoke too."
+     ],
+     "tip": "« On parle français » : French is spoken (passif : be + participe).",
+     "alt": [
+      "Yes, and they speak French too.",
+      "Yes, and French too.",
+      "Yes, English and French are spoken."
+     ]
+    },
+    {
+     "id": "planet-09",
+     "nala": "Let's pick up the rubbish on the beach.",
+     "nalaFr": "Ramassons les déchets sur la plage.",
+     "reply": "Good idea. I've brought some bags.",
+     "fr": "Bonne idée. J'ai apporté des sacs.",
+     "wrong": [
+      "Good idea. I've bringed some bags.",
+      "Good idea. I've brought any bags.",
+      "Good idea. I've brung some bags."
+     ],
+     "tip": "Bring (apporter) : brought, brought. Les déchets : rubbish.",
+     "alt": [
+      "Good idea. I brought some bags.",
+      "Great idea. I've got some bags."
+     ]
+    },
+    {
+     "id": "planet-10",
+     "nala": "Thanks for today. It was a lovely day!",
+     "nalaFr": "Merci pour aujourd'hui. C'était une super journée !",
+     "reply": "It was! Let's do it again soon.",
+     "fr": "C'est vrai ! Refaisons ça bientôt.",
+     "wrong": [
+      "It was! Let's do it again early.",
+      "It was! Let's redo it soon.",
+      "It is! Let's do it again yesterday."
+     ],
+     "tip": "Bientôt : soon. Early veut dire « tôt ».",
+     "alt": [
+      "Yes, it was! Let's do it again soon.",
+      "It really was! Let's do it again."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -65,18 +65,20 @@ L'application est un site statique en HTML, CSS et JavaScript, sans framework et
 │   └── modules/
 │       ├── verbs.js       questions sur les verbes irréguliers
 │       ├── vocab.js       exercices de vocabulaire (v2)
-│       ├── session.js     séance du jour : verbes, phrases et mots mélangés
+│       ├── session.js     séance du jour : conversation, phrases, mots et verbes mélangés
 │       ├── challenges.js  défis hors appli (défi du jour, de la semaine, Idées)
 │       ├── progress.js    écran Progression
 │       ├── settings.js    écran Réglages (voix, installation, code de sauvegarde, à propos)
 │       ├── grammar.js     exercices de grammaire et phrases (v3)
+│       ├── talk.js        conversation : répondre à Nala (janvier 2027)
 │       └── rewards.js     accessoires de Nala et badges (v5)
 └── data/
     ├── verbs.json
     ├── challenges.json
     ├── vocab.json         (v2 : 20 thèmes, 869 mots, relus)
-    ├── levels.json        les 10 niveaux : verbes, thèmes, chapitre de grammaire
-    └── grammar.json       (v3 : les 10 chapitres, 300 phrases relues)
+    ├── levels.json        les 10 niveaux : verbes, thèmes, chapitre de grammaire, scènes de conversation
+    ├── grammar.json       (v3 : les 10 chapitres, 300 phrases relues)
+    └── conversation.json  (janvier 2027 : 20 scènes, 200 échanges relus)
 ```
 
 **Points spécifiques à l'iPhone :**
@@ -92,7 +94,7 @@ La v1 contient deux modules : le quiz des verbes irréguliers avec l'avatar qui 
 ### Version 1 : verbes irréguliers
 
 - **Écran d'accueil** : l'avatar salue l'élève, affiche sa série de jours consécutifs, ses points et un bouton « Séance du jour ».
-- **Séance du jour** : 10 questions, environ 5 minutes. Depuis la v2, elle mélange verbes et mots (voir Version 2). Les verbes ratés reviennent en priorité. Au plus 2 verbes par séance depuis janvier 2027 (3 avant), pour laisser la place aux phrases. Exception : la toute première séance ne prend que des nouveautés du niveau 1 pour démarrer (2 verbes, 4 phrases et 4 mots). S'il manque des verbes à réviser, la séance se complète avec des verbes déjà vus (une bonne réponse ne les fait pas monter de boîte). Un verbe nouveau est d'abord posé en QCM ou à l'écoute, jamais en saisie.
+- **Séance du jour** : 10 questions, environ 5 minutes. Depuis la v2, elle mélange verbes et mots (voir Version 2). Les verbes ratés reviennent en priorité. Depuis la conversation (janvier 2027), 1 place pour les verbes par séance (3 au départ, puis 2), pour laisser la place à la pratique : ils reviendront dans des phrases (étape 3 de « Pratique et immersion »). Exception : la toute première séance ne prend que des nouveautés du niveau 1 pour démarrer (3 échanges, 3 phrases, 3 mots et 1 verbe). S'il manque des verbes à réviser, la séance se complète avec des verbes déjà vus (une bonne réponse ne les fait pas monter de boîte). Un verbe nouveau est d'abord posé en QCM ou à l'écoute, jamais en saisie.
 - **Trois types de questions**, mélangés :
     1. Saisie : « *prendre* → base, prétérit, participe passé ? » (3 champs)
     2. QCM : « Prétérit de *to go* ? » avec 4 propositions dont des pièges réalistes (*goed*, *gone*, *wented*)
@@ -101,7 +103,7 @@ La v1 contient deux modules : le quiz des verbes irréguliers avec l'avatar qui 
 - **Tolérance de saisie** : ignorer majuscules et espaces en trop, accepter « to » devant la base (*to take*). Accepter les doubles formes reconnues (*learnt / learned*, *dreamt / dreamed*, *got / gotten*).
 - **Répétition espacée** par boîtes de Leitner (5 boîtes) : bonne réponse = boîte suivante, erreur = retour en boîte 1. Rythme de révision : boîte 1 à chaque séance, boîte 2 tous les 2 jours, boîte 3 tous les 4 jours, boîte 4 chaque semaine, boîte 5 toutes les 2 semaines.
 - **Pas de mode « Liste »** : retiré en décembre 2026, à la demande du propriétaire. NalaFluent est un jeu, pas un livre de consultation : les verbes et les mots s'apprennent par les exercices et leur correction.
-- **Progression** : nombre de verbes maîtrisés (arrivés en boîte 5) sur le total, série de jours (un jour compte dès qu'une séance est terminée), points.
+- **Progression** : ce qui est maîtrisé (arrivé en boîte 5) sur le total, une jauge par partie depuis janvier 2027 (Conversation, Grammaire, Vocabulaire, Conjugaison), série de jours (un jour compte dès qu'une séance est terminée), points.
 - **Export / import de la progression** sous forme de code à copier-coller, pour ne rien perdre en changeant de téléphone.
 - **Réglages** : voix britannique ou américaine, vitesse de la voix, son activé ou non.
 
@@ -146,7 +148,7 @@ L'essentiel des progrès se fait en dehors de l'appli, en écoutant et en lisant
 
 **Que des exercices** (choix du propriétaire) : pas de liste de mots ni de cartes à lire, comme pour les verbes. L'élève découvre chaque mot par une question, et la correction lui montre le mot, sa traduction et la phrase d'exemple.
 
-- **Dans la séance du jour**, toujours un seul bouton : 10 questions mélangées, dans un ordre tiré au hasard. Depuis janvier 2027 : 2 places pour les verbes, 4 pour les phrases de grammaire, le reste pour les mots (au moins 4). Dans ses places, chaque sorte passe d'abord ses révisions, puis au plus 3 nouveautés. La place restante va aux révisions en attente, puis à des compléments déjà vus (les plus fragiles d'abord, une sorte après l'autre), puis à des nouveautés. Le choix est dans `pickDaily` et `dailyPools` (`js/srs.js`).
+- **Dans la séance du jour**, toujours un seul bouton : 10 questions mélangées, dans un ordre tiré au hasard. Depuis la conversation (janvier 2027) : 1 place pour les verbes, 3 pour les échanges avec Nala, 3 pour les phrases de grammaire, le reste pour les mots (au moins 3). Dans ses places, chaque sorte passe d'abord ses révisions, puis au plus 3 nouveautés. La place restante va aux révisions en attente, puis à des compléments déjà vus (les plus fragiles d'abord, une sorte après l'autre), puis à des nouveautés. Le choix est dans `pickDaily` et `dailyPools` (`js/srs.js`).
 - **Thème par thème** : les mots nouveaux arrivent dans l'ordre des thèmes de `data/vocab.json`, d'abord les mots de niveau 1 de chaque thème, puis ceux de niveau 2. Le thème s'affiche en petit au-dessus de la question.
 - **Sept types de questions**, dont trois dans la phrase d'exemple du mot (janvier 2027, voir « Pratique et immersion ») :
     1. « Que veut dire *kitchen* ? » : le mot anglais est écrit et dit par Nala, 4 traductions au choix
@@ -162,14 +164,14 @@ L'essentiel des progrès se fait en dehors de l'appli, en écoutant et en lisant
 - **Tolérance de saisie** : ignorer majuscules, espaces en trop, tirets, points, points d'exclamation et d'interrogation et apostrophes (*Happy birthday!*), accepter l'article ou « to » au début (*the kitchen*, *to cook*) et les formes de `alt`. Pas de tolérance singulier / pluriel : *short* pour « le short » est justement l'erreur à corriger.
 - **Écoute** : pas de sigle (*CV*, *PE*) ni de mot qui se prononce comme un autre mot de la liste (*board* / *bored*, *Wales* / *whales* : liste `HOMOPHONES` dans `js/modules/vocab.js`, à compléter quand on ajoute des mots). Avec la voix américaine, *ant* et *aunt* se prononcent pareil : c'est pour ça que *ant* n'est pas dans la liste.
 - **Correction** : Nala dit le mot puis la phrase d'exemple (la phrase seule après une question dans la phrase). La remarque du mot (`note`, faux amis) s'affiche dessous.
-- **Progression** : mots maîtrisés sur le total (869) et thème en cours. Sur l'accueil, « maîtrisés » compte les verbes, les mots et (depuis la v3) les phrases. Les mots sont sauvegardés dans `vocab` (même format de fiche que `verbs`).
+- **Progression** : mots maîtrisés sur le total (869) et thème en cours. Sur l'accueil, « maîtrisés » compte les verbes, les mots, les phrases (depuis la v3) et les échanges (depuis janvier 2027). Les mots sont sauvegardés dans `vocab` (même format de fiche que `verbs`).
 
 ### Version 3 : grammaire et phrases (décembre 2026)
 
 **Que des exercices**, comme le reste : pas de leçon à lire. Chaque chapitre a un rappel de 3 lignes, mais l'élève n'en voit qu'une à la fois : la ligne utile à la phrase, ou une remarque propre à la phrase (`tip`).
 
 - **Un chapitre par niveau**, dans `data/grammar.json`, 30 phrases chacun. Les 10 chapitres sont faits : le présent, les questions, les quantités, le passé, le futur, comparer, pouvoir et devoir, le present perfect, si… et *would*, le passif. Les phrases parlent des thèmes du niveau (la maison et la famille au niveau 1, la météo et les vêtements au niveau 4…).
-- **Dans la séance du jour** : 4 places sur 10 (voir Version 2), au plus 3 phrases nouvelles. Dans un niveau, les phrases arrivent règle par règle (d'abord la ligne 1 du rappel).
+- **Dans la séance du jour** : 3 places sur 10 (voir Version 2), au plus 3 phrases nouvelles. Dans un niveau, les phrases arrivent règle par règle (d'abord la ligne 1 du rappel).
 - **Quatre types d'exercices** :
     1. Phrase à trou : la phrase anglaise avec un blanc et sa traduction, 4 propositions
     2. Saisie : la même phrase à trou, l'élève écrit ce qui manque. Le verbe à conjuguer est donné entre parenthèses (*My sister ____ (play) the piano*)
@@ -209,7 +211,7 @@ Format dans `data/grammar.json` :
 - **Réglages, panneau Parler** : « Exercices à voix haute » (activé par défaut) et « Micro (pour un parent) », coupé par défaut. Le micro ne s'active qu'après la phrase d'explication (*la voix est envoyée à Google ou à Apple, il faut internet*), affichée sous l'interrupteur et redemandée dans une fenêtre de confirmation. Un bouton « Tester le micro » fait demander l'autorisation par le téléphone et montre ce que Nala a entendu. Le navigateur ne connaît pas le micro : le panneau le dit, l'élève se note lui-même.
 - **Code** : écoute dans `js/speech.js` (`listenOnce`, `stopListening`, `micMessage`), exercice dans `js/modules/grammar.js` (`showSpeak`). L'écoute s'arrête quand on quitte la question ou la séance, et ce qui a été entendu est alors jeté.
 - **iPhone** : la reconnaissance marche dans Safari, souvent pas dans l'appli installée sur l'écran d'accueil (erreur `service-not-allowed`, message prévu). Après le micro, la voix de Nala peut sortir moins fort : à vérifier sur le téléphone.
-- **Pas encore fait** : répondre à une question de Nala (*What's your name?*), réponse libre impossible à vérifier sans IA. On pourra l'ajouter en auto-évaluation.
+- **Répondre à Nala** : fait avec la conversation (janvier 2027) : la réponse est prévue, l'élève la dit (« Réponds à voix haute »). Une réponse libre reste impossible à vérifier sans IA.
 
 ### Pratique et immersion (janvier 2027)
 
@@ -223,10 +225,43 @@ Format dans `data/grammar.json` :
     - **Répète après Nala** : la phrase n'est pas affichée avant la réponse. Au micro, juste si la phrase est reconnue avec le mot dedans (`speechMatch`, tolérance de la Version 4). Comme « Dis-le en anglais » : pas dans le défi du niveau, pas avec « Exercices à voix haute » coupé, et « Je ne peux pas parler maintenant » donne la même phrase à compléter ou à reconstruire. Elle compte pour le badge « À voix haute ».
     - **Correction** : Nala redit la phrase seule (le mot y est déjà), la correction montre le mot, sa traduction et la phrase.
     - **Code** : l'exercice à voix haute est commun aux phrases et aux mots (`speakExercise` dans `js/modules/grammar.js`), les étiquettes aussi (`showTiles`). `#question` porte `data-q` (`word:context`, `gram:order`…), pour le style et les contrôles automatiques.
-2. **À faire : Conversation.** Nala parle comme une amie anglaise dans des situations de la vie (se présenter, au café, parler de ses passions, d'un jeu vidéo, demander son chemin, un message). L'élève choisit la bonne réponse (pièges des francophones : *I have 14 years*), la construit en étiquettes ou la dit. Anglais naturel (*I'm into football*, *No worries*, *Sounds good!*). Environ 20 échanges par niveau, relus. Règle aussi « répondre à une question de Nala » (Version 4). Séance visée ensuite : 3 échanges, 3 phrases, 3 mots, 1 verbe.
+2. **Fait : Conversation.** Voir la section « Conversation » ci-dessous. La séance passe à 3 échanges, 3 phrases, 3 mots et 1 verbe. Progrès montre une jauge par partie (Conversation, Grammaire, Vocabulaire, Conjugaison), sans menu en plus.
 3. **À faire : les verbes irréguliers dans des phrases** (*Yesterday I ___ (go) to the cinema*), moins de tableaux base / prétérit / participe.
 
-Ensuite, dans Progrès : une jauge par partie (Conversation, Grammaire, Vocabulaire, Conjugaison), sans menu en plus. Limite connue : sans IA, pas de conversation libre ; les réponses sont prévues, mais l'élève les construit et les dit lui-même.
+Limite connue : sans IA, pas de conversation libre ; les réponses sont prévues, mais l'élève les choisit, les construit et les dit lui-même.
+
+### Conversation (janvier 2027)
+
+**Nala parle comme une amie anglaise**, l'élève lui répond. Des situations de tous les jours (faire connaissance, au café, demander son chemin, la santé, les séries et les jeux, les fêtes…), un anglais naturel et britannique (*No worries*, *Sounds good!*, *I'm into hip-hop*, *Can I have a go?*), pas un anglais de manuel.
+
+- **Contenu** : `data/conversation.json`, 20 scènes de 10 échanges, 2 scènes par niveau (champ `talk` de `levels.json`), avec la grammaire et les thèmes du niveau (le passé au niveau 4 : *What did you do at the weekend?*). Les réponses fausses sont les erreurs typiques des francophones : *I have fourteen years*, *I go well*, *Enchanted!*, *It makes cold*, *You have reason*, *Me too* pour *You too*.
+- **Dans la séance du jour** : 3 places sur 10, au plus 3 échanges nouveaux. Dans un niveau, scène par scène (d'abord « Faire connaissance »), au hasard dans la scène.
+- **Quatre types d'exercices** (`talkQuestion` dans `js/modules/talk.js`) :
+    1. Réponds à Nala : sa réplique écrite dans une bulle de messagerie, 4 réponses l'une sous l'autre. « Voir en français » montre le sens de la réplique
+    2. Écoute Nala et réponds-lui : la réplique n'est pas écrite, 4 réponses
+    3. Réponds avec les étiquettes : la réplique et le sens de la réponse en français, l'élève construit la réponse (sans étiquette piège)
+    4. Réponds à voix haute : la réplique et le sens de la réponse, l'élève la dit (au micro si un parent l'a activé, sinon il écoute Nala et se note)
+- **Un échange nouveau** est toujours posé en « Réponds à Nala ». En révision : à voix haute 30 % (si « Exercices à voix haute » est activé, jamais dans le défi du niveau), puis étiquettes 40 %, écoute 35 %, choix 25 %.
+- **Correction** : Nala dit la bonne réponse, qui s'affiche avec son sens en français. La remarque (`tip`) s'affiche après une erreur et toujours pour un échange nouveau. La réplique de Nala reste écrite, avec sa traduction dessous.
+- **Au micro** (`speechMatch` avec `near`) : juste si Nala entend la réponse ou une autre réponse juste (`alt`), à la tolérance de la Version 4, et plus près d'elle que de chaque réponse fausse : *I habit in a small town in France* est refusé même s'il n'y a qu'un mot de différence. Une réponse fausse qui se dit comme une bonne (*Yes, it's!* et *Yes, it is!*) ne compte pas : le micro ne peut pas les distinguer.
+- **« Je ne peux pas parler maintenant »** : le même échange en étiquettes (ou au choix), qui ne compte pas pour le badge « À voix haute ». Une réponse bien dite y compte.
+- **Sauvegarde** dans `talk` (même format de fiche que `verbs`).
+
+Format dans `data/conversation.json` :
+
+```json
+{ "scenes": [ { "id": "hello", "title": "Faire connaissance", "items": [
+  { "id": "hello-03", "nala": "How old are you?", "nalaFr": "Tu as quel âge ?",
+    "reply": "I'm fourteen.", "fr": "J'ai quatorze ans.",
+    "wrong": ["I have fourteen years.", "I'm fourteen years.", "I'm fine, thanks."],
+    "tip": "En anglais, on « est » son âge : I'm fourteen, ou I'm fourteen years old.",
+    "alt": ["I'm fourteen years old."] }
+] } ] }
+```
+
+`id` : stable, clé de sauvegarde, préfixé par la scène, ne jamais le changer ni le réutiliser. `id` de scène : celui du champ `talk` de `levels.json`, les scènes dans l'ordre des niveaux. `reply` : 10 mots au plus (étiquettes), ponctuation finale, majuscules au milieu limitées aux noms propres de `KEEP_CAPS`. `wrong` : 3 réponses fausses différentes, jamais une autre bonne réponse. Facultatifs : `tip` (110 signes au plus), `alt` (autres réponses justes, acceptées au micro), `orders` (autres ordres justes des mêmes mots), `listen: false` (réplique mal lue par la voix : ni écoute ni voix haute).
+
+**Générateur :** comme pour la grammaire, un script Python du bloc-notes de session écrit les échanges et vérifie tout avant d'écrire le JSON (orthographe anglaise et française au correcteur, 10 échanges par scène, pièges, longueur, majuscules, ordres, remarques). `tests.html` refait ces vérifications, et vérifie qu'au micro chaque bonne réponse est reconnue et chaque réponse fausse refusée. `data/conversation.json` fait foi.
 
 ### Version 5 : récompenses (décembre 2026)
 
@@ -261,24 +296,24 @@ Ensuite, dans Progrès : une jauge par partie (Conversation, Grammaire, Vocabula
 
 **Objectif du propriétaire :** arriver à parler et à s'exercer comme dans une appli de langues par niveaux : des exercices courts, des phrases à construire, à écouter et à dire. S'il manque un thème ou une partie pour y arriver, on l'ajoute. On reprend le principe de ce type d'appli, pas son nom ni son look : NalaFluent garde Nala et son propre style.
 
-10 niveaux, de A1 à B1, dans `data/levels.json`. Chaque niveau réunit un chapitre de grammaire, deux thèmes de vocabulaire et des verbes irréguliers (les 52 essentiels sur les niveaux 1 à 5, les 39 autres sur les niveaux 6 à 10).
+10 niveaux, de A1 à B1, dans `data/levels.json`. Chaque niveau réunit un chapitre de grammaire, deux thèmes de vocabulaire, deux scènes de conversation (janvier 2027) et des verbes irréguliers (les 52 essentiels sur les niveaux 1 à 5, les 39 autres sur les niveaux 6 à 10).
 
-| Niveau | Grammaire | Thèmes |
-|---|---|---|
-| 1 · A1 | Le présent | La maison, la famille |
-| 2 · A1 | Les questions | L'école, la journée type |
-| 3 · A1 | Les quantités (*some, any, much, many*) | La nourriture, les courses et l'argent |
-| 4 · A2 | Le passé (prétérit) | Les vêtements, la météo et les saisons |
-| 5 · A2 | Le futur | Les voyages, les pays et nationalités |
-| 6 · A2 | Comparer | Le sport, les animaux |
-| 7 · A2 | Pouvoir et devoir (modaux) | Le corps et la santé, la ville |
-| 8 · A2+ | Le present perfect | Les médias, les loisirs |
-| 9 · A2+ | Si… et *would* | Les émotions, les métiers |
-| 10 · B1 | Le passif | La nature, les fêtes et traditions |
+| Niveau | Grammaire | Thèmes | Conversation |
+|---|---|---|---|
+| 1 · A1 | Le présent | La maison, la famille | Faire connaissance, À la maison |
+| 2 · A1 | Les questions | L'école, la journée type | Au collège, Ma journée |
+| 3 · A1 | Les quantités (*some, any, much, many*) | La nourriture, les courses et l'argent | Au café, Les courses |
+| 4 · A2 | Le passé (prétérit) | Les vêtements, la météo et les saisons | Le week-end dernier, Météo et vêtements |
+| 5 · A2 | Le futur | Les voyages, les pays et nationalités | Des projets, En voyage |
+| 6 · A2 | Comparer | Le sport, les animaux | Le sport, Les animaux |
+| 7 · A2 | Pouvoir et devoir (modaux) | Le corps et la santé, la ville | En ville, La santé |
+| 8 · A2+ | Le present perfect | Les médias, les loisirs | Séries, jeux et musique, Loisirs et sorties |
+| 9 · A2+ | Si… et *would* | Les émotions, les métiers | Les émotions, Plus tard |
+| 10 · B1 | Le passif | La nature, les fêtes et traditions | Fêtes et invitations, La planète |
 
 - **Séance du jour** : les nouveautés viennent du niveau en cours (`rankFor` dans `js/levels.js`) : d'abord l'essentiel du niveau, puis l'essentiel des niveaux d'avant pas encore vu (niveau sauté, contenu ajouté depuis), puis les mots « pour aller plus loin ». Jamais de nouveauté d'un niveau pas encore atteint. Les révisions portent sur tout ce qui a été vu.
-- **L'essentiel d'un niveau** : ses verbes, les 30 phrases de son chapitre de grammaire et les mots de niveau 1 de ses thèmes.
-- **Défi du niveau** : 15 questions sur l'essentiel du niveau (4 verbes, 5 phrases, 6 mots ; 5 verbes et 10 mots pour un niveau qui n'aurait pas de grammaire), 12 bonnes réponses pour passer au niveau suivant, +100 points. Nala le propose en bouton principal quand tout l'essentiel du niveau a été vu et que 80 % est su (bonne réponse à la dernière question). Il reste possible avant, par le lien « Déjà facile ? Tente le défi du niveau » : un bon élève saute les niveaux qu'il connaît déjà, sans test de départ. Raté : aucune pénalité, on retente quand on veut.
+- **L'essentiel d'un niveau** : ses verbes, les 30 phrases de son chapitre de grammaire, ses 20 échanges de conversation et les mots de niveau 1 de ses thèmes.
+- **Défi du niveau** : 15 questions sur l'essentiel du niveau (4 échanges, 4 phrases, 4 mots et 3 verbes ; 5 verbes et 10 mots pour un niveau qui n'aurait pas de grammaire), 12 bonnes réponses pour passer au niveau suivant, +100 points. Nala le propose en bouton principal quand tout l'essentiel du niveau a été vu et que 80 % est su (bonne réponse à la dernière question). Il reste possible avant, par le lien « Déjà facile ? Tente le défi du niveau » : un bon élève saute les niveaux qu'il connaît déjà, sans test de départ. Raté : aucune pénalité, on retente quand on veut.
 - **Accueil** : la carte du niveau (numéro, A1 / A2 / B1, nom, barre de ce qui est su, série, points, maîtrisés), puis le bouton principal, toujours visible sans faire défiler, même sur un petit iPhone.
 - **Progrès** : le parcours des 10 niveaux (réussi, en cours avec son pourcentage, à venir).
 - **Sauvegarde** : `level` (1 à 10) et `finished` (vrai après le défi du niveau 10).
@@ -295,7 +330,7 @@ Ensuite, dans Progrès : une jauge par partie (Conversation, Grammaire, Vocabula
 |---|---|---|
 | v2 | Vocabulaire | Fait (décembre 2026) : 20 thèmes, 869 mots en exercices, mélangés aux verbes dans la séance du jour, en répétition espacée |
 | v3 | Grammaire et phrases | Fait (décembre 2026) : un chapitre de 30 phrases par niveau, 300 phrases en exercices (voir Version 3) |
-| v4 | Oral | Fait (décembre 2026) : « Dis-le en anglais » dans la séance du jour, au micro si un parent l'active, sinon l'élève se note lui-même (voir Version 4). Reste : répondre à une question de Nala |
+| v4 | Oral | Fait (décembre 2026) : « Dis-le en anglais » dans la séance du jour, au micro si un parent l'active, sinon l'élève se note lui-même (voir Version 4). Répondre à Nala : fait avec la conversation (janvier 2027) |
 | v5 | Récompenses | Fait (décembre 2026) : 12 accessoires pour Nala débloqués par les points, 12 badges (voir Version 5) |
 | v6 | Espace parent | Résumé de la semaine, protégé par un code simple, sans envoi de données |
 
@@ -528,10 +563,17 @@ La v1 est terminée quand tous ces points passent sur un vrai iPhone (Safari et 
 
 **Pratique et immersion (étape 1) :**
 
-- La séance du jour a 2 verbes, 4 phrases et 4 mots, dans un ordre aléatoire
 - Un mot déjà vu revient surtout dans sa phrase : à compléter, à reconstruire, à répéter
 - « Répète après Nala » ne montre la phrase qu'après, et jamais dans le défi du niveau
 - Nala dit *new glasses*, jamais *a new glasses*
+
+**Conversation (étape 2) :**
+
+- La séance du jour a 3 échanges, 3 phrases, 3 mots et 1 verbe, dans un ordre aléatoire
+- Un échange nouveau est d'abord posé en « Réponds à Nala », avec la remarque dans la correction
+- Au micro, *I'm fine, thanks. And you?* est accepté, *I go well, thanks* et *I have 14 years* sont refusés
+- « Je ne peux pas parler maintenant » donne le même échange en étiquettes, qui ne compte pas pour le badge « À voix haute »
+- Progrès montre une jauge par partie : Conversation, Grammaire, Vocabulaire, Conjugaison
 
 **Niveaux :**
 

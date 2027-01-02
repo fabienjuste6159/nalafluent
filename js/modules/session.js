@@ -1,11 +1,12 @@
-// Séance du jour : 10 questions qui mélangent verbes irréguliers, phrases de grammaire et vocabulaire du niveau de l'élève.
+// Séance du jour : 10 questions qui mélangent conversation, phrases de grammaire, vocabulaire et verbes irréguliers du niveau de l'élève.
 // Défi du niveau : 15 questions sur l'essentiel du niveau, pour passer au suivant.
-// Le choix des fiches est dans srs.js (pickDaily) et levels.js (pickBoss), les questions dans verbs.js, grammar.js et vocab.js.
+// Le choix des fiches est dans srs.js (pickDaily) et levels.js (pickBoss), les questions dans verbs.js, grammar.js, vocab.js et talk.js.
 import { pickDaily, dailyPools, record, STORES, KEYS } from '../srs.js';
 import { rankFor, pickBoss, bossPass } from '../levels.js';
 import { verbQuestion, renderVerb, verbAnswer, esc } from './verbs.js';
 import { wordQuestion, renderWord, wordAnswer } from './vocab.js';
 import { gramQuestion, renderGram, gramAnswer } from './grammar.js';
+import { talkQuestion, renderTalk, talkAnswer } from './talk.js';
 import { frenchSpaces } from '../avatar.js';
 
 // Texte français : espaces insécables avant ? ! : ; pour ne pas laisser la ponctuation seule en début de ligne.
@@ -13,14 +14,14 @@ const fr = (t) => esc(frenchSpaces(t));
 
 export const POINTS_PER_ANSWER = 10;
 
-// Une question par fiche choisie (mod 'verb', 'gram' ou 'word').
+// Une question par fiche choisie (mod 'verb', 'gram', 'word' ou 'talk').
 export function buildDaily(items, verbs, words, opts = {}) {
   return items.map((x) => (x.mod === 'verb' ? verbQuestion(x, verbs, opts)
-    : x.mod === 'gram' ? gramQuestion(x, opts) : wordQuestion(x, words, opts)));
+    : x.mod === 'gram' ? gramQuestion(x, opts) : x.mod === 'talk' ? talkQuestion(x, opts) : wordQuestion(x, words, opts)));
 }
-const RENDER = { verb: renderVerb, word: renderWord, gram: renderGram };
+const RENDER = { verb: renderVerb, word: renderWord, gram: renderGram, talk: renderTalk };
 
-// ctx : { verbs, words, grams (getters), state, save, nala, today(), canListen(), canSpeak(), canMic(), micFailed(code),
+// ctx : { verbs, words, grams, talks (getters), state, save, nala, today(), canListen(), canSpeak(), canMic(), micFailed(code),
 //         onFinish({ good, total, boss }) }
 export function createSession(ctx) {
   const card = document.getElementById('question');
@@ -31,8 +32,9 @@ export function createSession(ctx) {
   // boss : défi du niveau en cours.
   function start({ boss = false } = {}) {
     const level = ctx.state.level || 1;
-    const items = boss ? pickBoss(level, ctx.verbs, ctx.words, ctx.grams)
-      : pickDaily(dailyPools(ctx.verbs, ctx.words, ctx.grams), ctx.state, ctx.today(), { rank: rankFor(level) });
+    const talks = ctx.talks || [];
+    const items = boss ? pickBoss(level, ctx.verbs, ctx.words, ctx.grams, Math.random, talks)
+      : pickDaily(dailyPools(ctx.verbs, ctx.words, ctx.grams, talks), ctx.state, ctx.today(), { rank: rankFor(level) });
     // Pas d'exercice à voix haute dans le défi du niveau : l'élève s'y noterait lui-même.
     const canSpeak = !boss && !!ctx.canSpeak?.();
     session = { questions: buildDaily(items, ctx.verbs, ctx.words, { canListen: ctx.canListen(), canSpeak }), i: 0, good: 0, boss };
@@ -53,13 +55,16 @@ export function createSession(ctx) {
     RENDER[q.mod](card, q, ctx.nala, done, { mic: !!ctx.canMic?.(), lang: ctx.state.settings?.voice, noSpeak, micFailed: ctx.micFailed, words: ctx.words });
   }
 
-  // « Je ne peux pas parler maintenant » : plus d'exercice à voix haute aujourd'hui (phrases à dire, phrases à répéter).
+  // « Je ne peux pas parler maintenant » : plus d'exercice à voix haute aujourd'hui (phrases à dire, à répéter, réponses à Nala).
   function noSpeak() {
     ctx.state.noSpeak = ctx.today();
     ctx.save();
+    // La question en cours devient écrite : elle ne compte pas comme une phrase dite (badge « À voix haute »).
+    session.questions[session.i].quiet = true;
     const quiet = (x) => ({ item: x.item, kind: x.kind, mod: x.mod });
     session.questions = session.questions.map((x, k) => (k <= session.i ? x
-      : x.type === 'speak' ? gramQuestion(quiet(x), { canListen: ctx.canListen() })
+      : x.type === 'speak' && x.mod === 'talk' ? talkQuestion(quiet(x), { canListen: ctx.canListen() })
+        : x.type === 'speak' ? gramQuestion(quiet(x), { canListen: ctx.canListen() })
         : x.type === 'repeat' ? wordQuestion(quiet(x), ctx.words, { canListen: ctx.canListen() }) : x));
   }
 
@@ -72,10 +77,11 @@ export function createSession(ctx) {
     const key = KEYS[q.mod](q.item);
     store[key] = record(store[key], ok, ctx.today(), q.kind === 'extra');
     if (ok) { session.good += 1; s.points += POINTS_PER_ANSWER; }
-    if (ok && (q.type === 'speak' || q.type === 'repeat')) s.spoken = (s.spoken || 0) + 1;
+    if (ok && !q.quiet && (q.type === 'speak' || q.type === 'repeat')) s.spoken = (s.spoken || 0) + 1;
     ctx.save();
     try { navigator.vibrate?.(ok ? 20 : [30, 40, 30]); } catch { /* pas de vibration */ }
-    const a = q.mod === 'verb' ? verbAnswer(q.item) : q.mod === 'gram' ? gramAnswer(q.item, { ok, kind: q.kind }) : wordAnswer(q.item, q.type);
+    const a = q.mod === 'verb' ? verbAnswer(q.item) : q.mod === 'gram' ? gramAnswer(q.item, { ok, kind: q.kind })
+      : q.mod === 'talk' ? talkAnswer(q.item, { ok, kind: q.kind }) : wordAnswer(q.item, q.type);
     const speech = opts.selfCheck ? '' : a.speech;
     if (ok) ctx.nala.happy(speech); else ctx.nala.encourage(speech);
 

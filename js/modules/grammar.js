@@ -15,7 +15,8 @@ export const MAX_TILES = 10;
 export const KEEP_CAPS = ['I', 'Tom', 'Lucy', 'Nala', 'Mum', 'Dad', 'TV', 'T-shirt',
   'English', 'Spanish', 'London', 'Paris', 'New', 'York', 'Scotland', 'England', 'France', 'Spain', 'Italy', 'Greece', 'Japan', 'Canada',
   'Monday', 'Friday', 'Saturday', 'Sundays', 'July', 'December', 'Christmas', 'Easter', 'Halloween',
-  'Emma', 'February', 'Brazil', 'China', 'Chinese', 'India', 'Ireland', 'Irish', 'British', 'Switzerland'];
+  'Emma', 'February', 'Brazil', 'China', 'Chinese', 'India', 'Ireland', 'Irish', 'British', 'Switzerland',
+  'Year', 'Tuesdays', 'Fridays', 'Oscar', 'November', 'Eve', 'French'];
 // Une phrase qui finit par un complément de temps est aussi juste avec le complément devant
 // (« Every day my sister plays the piano. », « Last summer we went to Spain. »).
 const DAYS = 'Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday';
@@ -147,16 +148,23 @@ export const speechTolerance = (n) => (n <= 3 ? 0 : n <= 7 ? 1 : 2);
 // heard : les transcriptions du micro, la plus probable d'abord. Juste si l'une d'elles redonne la phrase
 // (ou un autre ordre accepté) à la tolérance près, avec le morceau à trouver (gap, ou une forme de alt) tel quel.
 // Sans gap (phrase d'exemple où le mot est au pluriel ou conjugué), seule la tolérance compte.
+// near (Conversation) : les réponses fausses proposées. Ce que le micro a entendu doit être plus près
+// de la bonne réponse que de chacune d'elles (I habit in a small town… est refusé, à un mot près).
 export function speechMatch(heard, g) {
   const list = (Array.isArray(heard) ? heard : [heard]).filter((h) => String(h || '').trim());
   if (!list.length) return { ok: false, heard: '' };
   const targets = [g.en, ...(g.orders || []), frontedTime(g.en)].filter(Boolean).map(speechWords);
   const gaps = [g.gap, ...(g.alt || [])].filter(Boolean).map(speechWords);
+  const same = (a, b) => a.join(' ') === b.join(' ');
+  // Une réponse fausse qui s'entend comme une bonne (Yes, it's! / Yes, it is!) ne compte pas : le micro ne les distingue pas.
+  const nears = (g.near || []).map(speechWords).filter((n) => !targets.some((t) => same(t, n)));
+  const dist = (t, w) => Math.max(t.length, w.length) - common(t, w);
   let best = { ok: false, heard: list[0], errors: Infinity };
   for (const h of list) {
     const w = speechWords(h);
-    const errors = Math.min(...targets.map((t) => Math.max(t.length, w.length) - common(t, w)));
-    const ok = errors <= speechTolerance(targets[0].length) && (!gaps.length || gaps.some((p) => hasRun(w, p)));
+    const errors = Math.min(...targets.map((t) => dist(t, w)));
+    const ok = errors <= speechTolerance(targets[0].length) && (!gaps.length || gaps.some((p) => hasRun(w, p)))
+      && nears.every((n) => errors < dist(n, w));
     if (ok) return { ok: true, heard: h };
     if (errors < best.errors) best = { ok: false, heard: h, errors };
   }
@@ -244,13 +252,14 @@ export function renderGram(card, q, nala, done, hooks = {}) {
 }
 
 // Étiquettes à toucher : un appui place le mot au bout de la phrase, un appui sur un mot placé le remet.
-// Aussi pour les phrases d'exemple des mots (vocab.js) : q.item = { en, fr }, q.type = 'listen'.
-export function showTiles(card, q, nala, done, head) {
+// Aussi pour les phrases d'exemple des mots (vocab.js) : q.item = { en, fr }, q.type = 'listen',
+// et pour les réponses à Nala (talk.js) : opts = { label, prompt (HTML sous la consigne), intro() (ce que dit Nala) }.
+export function showTiles(card, q, nala, done, head, opts = {}) {
   const g = q.item;
   const listen = q.type === 'listen';
   card.innerHTML = `${head}
-    <p class="q-label">${listen ? 'Écoute et remets les mots dans l\'ordre' : 'Remets les mots dans l\'ordre'}</p>
-    ${listen ? '<button class="link-button replay" type="button">Réécouter</button>' : `<p class="q-fr">${fr(g.fr)}</p>`}
+    <p class="q-label">${opts.label || (listen ? 'Écoute et remets les mots dans l\'ordre' : 'Remets les mots dans l\'ordre')}</p>
+    ${opts.prompt ?? (listen ? '<button class="link-button replay" type="button">Réécouter</button>' : `<p class="q-fr">${fr(g.fr)}</p>`)}
     <div class="build">
       <div class="answer-line" lang="en" aria-label="Ta phrase"></div>
       <div class="tiles" lang="en">${q.tiles.map((t, i) => `<button class="tile" type="button" data-i="${i}">${esc(t)}</button>`).join('')}</div>
@@ -259,7 +268,8 @@ export function showTiles(card, q, nala, done, head) {
   const line = card.querySelector('.answer-line');
   const bank = card.querySelector('.tiles');
   const check = card.querySelector('.check');
-  if (listen) {
+  if (opts.intro) opts.intro();
+  else if (listen) {
     const play = () => { nala.listen(false); nala.say(g.en, 'Écoute bien…'); };
     play();
     card.querySelector('.replay').addEventListener('click', play);

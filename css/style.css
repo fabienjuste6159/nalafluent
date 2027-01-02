@@ -162,6 +162,17 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
 .type-form input.good { border-color: var(--good); background: var(--good-bg); }
 .type-form input.bad { border-color: var(--soft-bad); background: var(--soft-bad-bg); }
 .type-form .big-button { margin-top: 6px; }
+/* Conversation : la réplique de Nala comme dans une messagerie, les réponses l'une sous l'autre */
+.chat { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.chat-nala {
+  margin: 0; max-width: 100%; padding: 10px 14px; border-radius: 18px 18px 18px 4px; text-align: left;
+  background: var(--bg); background: color-mix(in srgb, var(--main) 12%, var(--card));
+  color: var(--text); font-size: 1.2rem; font-weight: 800; line-height: 1.35; overflow-wrap: break-word;
+}
+.chat-nala .replay { margin: -8px 0; }
+.chat-fr { margin: 0 0 0 4px; color: var(--muted); font-size: 0.95rem; text-align: left; }
+.options.replies { grid-template-columns: minmax(0, 1fr); }
+.replies .option { min-height: 52px; padding: 10px 14px; font-size: 1.08rem; align-items: flex-start; text-align: left; -webkit-hyphens: manual; hyphens: manual; overflow-wrap: break-word; }
 /* Parler : la phrase à dire, le micro, l'auto-évaluation */
 .q-say { margin: 0; font-size: 1.25rem; font-weight: 800; line-height: 1.4; max-width: 100%; overflow-wrap: break-word; }
 .speak-zone { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 4px 0; }
@@ -260,13 +271,18 @@ body.has-tabbar #app { padding-bottom: calc(84px + env(safe-area-inset-bottom));
 
 /* ---------- Progression ---------- */
 .progress-body { display: flex; flex-direction: column; gap: 16px; align-items: center; }
-.big-stat { width: 100%; background: var(--card); border-radius: 22px; padding: 16px; text-align: center; box-shadow: 0 6px 20px rgb(0 0 0 / 0.07); }
-.big-stat p { margin: 0; font-size: 1.3rem; font-weight: 800; color: var(--muted); }
-.big-stat p b { font-size: 3rem; color: var(--main-ink); }
-.big-stat > span { color: var(--muted); font-weight: 700; }
-.meter { height: 14px; margin-top: 12px; border-radius: 99px; background: var(--line); overflow: hidden; }
+/* Une jauge par partie : conversation, grammaire, vocabulaire, conjugaison */
+.parts { width: 100%; background: var(--card); border-radius: 22px; padding: 16px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.07); }
+.parts ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.parts li { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: baseline; gap: 2px 10px; }
+.pt-name { font-weight: 800; }
+.pt-count { color: var(--muted); font-size: 0.92rem; font-weight: 600; text-align: right; }
+.pt-count b { color: var(--main-ink); font-size: 1.15rem; }
+.meter { display: block; height: 14px; margin-top: 12px; border-radius: 99px; background: var(--line); overflow: hidden; }
 .meter i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--main), var(--accent)); }
+.parts .meter { grid-column: 1 / -1; height: 12px; margin-top: 4px; }
 .progress-body h3 { margin: 4px 0 0; align-self: flex-start; }
+.parts h3 { margin: 0 0 12px; }
 .boxes { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 8px; }
 .boxes li { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) 2.2em; align-items: center; gap: 8px; font-size: 0.92rem; }
 .b-bar { height: 12px; border-radius: 99px; background: var(--line); overflow: hidden; }

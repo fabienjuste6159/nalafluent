@@ -5,6 +5,7 @@ import { hasEnglishVoice, canRecognize, stopListening, lastListen } from './spee
 import { todayStr, updateStreak, currentStreak, masteredCount } from './srs.js';
 import { flattenVocab } from './modules/vocab.js';
 import { flattenGrammar } from './modules/grammar.js';
+import { flattenTalk } from './modules/talk.js';
 import { createSession, POINTS_PER_ANSWER } from './modules/session.js';
 import { assignLevels, levelStatus, levelUp, bossPass } from './levels.js';
 import { createChallenges } from './modules/challenges.js';
@@ -29,6 +30,7 @@ const LEVEL_BONUS = 100; // défi du niveau réussi
 let verbs = [];
 let words = []; // vocabulaire à plat (flattenVocab)
 let grams = []; // phrases de grammaire à plat (flattenGrammar)
+let talks = []; // échanges de la conversation à plat (flattenTalk)
 let levels = []; // data/levels.json
 let challengeList = [];
 
@@ -78,7 +80,7 @@ function plural(n, word) { return `${n} ${word}${n > 1 ? 's' : ''}`; }
 function levelNow() {
   const lv = levels.find((l) => l.n === (state.level || 1));
   if (!lv) return null;
-  const st = levelStatus(state, lv.n, verbs, words, grams);
+  const st = levelStatus(state, lv.n, verbs, words, grams, talks);
   return { lv, st, ready: st.ready && !state.finished };
 }
 function renderLevel(now) {
@@ -101,7 +103,7 @@ function renderHome() {
   $('stats').innerHTML = `
     <li><b>${streak ? plural(streak, 'jour') : '0'}</b><span>série</span></li>
     <li><b>${state.points}</b><span>points</span></li>
-    <li><b>${masteredCount(state.verbs) + masteredCount(state.vocab || {}) + masteredCount(state.gram || {})}</b><span>maîtrisés</span></li>`;
+    <li><b>${masteredCount(state.verbs) + masteredCount(state.vocab || {}) + masteredCount(state.gram || {}) + masteredCount(state.talk || {})}</b><span>maîtrisés</span></li>`;
   $('start').textContent = !state.started ? 'Commencer' : ready ? `Défi du niveau ${now.lv.n}` : doneToday ? 'Encore une séance' : 'Séance du jour';
   $('start').dataset.mode = ready ? 'boss' : 'daily';
   // Action secondaire : la séance normale quand le défi est proposé, sinon tenter le défi pour sauter le niveau.
@@ -124,6 +126,7 @@ const sessionModule = createSession({
   get verbs() { return verbs; },
   get words() { return words; },
   get grams() { return grams; },
+  get talks() { return talks; },
   state, save: persist, nala, today,
   canListen: () => state.settings.sound !== false && hasEnglishVoice(),
   // Exercices à voix haute : activés par défaut, sauf si l'élève a dit « je ne peux pas parler » aujourd'hui.
@@ -188,7 +191,7 @@ const challenges = createChallenges({
 
 const rewards = createRewards({ state, save: persist, nala, today, show: (name) => show(name) });
 
-const progress = createProgress({ state, get verbs() { return verbs; }, get words() { return words; }, get grams() { return grams; }, get levels() { return levels; }, today, rewardsHTML: () => rewards.progressHTML() });
+const progress = createProgress({ state, get verbs() { return verbs; }, get words() { return words; }, get grams() { return grams; }, get talks() { return talks; }, get levels() { return levels; }, today, rewardsHTML: () => rewards.progressHTML() });
 
 const settings = createSettings({
   state, save: persist,
@@ -257,12 +260,12 @@ if (!standalone) {
   $('install-hint').hidden = false;
 }
 
-// Sans vocabulaire, sans grammaire ou sans niveaux (fichier illisible), la séance se fait avec ce qui reste.
+// Sans vocabulaire, sans grammaire, sans conversation ou sans niveaux (fichier illisible), la séance se fait avec ce qui reste.
 const optional = (url) => loadJSON(url).catch(() => null);
-Promise.all([loadJSON('data/verbs.json'), loadJSON('data/challenges.json'), optional('data/vocab.json'), optional('data/levels.json'), optional('data/grammar.json')])
-  .then(([v, c, voc, lv, gr]) => {
-    verbs = v; challengeList = c; words = flattenVocab(voc); levels = lv?.levels || []; grams = flattenGrammar(gr);
-    assignLevels(levels, verbs, words, grams);
+Promise.all([loadJSON('data/verbs.json'), loadJSON('data/challenges.json'), optional('data/vocab.json'), optional('data/levels.json'), optional('data/grammar.json'), optional('data/conversation.json')])
+  .then(([v, c, voc, lv, gr, cv]) => {
+    verbs = v; challengeList = c; words = flattenVocab(voc); levels = lv?.levels || []; grams = flattenGrammar(gr); talks = flattenTalk(cv);
+    assignLevels(levels, verbs, words, grams, talks);
     if (current === 'home') renderHome();
   })
   .catch(() => { $('bubble').textContent = 'Le contenu n\'a pas pu être chargé. Vérifie ta connexion puis rouvre l\'appli.'; });
