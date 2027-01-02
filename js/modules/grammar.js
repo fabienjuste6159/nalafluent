@@ -14,7 +14,8 @@ export const MAX_TILES = 10;
 // En ajoutant des phrases, compléter avec les noms propres (vérifié dans tests.html).
 export const KEEP_CAPS = ['I', 'Tom', 'Lucy', 'Nala', 'Mum', 'Dad', 'TV', 'T-shirt',
   'English', 'Spanish', 'London', 'Paris', 'New', 'York', 'Scotland', 'England', 'France', 'Spain', 'Italy', 'Greece', 'Japan', 'Canada',
-  'Monday', 'Friday', 'Saturday', 'Sundays', 'July', 'December', 'Christmas', 'Easter', 'Halloween'];
+  'Monday', 'Friday', 'Saturday', 'Sundays', 'July', 'December', 'Christmas', 'Easter', 'Halloween',
+  'Emma', 'February', 'Brazil', 'China', 'Chinese', 'India', 'Ireland', 'Irish', 'British', 'Switzerland'];
 // Une phrase qui finit par un complément de temps est aussi juste avec le complément devant
 // (« Every day my sister plays the piano. », « Last summer we went to Spain. »).
 const DAYS = 'Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday';
@@ -145,16 +146,17 @@ const hasRun = (words, part) => part.length > 0 && words.some((_, i) => part.eve
 export const speechTolerance = (n) => (n <= 3 ? 0 : n <= 7 ? 1 : 2);
 // heard : les transcriptions du micro, la plus probable d'abord. Juste si l'une d'elles redonne la phrase
 // (ou un autre ordre accepté) à la tolérance près, avec le morceau à trouver (gap, ou une forme de alt) tel quel.
+// Sans gap (phrase d'exemple où le mot est au pluriel ou conjugué), seule la tolérance compte.
 export function speechMatch(heard, g) {
   const list = (Array.isArray(heard) ? heard : [heard]).filter((h) => String(h || '').trim());
   if (!list.length) return { ok: false, heard: '' };
   const targets = [g.en, ...(g.orders || []), frontedTime(g.en)].filter(Boolean).map(speechWords);
-  const gaps = [g.gap, ...(g.alt || [])].map(speechWords);
+  const gaps = [g.gap, ...(g.alt || [])].filter(Boolean).map(speechWords);
   let best = { ok: false, heard: list[0], errors: Infinity };
   for (const h of list) {
     const w = speechWords(h);
     const errors = Math.min(...targets.map((t) => Math.max(t.length, w.length) - common(t, w)));
-    const ok = errors <= speechTolerance(targets[0].length) && gaps.some((p) => hasRun(w, p));
+    const ok = errors <= speechTolerance(targets[0].length) && (!gaps.length || gaps.some((p) => hasRun(w, p)));
     if (ok) return { ok: true, heard: h };
     if (errors < best.errors) best = { ok: false, heard: h, errors };
   }
@@ -172,15 +174,16 @@ export const SPEAK_SHARE = 0.25;
 // listen : Nala dit la phrase sans l'écrire → remettre les mots dans l'ordre
 // speak  : la traduction → la dire en anglais (au micro, ou à voix haute puis l'élève se note)
 // Une phrase nouvelle se découvre toujours par « gap », avec le rappel de la règle.
+// En révision, surtout des phrases à construire : à voix haute (SPEAK_SHARE), puis écoute 25 %, étiquettes 35 %, saisie 25 %, trou 15 %.
 export function gramQuestion(x, { canListen = true, canSpeak = false, rand = Math.random } = {}) {
   const g = x.item;
   if (x.kind === 'new') return { ...x, type: 'gap', options: gapOptions(g, rand) };
   if (canSpeak && speakable(g) && rand() < SPEAK_SHARE) return { ...x, type: 'speak' };
   const r = rand();
   const ord = orderable(g);
-  if (canListen && r < 0.2 && ord && g.listen !== false) return { ...x, type: 'listen', tiles: tileSet(g, { rand }) };
-  if (r < 0.5) return { ...x, type: 'type' };
-  if (r < 0.8 && ord) return { ...x, type: 'order', tiles: tileSet(g, { trap: true, rand }) };
+  if (canListen && r < 0.25 && ord && g.listen !== false) return { ...x, type: 'listen', tiles: tileSet(g, { rand }) };
+  if (r < 0.6 && ord) return { ...x, type: 'order', tiles: tileSet(g, { trap: true, rand }) };
+  if (r < 0.85) return { ...x, type: 'type' };
   return { ...x, type: 'gap', options: gapOptions(g, rand) };
 }
 
@@ -241,7 +244,8 @@ export function renderGram(card, q, nala, done, hooks = {}) {
 }
 
 // Étiquettes à toucher : un appui place le mot au bout de la phrase, un appui sur un mot placé le remet.
-function showTiles(card, q, nala, done, head) {
+// Aussi pour les phrases d'exemple des mots (vocab.js) : q.item = { en, fr }, q.type = 'listen'.
+export function showTiles(card, q, nala, done, head) {
   const g = q.item;
   const listen = q.type === 'listen';
   card.innerHTML = `${head}
@@ -282,23 +286,36 @@ function showTiles(card, q, nala, done, head) {
 const MIC_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg>';
 function showSpeak(card, q, nala, done, head, hooks) {
   const g = q.item;
+  speakExercise(card, nala, done, hooks, {
+    head, label: 'Dis-le en anglais', prompt: `<p class="q-say">${fr(g.fr)}</p>`, target: g,
+    intro: () => nala.say('Say it in English!', 'Dis-le en anglais.'),
+    micText: 'Touche le micro, puis dis la phrase.', noMicText: 'Dis la phrase à voix haute, puis écoute la réponse.', revealText: 'Écouter la réponse',
+    fallback: () => renderGram(card, { ...q, type: 'gap', options: gapOptions(g) }, nala, done, hooks),
+  });
+}
+
+// Exercice à voix haute, commun aux phrases (« Dis-le en anglais ») et aux mots (« Répète après Nala », vocab.js).
+// opts : head, label, prompt (HTML sous la consigne ; un bouton .prompt-replay y est relié à replay), target ({ en, gap, alt, orders }),
+//        intro() (ce que Nala dit d'abord), replay(), micText, noMicText, revealText, fallback() (« Je ne peux pas parler maintenant »).
+export function speakExercise(card, nala, done, hooks, opts) {
+  const t = opts.target;
   const mic = !!hooks.mic;
-  const noMicText = 'Dis la phrase à voix haute, puis écoute la réponse.';
-  card.innerHTML = `${head}
-    <p class="q-label">Dis-le en anglais</p>
-    <p class="q-say">${fr(g.fr)}</p>
+  card.innerHTML = `${opts.head}
+    <p class="q-label">${opts.label}</p>
+    ${opts.prompt}
     <div class="speak-zone">
       ${mic ? `<button class="mic-button" type="button" aria-label="Parler">${MIC_ICON}</button>` : ''}
-      <p class="speak-status" aria-live="polite">${fr(mic ? 'Touche le micro, puis dis la phrase.' : noMicText)}</p>
+      <p class="speak-status" aria-live="polite">${fr(mic ? opts.micText : opts.noMicText)}</p>
     </div>
-    <button class="big-button reveal" type="button"${mic ? ' hidden' : ''}>Écouter la réponse</button>
+    <button class="big-button reveal" type="button"${mic ? ' hidden' : ''}>${opts.revealText}</button>
     <div class="speak-links">
       ${mic ? '<button class="link-button show-answer" type="button">Voir la réponse</button>' : ''}
       <button class="link-button no-speak" type="button">Je ne peux pas parler maintenant</button>
     </div>`;
-  nala.say('Say it in English!', 'Dis-le en anglais.');
-  const status = (t) => { const el = card.querySelector('.speak-status'); if (el) el.textContent = frenchSpaces(t); };
-  const clear = () => { stopListening({ discard: true }); nala.listen(false); card.querySelectorAll('.speak-zone, .reveal, .speak-links').forEach((el) => el.remove()); };
+  opts.intro();
+  card.querySelector('.prompt-replay')?.addEventListener('click', () => opts.replay?.());
+  const status = (x) => { const el = card.querySelector('.speak-status'); if (el) el.textContent = frenchSpaces(x); };
+  const clear = () => { stopListening({ discard: true }); nala.listen(false); card.querySelectorAll('.speak-zone, .reveal, .speak-links, .prompt-replay').forEach((el) => el.remove()); };
 
   // La réponse dite par Nala, et l'élève se note lui-même.
   function reveal(heard = '') {
@@ -306,7 +323,7 @@ function showSpeak(card, q, nala, done, head, hooks) {
     const box = document.createElement('div');
     box.className = 'self-check';
     box.innerHTML = `${heard ? `<p class="heard">${fr('Nala a entendu :')} «\u00a0<span lang="en">${esc(heard)}</span>\u00a0»</p>` : ''}
-      <p class="q-sentence" lang="en">${esc(g.en)}</p>
+      <p class="q-sentence" lang="en">${esc(t.en)}</p>
       <button class="link-button replay" type="button">Réécouter</button>
       <p class="q-label">${fr('Tu l\'avais bien dit ?')}</p>
       <div class="self-grade">
@@ -314,8 +331,8 @@ function showSpeak(card, q, nala, done, head, hooks) {
         <button class="big-button soft no" type="button">Pas tout à fait</button>
       </div>`;
     card.append(box);
-    nala.say(g.en);
-    box.querySelector('.replay').addEventListener('click', () => nala.say(g.en));
+    nala.say(t.en);
+    box.querySelector('.replay').addEventListener('click', () => nala.say(t.en));
     box.querySelector('.self-grade').addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (!b) return;
@@ -328,7 +345,7 @@ function showSpeak(card, q, nala, done, head, hooks) {
   card.querySelector('.no-speak').addEventListener('click', () => {
     clear();
     hooks.noSpeak?.();
-    renderGram(card, { ...q, type: 'gap', options: gapOptions(g) }, nala, done, hooks);
+    opts.fallback();
   });
 
   const btn = card.querySelector('.mic-button');
@@ -350,7 +367,7 @@ function showSpeak(card, q, nala, done, head, hooks) {
     btn.setAttribute('aria-label', 'Parler');
     nala.listen(false);
     if (heard) {
-      const m = speechMatch(heard, g);
+      const m = speechMatch(heard, t);
       if (m.ok) { clear(); done(true, 'Nala t\'a bien compris !'); } else reveal(m.heard);
       return;
     }
@@ -360,6 +377,6 @@ function showSpeak(card, q, nala, done, head, hooks) {
     btn.remove();
     card.querySelector('.show-answer')?.remove();
     card.querySelector('.reveal').hidden = false;
-    status(`${micMessage(code)} ${noMicText}`);
+    status(`${micMessage(code)} ${opts.noMicText}`);
   });
 }

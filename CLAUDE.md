@@ -92,7 +92,7 @@ La v1 contient deux modules : le quiz des verbes irréguliers avec l'avatar qui 
 ### Version 1 : verbes irréguliers
 
 - **Écran d'accueil** : l'avatar salue l'élève, affiche sa série de jours consécutifs, ses points et un bouton « Séance du jour ».
-- **Séance du jour** : 10 questions, environ 5 minutes. Depuis la v2, elle mélange verbes et mots (voir Version 2). Les verbes ratés reviennent en priorité. Au plus 3 verbes nouveaux par séance, pour ne pas décourager. Exception : la toute première séance ne prend que des nouveautés du niveau 1 pour démarrer (3 verbes, 4 phrases et 3 mots depuis la v3). S'il manque des verbes à réviser, la séance se complète avec des verbes déjà vus (une bonne réponse ne les fait pas monter de boîte). Un verbe nouveau est d'abord posé en QCM ou à l'écoute, jamais en saisie.
+- **Séance du jour** : 10 questions, environ 5 minutes. Depuis la v2, elle mélange verbes et mots (voir Version 2). Les verbes ratés reviennent en priorité. Au plus 2 verbes par séance depuis janvier 2027 (3 avant), pour laisser la place aux phrases. Exception : la toute première séance ne prend que des nouveautés du niveau 1 pour démarrer (2 verbes, 4 phrases et 4 mots). S'il manque des verbes à réviser, la séance se complète avec des verbes déjà vus (une bonne réponse ne les fait pas monter de boîte). Un verbe nouveau est d'abord posé en QCM ou à l'écoute, jamais en saisie.
 - **Trois types de questions**, mélangés :
     1. Saisie : « *prendre* → base, prétérit, participe passé ? » (3 champs)
     2. QCM : « Prétérit de *to go* ? » avec 4 propositions dont des pièges réalistes (*goed*, *gone*, *wented*)
@@ -146,19 +146,22 @@ L'essentiel des progrès se fait en dehors de l'appli, en écoutant et en lisant
 
 **Que des exercices** (choix du propriétaire) : pas de liste de mots ni de cartes à lire, comme pour les verbes. L'élève découvre chaque mot par une question, et la correction lui montre le mot, sa traduction et la phrase d'exemple.
 
-- **Dans la séance du jour**, toujours un seul bouton : 10 questions mélangées. Depuis la v3 : 3 places pour les verbes, 4 pour les phrases de grammaire, le reste pour les mots (au moins 3). Dans ses places, chaque sorte passe d'abord ses révisions, puis au plus 3 nouveautés. La place restante va aux révisions en attente, puis à des compléments déjà vus (les plus fragiles d'abord, une sorte après l'autre), puis à des nouveautés. Le choix est dans `pickDaily` et `dailyPools` (`js/srs.js`).
+- **Dans la séance du jour**, toujours un seul bouton : 10 questions mélangées, dans un ordre tiré au hasard. Depuis janvier 2027 : 2 places pour les verbes, 4 pour les phrases de grammaire, le reste pour les mots (au moins 4). Dans ses places, chaque sorte passe d'abord ses révisions, puis au plus 3 nouveautés. La place restante va aux révisions en attente, puis à des compléments déjà vus (les plus fragiles d'abord, une sorte après l'autre), puis à des nouveautés. Le choix est dans `pickDaily` et `dailyPools` (`js/srs.js`).
 - **Thème par thème** : les mots nouveaux arrivent dans l'ordre des thèmes de `data/vocab.json`, d'abord les mots de niveau 1 de chaque thème, puis ceux de niveau 2. Le thème s'affiche en petit au-dessus de la question.
-- **Quatre types de questions** :
+- **Sept types de questions**, dont trois dans la phrase d'exemple du mot (janvier 2027, voir « Pratique et immersion ») :
     1. « Que veut dire *kitchen* ? » : le mot anglais est écrit et dit par Nala, 4 traductions au choix
     2. « Comment dit-on *la cuisine* en anglais ? » : 4 mots anglais au choix
     3. Écoute : Nala dit le mot sans l'écrire, l'élève choisit sa traduction
     4. Saisie : « Écris *la cuisine* en anglais »
+    5. Phrase à compléter : la phrase d'exemple avec un trou et le mot français en indice (*My ____ (la chambre) is very messy.*), 4 mots anglais au choix
+    6. Phrase à reconstruire : Nala dit la phrase d'exemple sans l'écrire, l'élève la remet en ordre avec les étiquettes
+    7. Répète après Nala : Nala dit la phrase d'exemple sans l'écrire, l'élève la répète à voix haute (au micro si un parent l'a activé, sinon il regarde la phrase et se note)
 - **Un mot nouveau** est toujours posé en « Que veut dire… ? » : on le voit et on l'entend avant de devoir l'écrire.
 - **Pièges** : des mots du même thème et de même nature (un verbe parmi des verbes, un nom parmi des noms), jamais une autre bonne réponse.
 - **Mots longs** : quand un mot est plus large qu'un bouton (*cyberharcèlement*, *remboursement*), les 4 propositions passent ensemble en plus petit, jusqu'aux trois quarts (`fitOptions` dans `js/modules/vocab.js`). Au-delà, le mot se coupe avec un tiret (`hyphens: auto`). Un « (e) » peut passer à la ligne seul.
 - **Tolérance de saisie** : ignorer majuscules, espaces en trop, tirets, points, points d'exclamation et d'interrogation et apostrophes (*Happy birthday!*), accepter l'article ou « to » au début (*the kitchen*, *to cook*) et les formes de `alt`. Pas de tolérance singulier / pluriel : *short* pour « le short » est justement l'erreur à corriger.
 - **Écoute** : pas de sigle (*CV*, *PE*) ni de mot qui se prononce comme un autre mot de la liste (*board* / *bored*, *Wales* / *whales* : liste `HOMOPHONES` dans `js/modules/vocab.js`, à compléter quand on ajoute des mots). Avec la voix américaine, *ant* et *aunt* se prononcent pareil : c'est pour ça que *ant* n'est pas dans la liste.
-- **Correction** : Nala dit le mot puis la phrase d'exemple. La remarque du mot (`note`, faux amis) s'affiche dessous.
+- **Correction** : Nala dit le mot puis la phrase d'exemple (la phrase seule après une question dans la phrase). La remarque du mot (`note`, faux amis) s'affiche dessous.
 - **Progression** : mots maîtrisés sur le total (869) et thème en cours. Sur l'accueil, « maîtrisés » compte les verbes, les mots et (depuis la v3) les phrases. Les mots sont sauvegardés dans `vocab` (même format de fiche que `verbs`).
 
 ### Version 3 : grammaire et phrases (décembre 2026)
@@ -173,8 +176,9 @@ L'essentiel des progrès se fait en dehors de l'appli, en écoutant et en lisant
     3. Étiquettes : la traduction française, l'élève remet les mots anglais dans l'ordre en les touchant. En révision, une étiquette piège en plus (une forme fausse, *play* pour *plays*), à laisser de côté
     4. Écoute : Nala dit la phrase sans l'écrire, l'élève la reconstruit avec les étiquettes
 - **Une phrase nouvelle** est toujours posée en phrase à trou, avec sa ligne de rappel au-dessus des propositions.
+- **En révision** (janvier 2027), surtout des phrases à construire : « Dis-le en anglais » (voir Version 4), puis écoute 25 %, étiquettes 35 %, saisie 25 %, trou 15 % (`gramQuestion`).
 - **Correction** : la phrase entière et sa traduction, dites par Nala. Après une erreur, la ligne de rappel s'affiche dessous. Le trou se remplit avec la bonne réponse.
-- **Étiquettes** : sans ponctuation, première lettre en minuscule pour ne pas trahir le premier mot, sauf *I* et les noms propres de `KEEP_CAPS` (`js/modules/grammar.js`, à compléter quand une phrase contient un nouveau nom propre : vérifié dans `tests.html`). Une phrase de plus de 10 mots n'est pas proposée en étiquettes.
+- **Étiquettes** : sans ponctuation, première lettre en minuscule pour ne pas trahir le premier mot, sauf *I* et les noms propres de `KEEP_CAPS` (`js/modules/grammar.js`, à compléter quand une phrase, ou une phrase d'exemple de mot, commence par un nouveau nom propre : vérifié dans `tests.html`). Une phrase de plus de 10 mots n'est pas proposée en étiquettes. Chaque étiquette fait au moins 44 px de large, même *a*.
 - **Ordres acceptés** : la phrase, ses autres ordres justes donnés dans `orders`, et la phrase avec son complément de temps devant (*Every day my sister plays the piano*, *Two days ago I lost my phone* : motif `TIME_END`, qui reconnaît *every*, *last*, *next* ou *this* + un moment, *on Saturday*, *yesterday*, *tomorrow*, *… ago*, etc.). Pas pour les questions, ni quand le complément dépend du mot d'avant (*since last week*, *than last year*).
 - **Tolérance de saisie** : ignorer majuscules, espaces en trop et point final. Les formes longues (*does not* pour *doesn't*, *cannot* pour *can't*, *I will* pour *I'll*) sont ajoutées par le générateur, sauf là où elles seraient fausses (*Why do not you…*). Les autres bonnes réponses sont dans `alt` (*What* pour *Which*).
 - **Écoute** : pas pour une phrase marquée `"listen": false` (*Shh!*, mal lu par la voix).
@@ -206,6 +210,23 @@ Format dans `data/grammar.json` :
 - **Code** : écoute dans `js/speech.js` (`listenOnce`, `stopListening`, `micMessage`), exercice dans `js/modules/grammar.js` (`showSpeak`). L'écoute s'arrête quand on quitte la question ou la séance, et ce qui a été entendu est alors jeté.
 - **iPhone** : la reconnaissance marche dans Safari, souvent pas dans l'appli installée sur l'écran d'accueil (erreur `service-not-allowed`, message prévu). Après le micro, la voix de Nala peut sortir moins fort : à vérifier sur le téléphone.
 - **Pas encore fait** : répondre à une question de Nala (*What's your name?*), réponse libre impossible à vérifier sans IA. On pourra l'ajouter en auto-évaluation.
+
+### Pratique et immersion (janvier 2027)
+
+**Demande du propriétaire :** mettre en avant l'apprentissage et la formulation de phrases, la mise en pratique surtout, dans un ordre aléatoire. Un anglais d'immersion, de tous les jours, pas seulement scolaire.
+
+**Plan validé, en 3 étapes :**
+
+1. **Fait : les mots dans leur phrase, et une séance rééquilibrée.** Un mot déjà vu se travaille surtout dans sa phrase d'exemple (types 5 à 7 de la Version 2) : à compléter 35 %, à reconstruire 20 %, à répéter 10 %, sinon saisie, écoute et QCM (`wordQuestion` dans `js/modules/vocab.js`). Le mot nouveau reste d'abord posé en « Que veut dire… ? ». La séance passe à 2 verbes, 4 phrases et 4 mots, dans un ordre aléatoire.
+    - **Phrase à compléter** : seulement si le mot est écrit tel quel dans sa phrase (`wordInExample`), soit 774 mots sur 869. Les autres (*rooms*, *children*, *failed*) gardent les autres exercices. Les 4 propositions sont sans « to » ni article (`contextOptions`), même nature que le mot. L'indice français reste collé au trou mais peut passer à la ligne.
+    - **Phrase à reconstruire** : les 869 phrases d'exemple tiennent en 3 à 10 étiquettes, sans étiquette piège. Pas de traduction affichée : on reconstruit ce qu'on entend.
+    - **Répète après Nala** : la phrase n'est pas affichée avant la réponse. Au micro, juste si la phrase est reconnue avec le mot dedans (`speechMatch`, tolérance de la Version 4). Comme « Dis-le en anglais » : pas dans le défi du niveau, pas avec « Exercices à voix haute » coupé, et « Je ne peux pas parler maintenant » donne la même phrase à compléter ou à reconstruire. Elle compte pour le badge « À voix haute ».
+    - **Correction** : Nala redit la phrase seule (le mot y est déjà), la correction montre le mot, sa traduction et la phrase.
+    - **Code** : l'exercice à voix haute est commun aux phrases et aux mots (`speakExercise` dans `js/modules/grammar.js`), les étiquettes aussi (`showTiles`). `#question` porte `data-q` (`word:context`, `gram:order`…), pour le style et les contrôles automatiques.
+2. **À faire : Conversation.** Nala parle comme une amie anglaise dans des situations de la vie (se présenter, au café, parler de ses passions, d'un jeu vidéo, demander son chemin, un message). L'élève choisit la bonne réponse (pièges des francophones : *I have 14 years*), la construit en étiquettes ou la dit. Anglais naturel (*I'm into football*, *No worries*, *Sounds good!*). Environ 20 échanges par niveau, relus. Règle aussi « répondre à une question de Nala » (Version 4). Séance visée ensuite : 3 échanges, 3 phrases, 3 mots, 1 verbe.
+3. **À faire : les verbes irréguliers dans des phrases** (*Yesterday I ___ (go) to the cinema*), moins de tableaux base / prétérit / participe.
+
+Ensuite, dans Progrès : une jauge par partie (Conversation, Grammaire, Vocabulaire, Conjugaison), sans menu en plus. Limite connue : sans IA, pas de conversation libre ; les réponses sont prévues, mais l'élève les construit et les dit lui-même.
 
 ### Version 5 : récompenses (décembre 2026)
 
@@ -504,6 +525,13 @@ La v1 est terminée quand tous ces points passent sur un vrai iPhone (Safari et 
 - Un accessoire verrouillé ne se met pas, Nala dit combien de points il manque
 - La tenue de Nala est conservée après fermeture de l'appli et après un code de sauvegarde
 - Un badge gagné ne se perd pas, même quand la série s'arrête
+
+**Pratique et immersion (étape 1) :**
+
+- La séance du jour a 2 verbes, 4 phrases et 4 mots, dans un ordre aléatoire
+- Un mot déjà vu revient surtout dans sa phrase : à compléter, à reconstruire, à répéter
+- « Répète après Nala » ne montre la phrase qu'après, et jamais dans le défi du niveau
+- Nala dit *new glasses*, jamais *a new glasses*
 
 **Niveaux :**
 

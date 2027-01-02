@@ -84,8 +84,9 @@ export function pickSession(list, progress, today, { n = 10, maxNew = 3, key = (
   return shuffle(picked, rand);
 }
 
-// Séance du jour : verbes, phrases de grammaire et mots mélangés, 10 questions.
-// Chaque sorte de fiche a ses places : 3 verbes, 4 phrases, les mots prennent le reste (au moins 3).
+// Séance du jour : verbes, phrases de grammaire et mots mélangés, 10 questions, dans un ordre tiré au hasard.
+// Chaque sorte de fiche a ses places : 2 verbes, 4 phrases, les mots prennent le reste (au moins 4).
+// (Janvier 2027 : 2 verbes au lieu de 3, pour laisser plus de place aux phrases et aux mots en phrase.)
 // Dans ses places, une sorte passe d'abord ses révisions, puis au plus 3 nouvelles.
 // La première fois qu'une sorte arrive (début du jeu, grammaire ajoutée), ses places sont toutes pour des nouvelles.
 // Place restante : les révisions en attente, puis des compléments déjà vus (les plus fragiles d'abord,
@@ -102,7 +103,7 @@ const FILL = ['word', 'gram', 'verb'];
 
 export function dailyPools(verbs, words, grams = []) {
   return [
-    { mod: 'verb', list: verbs, slots: 3, maxNew: 3 },
+    { mod: 'verb', list: verbs, slots: 2, maxNew: 2 },
     { mod: 'gram', list: grams, slots: 4, maxNew: 3 },
     { mod: 'word', list: words, slots: 3, maxNew: 3 },
   ];

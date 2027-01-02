@@ -52,6 +52,13 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 - [ ] iPhone : le micro dans Safari, puis dans l'appli installée (s'il ne marche pas, un message le dit et l'exercice continue sans micro). Après le micro, la voix de Nala est-elle toujours assez forte ?
 - [ ] Android (Chrome) : le micro.
 
+**Mots dans leur phrase** (janvier 2027, à partir de la 2e séance : il faut des mots déjà vus)
+
+- [ ] « Complète la phrase » pour un mot : la phrase d'exemple, un trou suivi du mot français entre parenthèses, 4 mots anglais. Après la réponse, le trou se remplit et Nala dit la phrase.
+- [ ] « Écoute et remets les mots dans l'ordre » pour un mot : Nala dit la phrase, aucune traduction affichée, « Réécouter » fonctionne, les petites étiquettes (*a*, *I*) se touchent facilement.
+- [ ] « Écoute et répète la phrase » : la phrase n'est pas écrite avant d'avoir touché « Voir la phrase ». Avec le micro : phrase bien répétée, c'est juste tout de suite.
+- [ ] Une séance : 2 verbes, 4 phrases, 4 mots, mélangés dans un ordre différent à chaque fois.
+
 **Récompenses** (accessoires de Nala et badges)
 
 - [ ] Après la première séance (50 points) : en fin de séance, « Nouveau pour Nala : le nœud rose » et « Lui mettre ». Un appui : Nala le porte et demande *Do you like my bow?*
@@ -101,7 +108,7 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 
 ## Déjà vérifié automatiquement (décembre 2026)
 
-- 148 tests dans `tests.html` : accessoires et badges (points de déblocage, un accessoire par emplacement, dessins valides, badges gagnés une seule fois et gardés, ancienne sauvegarde), tolérance de saisie (verbes, mots et phrases, *Happy birthday!* avec son point d'exclamation), phrase dite au micro (formes du micro, petite erreur tolérée, faute de grammaire refusée), QCM sur les 91 verbes, les 869 mots et les 300 phrases, phrases remises en ordre (autres ordres justes, étiquette piège), boîtes de Leitner, séance mélangée verbes, phrases et mots, niveaux et défi du niveau, série, export / import, défis, caresse de Nala, choix de la voix, contenu du vocabulaire et de la grammaire.
+- 159 tests dans `tests.html` : mots dans leur phrase (trou à la bonne place, pièges de même nature, 869 phrases en étiquettes, noms propres en début de phrase, répétition au micro), séance à 2 verbes, 4 phrases et 4 mots, accessoires et badges (points de déblocage, un accessoire par emplacement, dessins valides, badges gagnés une seule fois et gardés, ancienne sauvegarde), tolérance de saisie (verbes, mots et phrases, *Happy birthday!* avec son point d'exclamation), phrase dite au micro (formes du micro, petite erreur tolérée, faute de grammaire refusée), QCM sur les 91 verbes, les 869 mots et les 300 phrases, phrases remises en ordre (autres ordres justes, étiquette piège), boîtes de Leitner, séance mélangée verbes, phrases et mots, niveaux et défi du niveau, série, export / import, défis, caresse de Nala, choix de la voix, contenu du vocabulaire et de la grammaire.
 - 7 séances jouées de bout en bout dans le navigateur, avec les 4 types de questions sur les mots, à 375 et 320 px, en thème clair et sombre.
 - Les 869 mots affichés un à un dans les 4 types de questions, à 320 px sombre et 375 px clair : pas de défilement horizontal, aucun texte qui sort d'un bouton, la question et ses propositions tiennent dans l'écran. Un seul mot reste coupé avec un tiret à 320 px (*cyberharcè-lement*).
 - 12 séances et un défi joués avec la grammaire : les 4 types d'exercices de phrases (trou, saisie, étiquettes, écoute), bonnes et mauvaises réponses, à 375 px en clair et 320 px en sombre.
@@ -109,6 +116,8 @@ Adresse : https://fabienjuste6159.github.io/nalafluent/
 - « Dis-le en anglais » joué avec un micro simulé, à 375 px clair et 320 px sombre : sans micro (Oui, Pas tout à fait), phrase reconnue, phrase pas reconnue, silence, micro bloqué, séance quittée pendant l'écoute (rien n'est compté), « Je ne peux pas parler maintenant », réglages du micro (explication, refus, confirmation, test). 4 défis du niveau joués : aucune question à voix haute.
 - Niveaux joués dans le navigateur : séance au niveau 1, défi réussi (niveau 2), défi raté, défi proposé quand le niveau est su, parcours dans Progrès.
 - Accueil : bouton principal visible sans défiler de 320 × 568 (iPhone SE) à 414 × 896, avec le cintre des accessoires (mêmes positions qu'avant la v5).
+- Les 774 phrases à compléter et les 869 phrases à reconstruire affichées une à une à 320 px sombre : rien ne dépasse, étiquettes d'au moins 44 px, le mot n'apparaît jamais à côté du trou.
+- 8 séances jouées avec les nouveaux exercices (375 px clair, 320 px sombre), bonnes et mauvaises réponses : chacune a 2 verbes, 4 phrases et 4 mots. « Répète après Nala » au micro simulé (reconnue, mauvaise phrase), « Je ne peux pas parler maintenant » (la même phrase à compléter, puis plus d'oral de la journée).
 - Récompenses jouées dans le navigateur, à 375 px clair et 320 px sombre : accessoire débloqué en fin de séance et mis d'un appui, écran des accessoires (mettre, enlever, remplacer, verrouillé), tenue complète en séance, badges dans Progrès, points roses, défi qui débloque un accessoire, tenue retrouvée après un code de sauvegarde.
 - Tous les écrans à 375 px et 320 px, en thème clair et sombre : pas de défilement horizontal, zones tactiles d'au moins 44 px, champs en 16 px, contraste du texte suffisant.
 - Aucune requête vers un autre domaine que celui de l'appli.

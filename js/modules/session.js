@@ -48,15 +48,19 @@ export function createSession(ctx) {
     counter.textContent = `${session.i + 1}/${n}`;
     ctx.nala.listen(false);
     const done = (ok, note, opts) => answer(q, ok, note, opts);
-    RENDER[q.mod](card, q, ctx.nala, done, { mic: !!ctx.canMic?.(), lang: ctx.state.settings?.voice, noSpeak, micFailed: ctx.micFailed });
+    // data-q : la sorte et le type de question (verb:qcm, word:context…), pour le style et les contrôles automatiques.
+    card.dataset.q = `${q.mod}:${q.type}`;
+    RENDER[q.mod](card, q, ctx.nala, done, { mic: !!ctx.canMic?.(), lang: ctx.state.settings?.voice, noSpeak, micFailed: ctx.micFailed, words: ctx.words });
   }
 
-  // « Je ne peux pas parler maintenant » : plus d'exercice à voix haute aujourd'hui.
+  // « Je ne peux pas parler maintenant » : plus d'exercice à voix haute aujourd'hui (phrases à dire, phrases à répéter).
   function noSpeak() {
     ctx.state.noSpeak = ctx.today();
     ctx.save();
-    session.questions = session.questions.map((x, k) => (k > session.i && x.type === 'speak'
-      ? gramQuestion({ item: x.item, kind: x.kind, mod: x.mod }, { canListen: ctx.canListen() }) : x));
+    const quiet = (x) => ({ item: x.item, kind: x.kind, mod: x.mod });
+    session.questions = session.questions.map((x, k) => (k <= session.i ? x
+      : x.type === 'speak' ? gramQuestion(quiet(x), { canListen: ctx.canListen() })
+        : x.type === 'repeat' ? wordQuestion(quiet(x), ctx.words, { canListen: ctx.canListen() }) : x));
   }
 
   // Correction immédiate : réaction de Nala, bonne réponse dite et affichée, sauvegarde.
@@ -68,10 +72,10 @@ export function createSession(ctx) {
     const key = KEYS[q.mod](q.item);
     store[key] = record(store[key], ok, ctx.today(), q.kind === 'extra');
     if (ok) { session.good += 1; s.points += POINTS_PER_ANSWER; }
-    if (ok && q.type === 'speak') s.spoken = (s.spoken || 0) + 1;
+    if (ok && (q.type === 'speak' || q.type === 'repeat')) s.spoken = (s.spoken || 0) + 1;
     ctx.save();
     try { navigator.vibrate?.(ok ? 20 : [30, 40, 30]); } catch { /* pas de vibration */ }
-    const a = q.mod === 'verb' ? verbAnswer(q.item) : q.mod === 'gram' ? gramAnswer(q.item, { ok, kind: q.kind }) : wordAnswer(q.item);
+    const a = q.mod === 'verb' ? verbAnswer(q.item) : q.mod === 'gram' ? gramAnswer(q.item, { ok, kind: q.kind }) : wordAnswer(q.item, q.type);
     const speech = opts.selfCheck ? '' : a.speech;
     if (ok) ctx.nala.happy(speech); else ctx.nala.encourage(speech);
 

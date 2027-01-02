@@ -131,6 +131,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
 .blank.filled { min-width: 0; padding: 0 4px; border-bottom-color: var(--good); color: var(--good-ink); }
 .q-hint { color: var(--muted); font-weight: 700; }
 .gap-wrap { white-space: nowrap; }
+/* Indice long (mot français d'une phrase à compléter) : il peut passer à la ligne, mais reste collé au trou. */
+.gap-wrap .q-hint { white-space: normal; }
 .q-fr { margin: 0; color: var(--muted); }
 .q-tip { margin: 0; padding: 8px 12px; border-radius: 12px; background: var(--bg); border-left: 4px solid var(--accent); font-size: 0.95rem; text-align: left; }
 .build { width: 100%; display: flex; flex-direction: column; gap: 12px; }
@@ -142,7 +144,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
 .answer-line.bad { border: 2px solid var(--soft-bad); background: var(--soft-bad-bg); }
 .tiles { min-height: 48px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .tile {
-  min-height: 44px; padding: 6px 14px; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 12px;
+  min-height: 44px; min-width: 44px; padding: 6px 14px; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 12px;
   background: var(--card); color: var(--text); font: inherit; font-size: 1.1rem; font-weight: 700; cursor: pointer;
   transition: transform 0.08s;
 }

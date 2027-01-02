@@ -18,7 +18,7 @@ export const ITEMS = [
       <circle cx="100" cy="50" r="6.5" fill="#d81b72"/>
     </g>
     <g fill="#ffd1e6"><circle cx="81" cy="45" r="2.6"/><circle cx="79" cy="56" r="2"/><circle cx="119" cy="45" r="2.6"/><circle cx="121" cy="56" r="2"/></g>` },
-  { id: 'round-glasses', slot: 'eyes', points: 300, box: '30 80 140 44', name: 'les lunettes rondes', en: 'glasses', svg: `
+  { id: 'round-glasses', slot: 'eyes', points: 300, box: '30 80 140 44', name: 'les lunettes rondes', en: 'glasses', plural: true, svg: `
     <g fill="none" stroke="#5b3df5" stroke-width="4" stroke-linecap="round">
       <circle cx="70" cy="102" r="16" fill="#cfe6ff" fill-opacity="0.3"/>
       <circle cx="130" cy="102" r="16" fill="#cfe6ff" fill-opacity="0.3"/>
@@ -32,7 +32,7 @@ export const ITEMS = [
     <path d="M71 61 C70 28 130 28 129 61 Q100 54 71 61 Z" fill="#5b3df5" ${st()}/>
     <path d="M100 33 V57 M86 36 Q82 46 83 58 M114 36 Q118 46 117 58" fill="none" stroke="#3d25c4" stroke-width="2"/>
     <circle cx="100" cy="31" r="4" fill="#ff4fa3" ${st(2)}/>` },
-  { id: 'sunglasses', slot: 'eyes', points: 1500, box: '30 80 140 44', name: 'les lunettes de soleil', en: 'sunglasses', svg: `
+  { id: 'sunglasses', slot: 'eyes', points: 1500, box: '30 80 140 44', name: 'les lunettes de soleil', en: 'sunglasses', plural: true, svg: `
     <g ${st(3)}>
       <path d="M49 90 H91 V97 Q91 114 70 114 Q49 114 49 97 Z" fill="#1f2230"/>
       <path d="M109 90 H151 V97 Q151 114 130 114 Q109 114 109 97 Z" fill="#1f2230"/>
@@ -51,7 +51,7 @@ export const ITEMS = [
     <path d="M86 30 Q84 44 85 56 M100 27 V56 M114 30 Q116 44 115 56" fill="none" stroke="#17907d" stroke-width="2.2"/>
     <path d="M67 53 Q100 59 133 53 L133 65 Q100 71 67 65 Z" fill="#17907d" ${st()}/>
     <circle cx="100" cy="23" r="9" fill="#fbf6ef" ${st(3)}/>` },
-  { id: 'heart-glasses', slot: 'eyes', points: 4000, box: '30 80 140 44', name: 'les lunettes cœur', en: 'heart glasses', svg: `
+  { id: 'heart-glasses', slot: 'eyes', points: 4000, box: '30 80 140 44', name: 'les lunettes cœur', en: 'heart glasses', plural: true, svg: `
     <g fill="#ff4fa3" fill-opacity="0.35" stroke="#d81b72" stroke-width="4" stroke-linejoin="round">
       <path d="${heart(70, 103)}"/><path d="${heart(130, 103)}"/>
     </g>
@@ -82,6 +82,8 @@ export const SLOTS = ['head', 'eyes', 'neck'];
 export const SLOT_NAMES = { head: 'Sur la tête', eyes: 'Sur les yeux', neck: 'Au cou' };
 const ORIGIN = { head: [100, 60], eyes: [100, 102], neck: [100, 190] };
 
+// Nala annonce un accessoire débloqué : « a new cap », mais « new glasses » (pluriel en anglais).
+export const unlockLine = (item) => `You unlocked ${item.plural ? 'new' : 'a new'} ${item.en} for me!`;
 export const itemById = (id) => ITEMS.find((x) => x.id === id) || null;
 
 // Vignette d'un accessoire, pour la grille des accessoires.

@@ -11,6 +11,7 @@ import { createChallenges } from './modules/challenges.js';
 import { createProgress } from './modules/progress.js';
 import { createSettings } from './modules/settings.js';
 import { createRewards, awardBadges, itemsBetween, newItems } from './modules/rewards.js';
+import { unlockLine } from './accessories.js';
 
 const state = load();
 const $ = (id) => document.getElementById(id);
@@ -151,7 +152,7 @@ const sessionModule = createSession({
     const newBadges = awardBadges(state, today(), { perfect: good === total });
     const unlocked = itemsBetween(before, state.points);
     // Bulle courte : le premier mot de félicitations, puis l'accessoire (le défi du jour a sa carte juste dessous).
-    if (unlocked.length) cheer = `${cheer.split('!')[0]}! You unlocked a new ${unlocked[unlocked.length - 1].en} for me!`;
+    if (unlocked.length) cheer = `${cheer.split('!')[0]}! ${unlockLine(unlocked[unlocked.length - 1])}`;
     persist();
     $('end-title').textContent = title;
     $('end-note').textContent = note;
@@ -181,7 +182,7 @@ const challenges = createChallenges({
     if (!items.length && !badges.length) return null;
     const item = items[items.length - 1];
     const fr = [item ? `Nouveau pour Nala : ${item.name} !` : '', badges.length ? `Nouveau badge : ${badges.map((b) => b.name).join(', ')} !` : ''].filter(Boolean).join(' ');
-    return { en: item ? `You unlocked a new ${item.en} for me!` : 'You won a new badge!', fr };
+    return { en: item ? unlockLine(item) : 'You won a new badge!', fr };
   },
 });
 

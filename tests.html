@@ -18,7 +18,7 @@
   <script type="module">
     import { record, pickSession, pickDaily, dailyPools, addDays, updateStreak, currentStreak, INTERVALS } from './js/srs.js';
     import { checkForm, qcmOptions, listenable, listenQuestion, buildQuestions } from './js/modules/verbs.js';
-    import { flattenVocab, checkWord, wordOptions, wordKind, wordListenable, wordQuestion } from './js/modules/vocab.js';
+    import { flattenVocab, checkWord, wordOptions, wordKind, wordListenable, wordQuestion, wordInExample, contextable, contextOptions, bareWord, wordAnswer } from './js/modules/vocab.js';
     import { flattenGrammar, gapParts, checkGap, gapOptions, tiles, checkOrder, tileSet, frontedTime, gramQuestion, gramAnswer, orderable, KEEP_CAPS, speechWords, speechMatch } from './js/modules/grammar.js';
     import { buildDaily } from './js/modules/session.js';
     import { assignLevels, rankFor, levelContent, levelStatus, pickBoss, bossPass, levelUp } from './js/levels.js';
@@ -26,12 +26,13 @@
     import { weekStart, refresh, swap, complete, currentChallenge } from './js/modules/challenges.js';
     import { petPhrase, PET_PHRASES, PET_ENOUGH, frenchSpaces } from './js/avatar.js';
     import { chooseVoice } from './js/speech.js';
-    import { ITEMS, SLOTS, outfitLayers, itemThumb } from './js/accessories.js';
+    import { ITEMS, SLOTS, outfitLayers, itemThumb, unlockLine, itemById } from './js/accessories.js';
     import { BADGES, unlockedItems, nextItem, itemsBetween, awardBadges, toggleItem, wornOutfit, newItems, newBadges } from './js/modules/rewards.js';
     import { nalaSVG } from './js/nala-svg.js';
 
     const results = [];
-    const check = (name, ok) => results.push({ name, ok: !!ok });
+    // detail : affiché seulement si le test est à revoir (ce qui ne va pas).
+    const check = (name, ok, detail = '') => results.push({ name: ok || !detail ? name : `${name} : ${detail}`, ok: !!ok });
     const verbs = await fetch('data/verbs.json').then((r) => r.json());
     const V = (b) => verbs.find((v) => v.base === b);
 
@@ -210,8 +211,50 @@
     const newQ = W.map((item) => wordQuestion({ item, kind: 'new', mod: 'word' }, W));
     check('Mot nouveau : toujours « Que veut dire… ? », on le voit et on l\'entend', newQ.every((q) => q.type === 'meaning'));
     const revQ = W.map((item) => wordQuestion({ item, kind: 'review', mod: 'word' }, W, { canListen: false }));
-    check('Mot déjà vu : saisie, QCM dans les 2 sens, jamais d\'écoute sans voix',
-      revQ.every((q) => q.type !== 'listen') && ['type', 'english', 'meaning'].every((t) => revQ.some((q) => q.type === t)));
+    check('Mot déjà vu : phrase à compléter, saisie, QCM dans les 2 sens, jamais d\'écoute sans voix',
+      revQ.every((q) => !['listen', 'dictation', 'repeat'].includes(q.type)) && ['context', 'type', 'english', 'meaning'].every((t) => revQ.some((q) => q.type === t)));
+
+    // Le mot dans sa phrase d'exemple (janvier 2027)
+    const inEx = (en) => wordInExample(Wd(en));
+    check('Mot dans sa phrase : trouvé tel quel (flat, get up, Christmas), pas au pluriel ni conjugué (rooms, failed)',
+      inEx('flat')?.text === 'flat' && W.some((w) => w.en === 'to get up' && inEx('to get up')?.text === 'get up') && !inEx('room') && !inEx('to fail')
+      && W.filter(contextable).length > 700);
+    check('Phrase à compléter : le trou enlève le mot, la phrase se recolle à l\'identique', W.filter(contextable).every((w) => {
+      const m = wordInExample(w);
+      return w.example.slice(0, m.at) + m.text + w.example.slice(m.at + m.text.length) === w.example && m.text.toLowerCase() === bareWord(w.en).toLowerCase();
+    }));
+    let ctxOk = true, ctxKind = true;
+    for (const w of W.filter(contextable)) {
+      const o = contextOptions(w, W);
+      if (o.length !== 4 || new Set(o).size !== 4 || o.filter((x) => x === bareWord(w.en)).length !== 1 || o.some((x) => /^(to|the) /.test(x))) ctxOk = false;
+      // « cook » peut être le nom ou le verbe (to cook) : il suffit qu'un mot de même nature s'écrive ainsi.
+      if (o.filter((x) => x !== bareWord(w.en)).some((x) => !W.some((y) => bareWord(y.en) === x && wordKind(y) === wordKind(w)))) ctxKind = false;
+    }
+    check('Phrase à compléter : 4 mots anglais sans « to » ni article, un seul bon, pour tous les mots concernés', ctxOk);
+    check('Phrase à compléter : les pièges ont la même nature que le mot (verbe, nom…)', ctxKind);
+    check('Phrase à reconstruire : les 869 phrases d\'exemple tiennent en 3 à 10 étiquettes, et la phrase est acceptée',
+      W.every((w) => { const t = tiles(w.example); return t.length >= 3 && t.length <= 10 && checkOrder(t, { en: w.example }); }));
+    // Nom propre en début de phrase : il garde sa majuscule en étiquette (KEEP_CAPS).
+    // Noms propres : les mots du vocabulaire à majuscule, et les mots à majuscule au milieu d'une phrase d'exemple (pas après . ! ?).
+    const midCaps = (ex) => ex.split(/\s+/).filter((t, i, a) => i > 0 && !/[.!?]$/.test(a[i - 1])).map((t) => t.replace(/['’]s$/, '').replace(/[.,!?;:]/g, '')).filter((t) => /^[A-Z][a-z]/.test(t));
+    const propers = new Set([...W.filter((w) => /^[A-Z]/.test(w.en)).map((w) => w.en), ...W.flatMap((w) => midCaps(w.example))]);
+    const badStart = W.map((w) => w.example.split(/\s+/)[0].replace(/[.,!?;:]/g, '')).filter((t) => propers.has(t) && tiles(t)[0] !== t);
+    check('Étiquettes des phrases d\'exemple : un nom propre en début de phrase garde sa majuscule (Brazil, Emma…)', !badStart.length, badStart.join(', '));
+    const revAll = [];
+    for (let k = 0; k < 3; k++) for (const item of W) revAll.push(wordQuestion({ item, kind: 'review', mod: 'word' }, W, { canListen: true, canSpeak: true }));
+    const share = (t) => revAll.filter((q) => q.type === t).length / revAll.length;
+    const inSentence = share('context') + share('dictation') + share('repeat');
+    check('Mot déjà vu : surtout dans sa phrase (à compléter, à reconstruire, à répéter), plus de la moitié du temps',
+      inSentence > 0.55 && ['context', 'dictation', 'repeat', 'type', 'listen', 'english', 'meaning'].every((t) => share(t) > 0), `${Math.round(inSentence * 100)} %`);
+    check('Pas de phrase à compléter pour un mot au pluriel ou conjugué dans sa phrase, pas de « Répète » sans voix haute',
+      revAll.filter((q) => q.type === 'context').every((q) => contextable(q.item))
+      && W.map((item) => wordQuestion({ item, kind: 'review', mod: 'word' }, W, { canListen: true, canSpeak: false })).every((q) => q.type !== 'repeat'));
+    check('Correction d\'un mot dans sa phrase : Nala redit la phrase seule, sinon le mot puis la phrase',
+      wordAnswer(Wd('flat'), 'context').speech === Wd('flat').example && wordAnswer(Wd('flat'), 'type').speech === `Flat. ${Wd('flat').example}`);
+    const flatT = { en: Wd('flat').example, gap: 'flat' };
+    check('Répète après Nala, au micro : phrase reconnue, refusée si le mot manque',
+      speechMatch(['we live in a flat in the city center'], flatT).ok && !speechMatch(['we live in a house in the city centre'], flatT).ok
+      && speechMatch(['my neighbors are very nice'], { en: 'My neighbours are very nice.', gap: '' }).ok);
 
     // Grammaire : le contenu
     const grammar = await fetch('data/grammar.json').then((r) => r.json());
@@ -317,7 +360,7 @@
     const keyOf = (x) => (x.mod === 'verb' ? x.item.base : x.mod === 'word' ? x.item.en : x.item.id);
     const count = (list, mod, kind) => list.filter((x) => x.mod === mod && (!kind || x.kind === kind)).length;
     const p1 = pickDaily(dailyPools(verbs, W, G), empty(), d);
-    check('Première séance : 3 verbes, 4 phrases et 3 mots nouveaux', p1.length === 10 && count(p1, 'verb') === 3 && count(p1, 'gram') === 4 && count(p1, 'word') === 3 && p1.every((x) => x.kind === 'new'));
+    check('Première séance : 2 verbes, 4 phrases et 4 mots nouveaux', p1.length === 10 && count(p1, 'verb') === 2 && count(p1, 'gram') === 4 && count(p1, 'word') === 4 && p1.every((x) => x.kind === 'new'));
     check('Première séance : verbes et mots de niveau 1, d\'abord la maison', p1.every((x) => x.mod === 'gram' || x.item.level === 1) && p1.filter((x) => x.mod === 'word').every((x) => x.item.theme === 0));
     const st3 = empty();
     p1.forEach((x, i) => { st3[STORE[x.mod]][keyOf(x)] = record(undefined, i > 2, d); });
@@ -329,7 +372,7 @@
     const p4 = pickDaily(dailyPools(verbs, [], []), empty(), d);
     check('Sans vocabulaire ni grammaire chargés : 10 verbes, comme avant', p4.length === 10 && p4.every((x) => x.mod === 'verb'));
     const p5 = pickDaily(dailyPools(verbs, W, []), empty(), d);
-    check('Sans grammaire chargée : verbes et mots, 10 questions', p5.length === 10 && count(p5, 'verb') === 3 && count(p5, 'word') === 7);
+    check('Sans grammaire chargée : verbes et mots, 10 questions', p5.length === 10 && count(p5, 'verb') === 2 && count(p5, 'word') === 8);
     // Élève qui a déjà joué avant l'arrivée de la grammaire : 4 phrases nouvelles pour démarrer.
     const before = empty();
     p5.forEach((x) => { before[STORE[x.mod]][keyOf(x)] = { box: 2, due: addDays(d, 30), seen: 1, wrong: 0 }; });
@@ -355,7 +398,7 @@
     check('Niveaux : le présent au niveau 1, les questions au 2… le passif au 10, 30 phrases par niveau',
       levels.every((l) => GG.filter((g) => g.chapter === l.grammar).every((g) => g.gl === l.n) && GG.filter((g) => g.gl === l.n).length === 30));
     const q1 = pickDaily(dailyPools(VL, WL, GG), empty(), d, { rank: rankFor(1) });
-    check('Niveau 1, première séance : 3 verbes, 4 phrases, 3 mots, tous du niveau 1', q1.length === 10 && count(q1, 'verb') === 3 && count(q1, 'gram') === 4 && q1.every((x) => x.item.gl === 1 && x.kind === 'new'));
+    check('Niveau 1, première séance : 2 verbes, 4 phrases, 4 mots, tous du niveau 1', q1.length === 10 && count(q1, 'verb') === 2 && count(q1, 'gram') === 4 && q1.every((x) => x.item.gl === 1 && x.kind === 'new'));
     check('Niveau 1 : les phrases arrivent règle par règle (d\'abord le présent simple)', q1.filter((x) => x.mod === 'gram').every((x) => x.item.rule === 0));
     let lockedOk = true;
     for (let i = 0; i < 20; i++) if (pickDaily(dailyPools(VL, WL, GG), empty(), d, { rank: rankFor(2) }).some((x) => x.item.gl > 2)) lockedOk = false;
@@ -371,8 +414,8 @@
     const later = (m) => Object.fromEntries(Object.keys(m).map((k) => [k, { box: 2, due: addDays(d, 30), seen: 1, wrong: 0 }]));
     const q2 = pickDaily(dailyPools(VL, WL, GG), { verbs: later(st1.verbs), vocab: later(st1.vocab), gram: later(st1.gram), level: 2 }, d, { rank: rankFor(2) });
     const new2 = q2.filter((x) => x.kind === 'new');
-    check('Niveau 2 : 3 verbes, 3 phrases et 3 mots nouveaux, tous du niveau 2',
-      new2.length === 9 && new2.every((x) => x.item.gl === 2) && ['verb', 'gram', 'word'].every((m) => count(new2, m) === 3));
+    check('Niveau 2 : 2 verbes, 3 phrases et 3 mots nouveaux, tous du niveau 2',
+      new2.length === 8 && new2.every((x) => x.item.gl === 2) && count(new2, 'verb') === 2 && count(new2, 'gram') === 3 && count(new2, 'word') === 3);
     const boss = pickBoss(1, VL, WL, GG);
     check('Défi du niveau : 15 questions différentes, 4 verbes, 5 phrases et 6 mots, tous du niveau', boss.length === 15 && new Set(boss.map((x) => x.item)).size === 15
       && count(boss, 'verb') === 4 && count(boss, 'gram') === 5 && count(boss, 'word') === 6 && boss.every((x) => x.item.gl === 1 && x.kind === 'review'));
@@ -411,6 +454,9 @@
       && !Object.keys(wornOutfit({ points: 5000, outfit: { eyes: 'cap' } })).length);
     const L = outfitLayers({ head: 'cap', neck: 'bandana', eyes: 'sunglasses' });
     check('Calques : le bandana sous le collier, la casquette agrandie sur la tête', L.under.includes('#2f6fdc') && !L.neck && L.head.includes('scale(1.25)') && L.eyes && !outfitLayers({}).head);
+    check('Nala annonce un accessoire en bon anglais : « a new cap », « new glasses » (jamais « a new glasses »)',
+      unlockLine(itemById('cap')) === 'You unlocked a new cap for me!' && unlockLine(itemById('round-glasses')) === 'You unlocked new glasses for me!'
+      && ITEMS.every((x) => /glasses$/.test(x.en) === !!x.plural));
     check('Badges : 12, avec un nom, une condition et une icône', BADGES.length === 12 && new Set(BADGES.map((b) => b.id)).size === 12 && BADGES.every((b) => b.name && b.how && b.icon && b.color));
     const bst = { points: 0, streak: 0, lastDay: null, verbs: {}, vocab: {}, challenges: {}, level: 1 };
     const none = awardBadges(bst, '2026-12-29');

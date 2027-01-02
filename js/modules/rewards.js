@@ -105,14 +105,14 @@ export function createRewards(ctx) {
     const res = toggleItem(ctx.state, id);
     if (!res) {
       const left = item.points - (ctx.state.points || 0);
-      ctx.nala.say('Keep playing to unlock it!', `Encore ${nb(left)} points pour débloquer ${item.name}.`);
+      ctx.nala.say(`Keep playing to unlock ${item.plural ? 'them' : 'it'}!`, `Encore ${nb(left)} points pour débloquer ${item.name}.`);
       return res;
     }
     ctx.save();
     dress();
     if (!quiet) {
       if (res === 'on') ctx.nala.happy(`Do you like my ${item.en}?`);
-      else ctx.nala.say('Okay, I take it off.', `Nala enlève ${item.name}.`);
+      else ctx.nala.say(`Okay, I'm taking ${item.plural ? 'them' : 'it'} off.`, `Nala enlève ${item.name}.`);
     }
     return res;
   }
